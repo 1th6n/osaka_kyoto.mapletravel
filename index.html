@@ -106,6 +106,18 @@
       .daynav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
       .daynav a{display:inline-flex;align-items:center;min-height:2.25rem;padding:4px 12px;border-radius:8px;background:var(--surface2);color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:700;border:1px solid var(--line)}
       .daynav a:hover{border-color:var(--accent);color:var(--accent)}
+      /* Mobile-only collapse toggle for the controls bar: hidden on desktop,
+         where the filters/nav stay fully expanded as before. */
+      .controls-toggle{display:none}
+      @media (max-width:768px){
+        .controls{padding:8px 0}
+        .controls-toggle{display:inline-flex;align-items:center;gap:8px;appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;min-height:2.4rem;box-shadow:var(--shadow)}
+        .controls-toggle .ct-chev{font-size:.8rem;color:var(--accent);transition:transform .2s ease}
+        .controls.expanded .controls-toggle .ct-chev{transform:rotate(180deg)}
+        .controls:not(.expanded) .controls-body{display:none}
+        .controls.expanded .controls-body{max-height:calc(60vh - 64px);max-height:calc(60dvh - 64px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 6px}
+        .day,.booksec,section[id]{scroll-margin-top:64px}
+      }
 
       /* ---------- Day cards ---------- */
       .days{display:grid;gap:22px;margin-top:14px}
@@ -454,8 +466,15 @@
       .fndays a:hover,.fnlinks a:hover{border-color:var(--accent);color:var(--accent)}
       .fnlinks{display:flex;flex-direction:column;gap:6px}
       @media (max-width:720px){
-        .floatnav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:12px}
+        .floatnav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;gap:6px}
         .fnpanel{width:min(302px,calc(100vw - 24px));max-height:64vh}
+        /* Slimmer floating pill + theme button on phones so they cover less text */
+        .fnpill{padding:6px 11px 6px 9px;gap:6px;max-width:172px}
+        .fnpill .fnic{font-size:.88rem}
+        .fnpill .fnl1{font-size:.78rem}
+        .fnpill .fnl2{font-size:.66rem}
+        .fnpill .fnchev{font-size:.9rem}
+        .fntheme{padding:5px 11px;font-size:.76rem;min-height:2rem}
       }
       @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.photo-sheet,.sheet-backdrop{transition:none}.dishphoto.zoomable{transition:none}}
     </style>
@@ -600,7 +619,9 @@
         <a class="vtile" href="#d2"><img src="images/img-005.jpg" alt="大阪木津卸売市場入口實景：木造牌樓上寫著「木津卸売市場」" /><span class="realbadge">實景照片</span><span class="vscrim"></span><span class="vt">市場現吃<small>木津市場・Day 2 早上</small></span></a>
       </nav>
 
-      <div class="controls">
+      <div class="controls" id="controlsBar">
+        <button class="controls-toggle" id="controlsToggle" type="button" aria-expanded="false" aria-controls="controlsBody">☰ 篩選／快速跳轉 <span class="ct-chev" aria-hidden="true">▾</span></button>
+        <div class="controls-body" id="controlsBody">
         <div class="filters" role="group" aria-label="篩選行程">
           <button class="fbtn" data-filter="all" aria-pressed="true">全部 8 天</button>
           <button class="fbtn" data-filter="solo" aria-pressed="false">🧍 獨旅</button>
@@ -615,7 +636,38 @@
         <nav class="daynav" aria-label="跳到工具區">
           <a href="#booking">📌 訂位提醒與注意事項</a><a href="#flex">🎄 機動：聖誕市集</a><a href="#mapsec">🗺️ 互動地圖</a><a href="#routesec">🧭 點到點路線</a><a href="#foodmap">🗺️ 美食動態地圖</a><a href="#shopmap">🛍️ 平價購物（32 家＋地圖）</a><a href="#umeda">🛍️ 梅田購物攻略</a><a href="#foodlist">🍜 分區美食清單（實拍）</a><a href="#shopvisual">🛍️ 購物實景</a><a href="#packing">🎒 行李清單（含相機）</a>
         </nav>
+        </div>
       </div>
+      <script>
+        // Mobile collapse for the top filter / quick-jump bar (<=768px only;
+        // on desktop the toggle is hidden and the bar is always expanded).
+        // Collapsed by default; tapping a filter or jump link collapses it
+        // again so the destination is not covered. In-memory state only.
+        (function(){
+          var bar = document.getElementById('controlsBar');
+          var btn = document.getElementById('controlsToggle');
+          if (!bar || !btn) return;
+          var narrow = window.matchMedia('(max-width: 768px)');
+          function setOpen(open){
+            bar.classList.toggle('expanded', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          btn.addEventListener('click', function(){
+            setOpen(!bar.classList.contains('expanded'));
+          });
+          bar.querySelectorAll('.fbtn, .daynav a').forEach(function(el){
+            el.addEventListener('click', function(){
+              if (narrow.matches) setOpen(false);
+            });
+          });
+          // If the viewport grows past the mobile breakpoint while expanded,
+          // reset so the desktop bar renders in its normal always-open state.
+          function onChange(){ if (!narrow.matches) setOpen(false); }
+          if (narrow.addEventListener) narrow.addEventListener('change', onChange);
+          else if (narrow.addListener) narrow.addListener(onChange);
+          setOpen(false);
+        })();
+      </script>
 
       <main class="days" id="days">
         <!-- Day 1 -->
