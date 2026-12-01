@@ -34,11 +34,16 @@
     <button type="button" class="area-btn" data-area="大阪">大阪</button>
     <button type="button" class="area-btn" data-area="京都">京都</button>
     <button type="button" class="area-btn" data-area="其他">其他</button>
+    <button type="button" class="area-btn trip-btn" id="tripBtn" aria-pressed="false">只看跟行程有關</button>
   </div>
   <p class="count" id="count">顯示 1 / 1 則</p>
 </div>
 <p class="noresults" id="noresults" hidden>沒有符合的條目，試試換個關鍵字或地區。</p>
+<div class="cards">
 <article class="card" data-area="大阪" data-text="御宿野乃 onyado nono 淀屋橋 大阪・淀屋橋 車站 3 分鐘，樓下超大 lawson，不淋雨專屬通道；日式溫泉飯店、榻榻米；一晚 nt$3,400、平均一人 nt$1,700 起；溫泉池（男／女）、休息室（按摩椅）、漫畫室；免費冰棒、養樂多、現煮醬油拉麵">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-stay-001.jpg" alt="御宿野乃 Onyado Nono 淀屋橋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#1</span>御宿野乃 Onyado Nono 淀屋橋</h3>
     <p class="meta">大阪・淀屋橋</p>
@@ -47,11 +52,19 @@
     
   </div>
 </article>
+</div>
 </main>
 <footer class="foot">
   <p>價錢、營業時間、地址都是原作者貼文當時寫的，不是即時查證，出發前請再確認。細節只在影片裡的標「文案未列細節」，沒寫店名的標「店名未明示」。</p>
   <p><a href="../index.html">← 回到大阪行程表（12/2–12/9）</a></p>
 </footer>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button class="lb-btn" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-btn" id="lbNext" type="button" aria-label="下一張">›</button>
+</div>
 <script src="main.js"></script>
 </body>
 </html>

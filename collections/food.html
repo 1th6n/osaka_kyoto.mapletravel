@@ -34,11 +34,16 @@
     <button type="button" class="area-btn" data-area="大阪">大阪</button>
     <button type="button" class="area-btn" data-area="京都">京都</button>
     <button type="button" class="area-btn" data-area="其他">其他</button>
+    <button type="button" class="area-btn trip-btn" id="tripBtn" aria-pressed="false">只看跟行程有關</button>
   </div>
   <p class="count" id="count">顯示 220 / 220 則</p>
 </div>
 <p class="noresults" id="noresults" hidden>沒有符合的條目，試試換個關鍵字或地區。</p>
+<div class="cards">
 <article class="card" data-area="大阪" data-text="千代松勝蓋飯 大阪・中央區千日前 〒542-0074 千日前 1-1-10；15:00 到場約排 1 小時，店家很親切">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-001.jpg" alt="千代松勝蓋飯" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#1</span>千代松勝蓋飯</h3>
     <p class="meta">大阪・中央區千日前</p>
@@ -47,7 +52,10 @@
     
   </div>
 </article>
-<article class="card" data-area="京都" data-text="空蟬亭（炸豬排） 京都 京都 no.1 炸豬排，米其林必比登、tabelog 百名店，需提前預約；價格偏貴但推薦">
+<article class="card" data-area="京都" data-trip="1" data-text="空蟬亭（炸豬排） 京都 京都 no.1 炸豬排，米其林必比登、tabelog 百名店，需提前預約；價格偏貴但推薦">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-002.jpg" alt="空蟬亭（炸豬排）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#2</span>空蟬亭（炸豬排）</h3>
     <p class="meta">京都</p>
@@ -57,6 +65,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="gokago 京都 京都抹茶飲品店，文案僅標籤；留言稱好喝、速度快">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-003.jpg" alt="GOKAGO" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#3</span>GOKAGO</h3>
     <p class="meta">京都</p>
@@ -66,15 +77,21 @@
   </div>
 </article>
 <article class="card" data-area="大阪 京都" data-text="大阪 3 間超便宜壽喜燒 大阪（另含 1 間京都） しゃぶ禅（西梅田）3.25、しゃぶ長 3.41、和牛すき焼き京都五天五 3.55；tabelog 可搜尋收藏、線上訂位">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-004.jpg" alt="大阪 3 間超便宜壽喜燒" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#4</span>大阪 3 間超便宜壽喜燒</h3>
     <p class="meta">大阪（另含 1 間京都）</p>
     <p class="info">しゃぶ禅（西梅田）3.25、しゃぶ長 3.41、和牛すき焼き京都五天五 3.55；Tabelog 可搜尋收藏、線上訂位</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DfHmADjtjYC/" target="_blank" rel="noopener">IG @94johneat</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="lilo coffee kissa 大阪・心齋橋 熱門復古咖啡館，曾入選亞洲 50 大最佳咖啡，昭和氛圍；招牌咖啡凍推薦">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-005.jpg" alt="LiLo Coffee Kissa" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#5</span>LiLo Coffee Kissa</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -84,15 +101,21 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都嵐山吃喝 京都・嵐山 古都芋本舖、まめもとの鯛燒き、新八茶屋、% arabica、松ヶ枝">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-006.jpg" alt="京都嵐山吃喝" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#6</span>京都嵐山吃喝</h3>
     <p class="meta">京都・嵐山</p>
     <p class="info">古都芋本舖、まめもとの鯛燒き、新八茶屋、% Arabica、松ヶ枝</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/Deb4pY0zdkA/" target="_blank" rel="noopener">IG @tairong_0606</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒肉屋 大牧場 道頓堀店 大阪・道頓堀 道頓堀 1-6-15 5f，11:00–00:00，電話 +81 6-6214-5529；黑毛和牛吃到飽，兩則貼文價錢寫法不同：¥6,980 方案／¥5,480 方案（約台幣 1,100），另有神戶牛 ¥12,000、飲料吧 ¥500，可吃 2 小時">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-007.jpg" alt="燒肉屋 大牧場 道頓堀店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#7</span>燒肉屋 大牧場 道頓堀店</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -102,6 +125,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="bread, espresso &amp; 福田美術館咖啡廳 京都・嵐山 福田美術館內，嵯峨天龍寺芒ノ馬場町 3-16；環境寬敞，賞楓季人少">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-008.jpg" alt="bread, espresso &amp; 福田美術館咖啡廳" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#8</span>bread, espresso &amp; 福田美術館咖啡廳</h3>
     <p class="meta">京都・嵐山</p>
@@ -111,6 +137,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒肉でっせ（黑毛和牛とホルモン）梅田店 大阪・梅田 堂山町 5-8，梅田站・東梅田站步行約 5 分；90 分 ¥5,580 特選和牛燒肉吃到飽（kiwami），＋¥500 可延長">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-009.jpg" alt="燒肉でっせ（黑毛和牛とホルモン）梅田店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#9</span>燒肉でっせ（黑毛和牛とホルモン）梅田店</h3>
     <p class="meta">大阪・梅田</p>
@@ -120,6 +149,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒鳥無名 no name 大阪・心齋橋 東心齋橋 2-7-12 4f；套餐 ¥7,500 起，電話 080-5108-1605，tabelog 預約，獨旅友善">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-010.jpg" alt="燒鳥無名 NO NAME" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#10</span>燒鳥無名 NO NAME</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -129,6 +161,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒肉侘び寂び wabisabi 大阪・難波／道頓堀 難波 1-1-5；12 道 ¥16,500，電話 +81 50-5589-4752，可 1 人預約，tabelog 預約">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-011.jpg" alt="燒肉侘び寂び WABISABI" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#11</span>燒肉侘び寂び WABISABI</h3>
     <p class="meta">大阪・難波／道頓堀</p>
@@ -138,6 +173,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="黑毛和牛一頭買い燒肉 道頓堀みつる 大阪・心齋橋 心齋橋筋 1-3-6 1f；平均約 ¥6,000 以上／人，電話 +81 6-6211-0326，tabelog 預約">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-012.jpg" alt="黑毛和牛一頭買い燒肉 道頓堀みつる" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#12</span>黑毛和牛一頭買い燒肉 道頓堀みつる</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -147,6 +185,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="活直香住黃金蟹 北よし 御初天神店 大阪・梅田／曾根崎 曾根崎 2-10-19 2 階；半隻 ¥13,800／人起，電話 +81 6-6311-7716，官網可預約">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-013.jpg" alt="活直香住黃金蟹 北よし 御初天神店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#13</span>活直香住黃金蟹 北よし 御初天神店</h3>
     <p class="meta">大阪・梅田／曾根崎</p>
@@ -156,6 +197,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="grenier 烤布蕾千層酥（梅田店） 大阪・梅田 梅田車站角落甜點店，阪急 grand building 1f（角田町 8-47）；最出名烤布蕾千層酥 ¥1,100，僅外帶">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/grenier.jpg" alt="Grenier 烤布蕾千層酥（梅田店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#14</span>Grenier 烤布蕾千層酥（梅田店）</h3>
     <p class="meta">大阪・梅田</p>
@@ -163,9 +207,11 @@
     <p class="src">來源：<a href="https://www.instagram.com/p/DDRDR5Ay2nU/" target="_blank" rel="noopener">IG @bright_young_thingsss</a> ＋ Threads 網友推薦（珍藏貼文，無公開連結）</p>
     
   </div>
-  <img class="thumb" src="images/grenier.jpg" alt="Grenier 烤布蕾千層酥（梅田店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="弄堂（小籠包）南森町本店 大阪・東天滿／南森町 〒530-0044 東天滿 1-11-15；作者稱大阪最美味小籠包">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-015.jpg" alt="弄堂（小籠包）南森町本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#15</span>弄堂（小籠包）南森町本店</h3>
     <p class="meta">大阪・東天滿／南森町</p>
@@ -175,6 +221,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="dekasan 牛肉三明治 大阪・谷町九丁目 瓦屋町 3-5-17，11:00–16:00；爆量牛肉三明治，厚蛋＆牛肉必點，適合多人分食">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-016.jpg" alt="Dekasan 牛肉三明治" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#16</span>Dekasan 牛肉三明治</h3>
     <p class="meta">大阪・谷町九丁目</p>
@@ -184,6 +233,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="鮮魚魚豊 炭烤鰻魚飯 大阪・黑門市場 日本橋 2-11-21；鰻魚飯 ¥2,300，黑門市場必吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-017.jpg" alt="鮮魚魚豊 炭烤鰻魚飯" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#17</span>鮮魚魚豊 炭烤鰻魚飯</h3>
     <p class="meta">大阪・黑門市場</p>
@@ -193,6 +245,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="黑毛和牛壽喜燒吃到飽 大阪（店名僅日文，地址未明示） ¥5,500／人（約台幣 1,200），9 歲以下兒童 ¥3,300；第一盤店員先幫忙煮，浪費會收額外費用">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#18</span>黑毛和牛壽喜燒吃到飽</h3>
     <p class="meta">大阪（店名僅日文，地址未明示）</p>
@@ -202,24 +257,33 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都最古老神社附近美食 4 間 京都・北區 朧八瑞雲堂、御倉屋、みその橋 サカイ、chill&#x27;s kyoto">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-019.jpg" alt="京都最古老神社附近美食 4 間" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#19</span>京都最古老神社附近美食 4 間</h3>
     <p class="meta">京都・北區</p>
     <p class="info">朧八瑞雲堂、御倉屋、みその橋 サカイ、chill&#x27;s kyoto</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DeMXNS0T5BS/" target="_blank" rel="noopener">IG @tairong_0606</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都三間餐廳 京都 new babe kyoto 豬排、ひいらぎ亭（清水寺周邊燒鳥，建議先訂）、京洛焼肉やぶ（先斗町）；tabelog 訂位">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-020.jpg" alt="京都三間餐廳" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#20</span>京都三間餐廳</h3>
     <p class="meta">京都</p>
     <p class="info">NEW BABE KYOTO 豬排、ひいらぎ亭（清水寺周邊燒鳥，建議先訂）、京洛焼肉やぶ（先斗町）；Tabelog 訂位</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/Dd3zdKVSXSs/" target="_blank" rel="noopener">IG @life.adrian</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="uoi tego 鰻魚飯 大阪・天神橋筋 天神橋筋商店街 5 丁目；11:00–15:00、17:00–21:00；鰻重 ¥2,500／¥3,600／特上 ¥5,200，鰻魚飯 ¥3,200">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-021.jpg" alt="Uoi Tego 鰻魚飯" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#21</span>Uoi Tego 鰻魚飯</h3>
     <p class="meta">大阪・天神橋筋</p>
@@ -229,6 +293,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="yakiniku ryu 大阪・難波／道頓堀 12:00–15:00、16:00–24:00；晚餐 ¥4,500 起；雪蟹＆和牛吃到飽＆喝到飽 ¥8,500，帝王蟹、雪蟹＆神戶牛 ¥14,800">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-022.jpg" alt="Yakiniku Ryu" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#22</span>Yakiniku Ryu</h3>
     <p class="meta">大阪・難波／道頓堀</p>
@@ -238,6 +305,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="okonomiyaki tsuruya 鶴屋 大阪・梅田 週三至週五 17:00–22:00，週六日假日 11:00–15:00／17:00–22:00，週一週二休；午餐 ¥1,000 起，晚餐 ¥2,000 起">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-023.jpg" alt="Okonomiyaki Tsuruya 鶴屋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#23</span>Okonomiyaki Tsuruya 鶴屋</h3>
     <p class="meta">大阪・梅田</p>
@@ -247,6 +317,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="maruhana 心齋橋 大阪・心齋橋／難波 週一至週五 17:00–00:00，週六日假日 12:00–00:00；紅雪蟹吃到飽 ¥7,700／人，帝王蟹 ¥17,600／人，tabelog 預約">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-024.jpg" alt="Maruhana 心齋橋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#24</span>Maruhana 心齋橋</h3>
     <p class="meta">大阪・心齋橋／難波</p>
@@ -256,6 +329,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="東洋亭 capital 漢堡排 京都・北山 北山本店：上賀茂岩ヶ垣內町 28-3，北山站 4 號出口步行約 4 分；百年洋食漢堡排，午餐單點 ¥1,730，a 套餐 ¥1,980">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-025.jpg" alt="東洋亭 capital 漢堡排" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#25</span>東洋亭 capital 漢堡排</h3>
     <p class="meta">京都・北山</p>
@@ -265,15 +341,21 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都抹茶三家 京都 shuhari（上京區）、祇園 小森、菊乃井 salon de muge">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-026.jpg" alt="京都抹茶三家" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#26</span>京都抹茶三家</h3>
     <p class="meta">京都</p>
     <p class="info">SHUHARI（上京區）、祇園 小森、菊乃井 Salon de Muge</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DcgRiHuTgX8/" target="_blank" rel="noopener">IG @tairong_0606</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="yakiniku hanamichi 大阪・心齋橋／道頓堀 每日 17:00–23:00；晚餐 ¥6,028 起，和牛吃到飽（2 小時）¥6,028／人，另有 a5 黑毛和牛 premium＆壽司方案；threads 留言另有避雷評價：點單會吃單、服務生很沒經驗，唯一優點只有肉有水準，食量稍微大一點的男性會吃不飽">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-027.jpg" alt="Yakiniku Hanamichi" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#27</span>Yakiniku Hanamichi</h3>
     <p class="meta">大阪・心齋橋／道頓堀</p>
@@ -283,6 +365,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="特選和牛燒肉 298 難波店 大阪・難波 千日前 1-7-9 4f；a5 黑毛和牛吃到飽 ¥4,545">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-028.jpg" alt="特選和牛燒肉 298 難波店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#28</span>特選和牛燒肉 298 難波店</h3>
     <p class="meta">大阪・難波</p>
@@ -292,6 +377,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="a5 宮崎牛吃到飽 大阪・心齋橋 四種宮崎牛全部吃到飽，可選壽喜燒或火鍋；中文菜單、手機點餐有翻譯，1 人也可；方案 ¥7,000／¥9,000／¥12,000／¥15,000">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#29</span>A5 宮崎牛吃到飽</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -301,6 +389,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="蟹銀 帝王蟹和牛吃到飽 難波店 大阪・難波 難波車站步行 5 分；帝王蟹套餐 ¥22,000（全 110 道），松葉蟹套餐 ¥13,200（全 110 道），可加暢飲放題">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-030.jpg" alt="蟹銀 帝王蟹和牛吃到飽 難波店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#30</span>蟹銀 帝王蟹和牛吃到飽 難波店</h3>
     <p class="meta">大阪・難波</p>
@@ -310,15 +401,21 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="心齋橋周邊美食特輯 4 選 大阪・心齋橋 牛舌的檸檬 大阪店、自然とお肉 green 嫩蛋親子丼、黑門市場 黑銀鮪魚專賣店、達摩串炸新世界總本店">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-031.jpg" alt="心齋橋周邊美食特輯 4 選" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#31</span>心齋橋周邊美食特輯 4 選</h3>
     <p class="meta">大阪・心齋橋</p>
     <p class="info">牛舌的檸檬 大阪店、自然とお肉 green 嫩蛋親子丼、黑門市場 黑銀鮪魚專賣店、達摩串炸新世界總本店</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DckkmmlPEFi/" target="_blank" rel="noopener">IG @zy___l</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="blue entrance kitchen 大阪心齋橋店（塔可斯） 大阪・心齋橋／道頓堀 西心齋橋 2-6-7 4f；沖繩發塔可斯專門店；¥2,000–2,999，11:00–16:00／17:00–22:00">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-032.jpg" alt="Blue Entrance Kitchen 大阪心齋橋店（塔可斯）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#32</span>Blue Entrance Kitchen 大阪心齋橋店（塔可斯）</h3>
     <p class="meta">大阪・心齋橋／道頓堀</p>
@@ -328,6 +425,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="my neighbor 和牛三明治 大阪・本町／靱公園 地鐵本町站步行 3 分；招牌和牛排三明治，推薦再加一顆蛋">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-033.jpg" alt="MY NEIGHBOR 和牛三明治" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#33</span>MY NEIGHBOR 和牛三明治</h3>
     <p class="meta">大阪・本町／靱公園</p>
@@ -337,6 +437,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="torisakana 梅田店 大阪・梅田 北區小松原町 1-10 梅田 pal 大樓 6 樓；燒鳥吃到飽套餐 ¥3,480 起；週五、週六及假日可能加收 ¥500">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-034.jpg" alt="Torisakana 梅田店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#34</span>Torisakana 梅田店</h3>
     <p class="meta">大阪・梅田</p>
@@ -346,6 +449,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒肉 不二牛 大阪・難波／千日前 千日前 1-7-7 1f，難波 b20 出口步行約 3 分；17:00 開始營業，店員會說中文；套餐 ¥5,500／¥7,500／¥13,980">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-035.jpg" alt="燒肉 不二牛" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#35</span>燒肉 不二牛</h3>
     <p class="meta">大阪・難波／千日前</p>
@@ -355,6 +461,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="stand twintail スタンドツインテール 大阪・浪速區日本橋西 日本橋西 1-6-3；午餐炸雞飯糰無限吃，晚上變居酒屋">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-036.jpg" alt="Stand Twintail スタンドツインテール" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#36</span>Stand Twintail スタンドツインテール</h3>
     <p class="meta">大阪・浪速區日本橋西</p>
@@ -364,15 +473,21 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都在地好餐廳 5 選 京都 洋食屋さん里、腸活 okami labo、cafe planet、premarché gelateria（兩球 ¥700）、かれー屋ひろし；嚴重過敏者去之前先向店家確認">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-037.jpg" alt="京都在地好餐廳 5 選" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#37</span>京都在地好餐廳 5 選</h3>
     <p class="meta">京都</p>
     <p class="info">洋食屋さん里、腸活 okami labo、cafe Planet、premarché gelateria（兩球 ¥700）、かれー屋ひろし；嚴重過敏者去之前先向店家確認</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/Dey4VzkJ-dY/" target="_blank" rel="noopener">IG @im_chaoji</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="和牛壽喜燒 五天五 道頓堀 大阪・道頓堀 道頓堀 1-1-15 4f；和牛壽喜燒吃到飽">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-038.jpg" alt="和牛壽喜燒 五天五 道頓堀" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#38</span>和牛壽喜燒 五天五 道頓堀</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -382,6 +497,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="nonkiya のんきや 大阪・浪速區惠美須東 惠美須東 3-4-5；正宗白味噌滷牛筋，低消點一杯飲料；沒空位在外面候位">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-039.jpg" alt="Nonkiya のんきや" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#39</span>Nonkiya のんきや</h3>
     <p class="meta">大阪・浪速區惠美須東</p>
@@ -391,6 +509,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="makino まきの 難波千日前店 大阪・難波 難波 3-3-4 1 階；作者難波心中第一的天婦羅">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-040.jpg" alt="Makino まきの 難波千日前店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#40</span>Makino まきの 難波千日前店</h3>
     <p class="meta">大阪・難波</p>
@@ -400,6 +521,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="道頓堀附近居酒屋（壽司＋燒鳥） 大阪・道頓堀 壽司一貫 ¥120 起，燒鳥一本 ¥90 起；店內寬敞，免費打飛鏢；店名未在可見文案中明示">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#41</span>道頓堀附近居酒屋（壽司＋燒鳥）</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -409,6 +533,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="高 cp 值吃到飽（神戶和牛／黑毛和牛／日本雪蟹） 大阪・道頓堀 三種價位 ¥4,980／¥6,980／¥12,000；關西風沾蛋液、關東風壽喜燒鍋吃法；店名未在可見文案中明示">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#42</span>高 CP 值吃到飽（神戶和牛／黑毛和牛／日本雪蟹）</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -418,6 +545,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="mugen 炭火燒漢堡排 大阪・難波千日前 難波千日前 14-3；炭火燒漢堡排吃到飽">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-043.jpg" alt="MUGEN 炭火燒漢堡排" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#43</span>MUGEN 炭火燒漢堡排</h3>
     <p class="meta">大阪・難波千日前</p>
@@ -427,6 +557,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="rasshaise 大阪・梅田 週一至週四 17:00–00:30，週五及假日前夕 17:00–02:00，週六 12:00–02:00，週日及假日 12:00–00:30；預算 ¥2,000 起，自助喝到飽">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#44</span>Rasshaise</h3>
     <p class="meta">大阪・梅田</p>
@@ -436,6 +569,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="wagyu yakiniku moumou（南堀江） 大阪・難波／心齋橋 每日 17:00–00:00；預算 ¥5,000 起，shu course（13 道）¥6,000，tabelog 預約">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-045.jpg" alt="Wagyu Yakiniku Moumou（南堀江）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#45</span>Wagyu Yakiniku Moumou（南堀江）</h3>
     <p class="meta">大阪・難波／心齋橋</p>
@@ -445,6 +581,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="takayasu 拉麵 京都・祇園 11:30–02:00，全年無休；¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-046.jpg" alt="Takayasu 拉麵" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#46</span>Takayasu 拉麵</h3>
     <p class="meta">京都・祇園</p>
@@ -454,6 +593,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="b-lab 大阪・心齋橋／難波 24 小時營業；預算 ¥1,000–2,000；早餐、法式吐司">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#47</span>B-lab</h3>
     <p class="meta">大阪・心齋橋／難波</p>
@@ -463,33 +605,45 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="大阪豆比登攻略 大阪 大阪 tabelog 百名店整理攻略，細節在影片中">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-048.jpg" alt="大阪豆比登攻略" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#48</span>大阪豆比登攻略</h3>
     <p class="meta">大阪</p>
     <p class="info">大阪 Tabelog 百名店整理攻略，細節在影片中</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DZ4-E2Yymy-/" target="_blank" rel="noopener">IG @littlenado</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="其他" data-text="日本便利商店 10 樣必買 日本（地點標籤東京） familymart／lawson／7-eleven 各有獨家美食；10 款細節在影片中，文案未列">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-049.jpg" alt="日本便利商店 10 樣必買" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#49</span>日本便利商店 10 樣必買</h3>
     <p class="meta">日本（地點標籤東京）</p>
     <p class="info">FamilyMart／Lawson／7-Eleven 各有獨家美食；10 款細節在影片中，文案未列</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DgHX9KvPdUm/" target="_blank" rel="noopener">IG @youmolin</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="京都" data-text="京都拉麵天堂（一乘寺） 京都・一乘寺 麵屋 聖、bishiya びし屋、高安（老闆有趣、炸雞好吃）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-050.jpg" alt="京都拉麵天堂（一乘寺）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#50</span>京都拉麵天堂（一乘寺）</h3>
     <p class="meta">京都・一乘寺</p>
     <p class="info">麵屋 聖、Bishiya びし屋、高安（老闆有趣、炸雞好吃）</p>
     <p class="src">來源：<a href="https://www.instagram.com/p/DeEgpF-zVoN/" target="_blank" rel="noopener">IG @tairong_0606</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="塩そば 時空 shio soba jiku 大阪・心齋橋 心齋橋的鹽味拉麵，曾拿米其林必比登；10:30 開門，週五、六開到 22:30；店內有繁體中文菜單">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/shio-soba.jpg" alt="塩そば 時空 Shio Soba Jiku" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#51</span>塩そば 時空 Shio Soba Jiku</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -497,9 +651,11 @@
     <p class="src">來源：Threads @sobajiku（珍藏貼文，無公開連結）</p>
     
   </div>
-  <img class="thumb" src="images/shio-soba.jpg" alt="塩そば 時空 Shio Soba Jiku" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="肉屋 金星 本町店 大阪・本町 日式燒肉，google 4.2 星，每盤 ¥490，預算約 ¥2,000–3,000，營業到 23:00；貼文說在心齋橋附近，地圖卡標的是本町店">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/yakiniku.jpg" alt="肉屋 金星 本町店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#52</span>肉屋 金星 本町店</h3>
     <p class="meta">大阪・本町</p>
@@ -507,9 +663,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@jamjamgrandpa/post/DgAEXjQEkGt" target="_blank" rel="noopener">Threads</a></p>
     
   </div>
-  <img class="thumb" src="images/yakiniku.jpg" alt="肉屋 金星 本町店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="大阪真心推薦 9 家小店 大阪 sashisu 壽司、牛かつもと村 炸牛排、花kujira 關東煮、botani:curry 咖哩、neel 厚豬排三明治、和幸 炸豬排、一星炭火燒 燒鳥、福太郎 大阪燒、strawberry mania 草莓大福；後面還附觀光客優惠券圖">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/osaka-9shops.jpg" alt="大阪真心推薦 9 家小店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#53</span>大阪真心推薦 9 家小店</h3>
     <p class="meta">大阪</p>
@@ -517,9 +675,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@xiaojiu3161/post/DgHkmYHE1Ph" target="_blank" rel="noopener">Threads @xiaojiu3161</a></p>
     
   </div>
-  <img class="thumb" src="images/osaka-9shops.jpg" alt="大阪真心推薦 9 家小店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="炭火焼き鳥 鴨尽 kamojin yakitori 大阪・難波千日前 難波千日前 3-19，電話 06-6599-9266，近難波站與近鐵日本橋站；google 4.2 星，預算約 ¥2,000–6,000，17:00 開門；鴨肉串加蛋黃必點，店員會跟出來鞠躬；以圖搜圖認出（照片招牌大字「鴨尽 kamojin」）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/yakitori.jpg" alt="炭火焼き鳥 鴨尽 Kamojin Yakitori" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#54</span>炭火焼き鳥 鴨尽 Kamojin Yakitori</h3>
     <p class="meta">大阪・難波千日前</p>
@@ -527,9 +687,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@chien___158/post/DgPiWLxGPqg" target="_blank" rel="noopener">Threads @chien___158</a></p>
     
   </div>
-  <img class="thumb" src="images/yakitori.jpg" alt="炭火焼き鳥 鴨尽 Kamojin Yakitori" loading="lazy">
 </article>
 <article class="card" data-area="京都" data-text="京都美食合集（14 張圖） 京都 wagyu volcano、坂之上商店、東洋亭、嵐山蕎麥麵 よしむら，中村藤吉、gion gozu、mame；文字裡沒寫地址，要看圖對照">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/arashiyama.webp" alt="京都美食合集（14 張圖）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#55</span>京都美食合集（14 張圖）</h3>
     <p class="meta">京都</p>
@@ -537,9 +699,11 @@
     <p class="src">來源：Threads @chihyin_foodie（珍藏貼文，無公開連結）</p>
     
   </div>
-  <img class="thumb" src="images/arashiyama.webp" alt="京都美食合集（14 張圖）" loading="lazy">
 </article>
 <article class="card" data-area="京都" data-text="祇園鴨飯 京都・祇園 切片鴨肉鋪滿飯面，中央放生蛋黃、海膽與鮭魚卵；店名未在可見文案中明示（分享連結）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/duck-rice.jpg" alt="祇園鴨飯" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#56</span>祇園鴨飯</h3>
     <p class="meta">京都・祇園</p>
@@ -547,9 +711,11 @@
     <p class="src">來源：<a href="https://www.threads.com/share/FXLsAVO9C" target="_blank" rel="noopener">Threads</a></p>
     
   </div>
-  <img class="thumb" src="images/duck-rice.jpg" alt="祇園鴨飯" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="大阪甜點 大阪 分享連結，店名未明示">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/osaka-dessert.jpg" alt="大阪甜點" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#57</span>大阪甜點</h3>
     <p class="meta">大阪</p>
@@ -557,18 +723,23 @@
     <p class="src">來源：<a href="https://www.threads.com/share/Dk-rOp0aN" target="_blank" rel="noopener">Threads</a></p>
     
   </div>
-  <img class="thumb" src="images/osaka-dessert.jpg" alt="大阪甜點" loading="lazy">
 </article>
 <article class="card" data-area="其他" data-text="首爾 7 天美食（19 張逐張辨識） 首爾（韓國） 19 張照片逐張認完：鑄鐵泡菜五花肉（連鎖店，未註明分店）、dotori garden、豬肉湯飯、韓貞仙、法國吐司大排檔、一片里脊、도마 大醬湯、安岩豬肉湯飯、冰品店（作者自己也忘了店名）、k排骨、오아지、dalimmak 冰淇淋、tailor coffee、富村生牛肉、obb 麵包店、火肉雞、liège waffle、高麗人參雞、shake shack">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-058.jpg" alt="首爾 7 天美食（19 張逐張辨識）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#58</span>首爾 7 天美食（19 張逐張辨識）</h3>
     <p class="meta">首爾（韓國）</p>
     <p class="info">19 張照片逐張認完：鑄鐵泡菜五花肉（連鎖店，未註明分店）、Dotori Garden、豬肉湯飯、韓貞仙、法國吐司大排檔、一片里脊、도마 大醬湯、安岩豬肉湯飯、冰品店（作者自己也忘了店名）、K排骨、오아지、Dalimmak 冰淇淋、Tailor coffee、富村生牛肉、OBB 麵包店、火肉雞、Liège waffle、高麗人參雞、Shake Shack</p>
     <p class="src">來源：<a href="https://www.threads.com/@sosophiaisme/post/DfqpSAUGNuO" target="_blank" rel="noopener">Threads @sosophiaisme</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="其他" data-text="restaurant bon appétit 台北・東區 敦化南路一段 160 巷 18 號，電話 02-8771-0828；google 4.6 星；午間 6 道式 nt$1,280、晚間 8 道式 nt$1,880 加 10%；主餐牛排可免費續一次、麵包無限續；11/14 開幕、試營運 9 折；店名來自作者置頂回覆">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#59</span>Restaurant Bon appétit</h3>
     <p class="meta">台北・東區</p>
@@ -578,6 +749,9 @@
   </div>
 </article>
 <article class="card" data-area="其他" data-text="つけ麺 燈 tou 名古屋・榮 榮 3-12-12 princess court 1f，電話 052-265-8283；google 4.4 星，預算約 ¥1,000–2,000，11:00 開門；招牌菜 a5 黑毛和牛拌麵和沾麵；2026-10-06 才開幕；以圖搜圖認出（照片裱框書法招牌大字「燈」、下面小字 tou）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-060.jpg" alt="つけ麺 燈 tou" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#60</span>つけ麺 燈 tou</h3>
     <p class="meta">名古屋・榮</p>
@@ -587,6 +761,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="焼肉みつる／mitsuru 心齋橋店 大阪・心齋橋 肉商直營，可點各種稀有部位，油花漂亮入口即化，高品質和牛又不想荷包大失血；google 4.7★">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-061.jpg" alt="焼肉みつる／Mitsuru 心齋橋店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#61</span>焼肉みつる／Mitsuru 心齋橋店</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -596,6 +773,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="新世界無限拉麵（無限ラーメン） 大阪・新世界 湯頭超濃郁，超級好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-062.jpg" alt="新世界無限拉麵（無限ラーメン）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#62</span>新世界無限拉麵（無限ラーメン）</h3>
     <p class="meta">大阪・新世界</p>
@@ -605,6 +785,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="麵次郎 大阪 干貝雞湯拉麵，米其林推薦">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-063.jpg" alt="麵次郎" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#63</span>麵次郎</h3>
     <p class="meta">大阪</p>
@@ -614,6 +797,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="蘭州拉麵 lanzhou halal beef lamian noodle 大阪 halal 餐廳，google 4.2★（482 則）；同行長輩都說比日本拉麵好吃，烤肉串也好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-064.jpg" alt="蘭州拉麵 Lanzhou Halal Beef Lamian Noodle" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#64</span>蘭州拉麵 Lanzhou Halal Beef Lamian Noodle</h3>
     <p class="meta">大阪</p>
@@ -623,6 +809,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="fujiyama tokyo 大阪 高檔壽司放題＋鱈場蟹放題，一人 ¥10,398">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-065.jpg" alt="Fujiyama tokyo" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#65</span>Fujiyama tokyo</h3>
     <p class="meta">大阪</p>
@@ -632,6 +821,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="東洋亭（梅田店） 大阪・梅田 百年漢堡排與炸蝦；京都北山本店另見本頁 #25">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-066.jpg" alt="東洋亭（梅田店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#66</span>東洋亭（梅田店）</h3>
     <p class="meta">大阪・梅田</p>
@@ -641,6 +833,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="道頓堀 しゃぶしゃぶ 華蓮 大阪・道頓堀 人生第一次吃到入口即化牛肉，最便宜的和牛セット超頂">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-067.jpg" alt="道頓堀 しゃぶしゃぶ 華蓮" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#67</span>道頓堀 しゃぶしゃぶ 華蓮</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -650,6 +845,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="梅田大丸百貨樓上鰻魚飯（店名未明示） 大阪・梅田 鰻魚飯、鰻魚煎蛋、鰻魚丼；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#68</span>梅田大丸百貨樓上鰻魚飯（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -659,6 +857,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="友百合 大阪 有預算想吃懷石料理可以吃，能吃飽味道又很棒">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#69</span>友百合</h3>
     <p class="meta">大阪</p>
@@ -668,6 +869,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="katsu華 大阪 日式豬排，不同產地不同部位，嫩到不像在吃豬排，搭配豬肉本身油香超好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-070.jpg" alt="KATSU華" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#70</span>KATSU華</h3>
     <p class="meta">大阪</p>
@@ -677,6 +881,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="雞soba 座銀本店 大阪 留言只寫店名，未寫推薦內容">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-071.jpg" alt="雞soba 座銀本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#71</span>雞soba 座銀本店</h3>
     <p class="meta">大阪</p>
@@ -686,6 +893,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="日本酒バル ほのか 梅田本店 大阪・梅田 日版痛風鍋，一人份 ¥2,178（圖片是兩人份），湯頭超讚，最後可點白飯請店員做成雜炊，很推">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-072.jpg" alt="日本酒バル ほのか 梅田本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#72</span>日本酒バル ほのか 梅田本店</h3>
     <p class="meta">大阪・梅田</p>
@@ -695,6 +905,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="サル食堂 大阪・本町 本町站附近，招牌醬汁豬排飯很好吃，搭配蛋包版的出汁蛋捲份量很大，味道很下飯">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-073.jpg" alt="サル食堂" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#73</span>サル食堂</h3>
     <p class="meta">大阪・本町</p>
@@ -704,6 +917,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="神座拉麵（心齋橋店・道頓堀店） 大阪・心齋橋／道頓堀 心齋橋店：便宜、好吃、人很少、社恐天堂；道頓堀店在金龍拉麵旁，留言稱超好吃；但另有反向評價：很一般又很大份吃不完、吃得完但會拉肚子">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-074.jpg" alt="神座拉麵（心齋橋店・道頓堀店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#74</span>神座拉麵（心齋橋店・道頓堀店）</h3>
     <p class="meta">大阪・心齋橋／道頓堀</p>
@@ -713,6 +929,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="鶴屋壽喜燒 大阪 午餐黑毛和牛套餐 ¥16…（留言原文截斷，金額未完整顯示）；與本頁 #23 大阪燒鶴屋是不同店">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-075.jpg" alt="鶴屋壽喜燒" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#75</span>鶴屋壽喜燒</h3>
     <p class="meta">大阪</p>
@@ -721,17 +940,22 @@
     
   </div>
 </article>
-<article class="card" data-area="大阪" data-text="燒肉力丸（心齋橋店／道頓堀店） 大阪・心齋橋／道頓堀 和牛吃到飽，約台幣 1,200；難波捷運站旁，老闆娘是台灣人；食量大推，每次去大阪前先訂位">
+<article class="card" data-area="大阪" data-trip="1" data-text="燒肉力丸（心齋橋店／道頓堀店） 大阪・心齋橋／道頓堀 和牛吃到飽，約台幣 1,200；難波捷運站旁，老闆娘是台灣人；食量大推，每次去大阪前先訂位">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-076.webp" alt="燒肉力丸（心齋橋店／道頓堀店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#76</span>燒肉力丸（心齋橋店／道頓堀店）</h3>
     <p class="meta">大阪・心齋橋／道頓堀</p>
     <p class="info">和牛吃到飽，約台幣 1,200；難波捷運站旁，老闆娘是台灣人；食量大推，每次去大阪前先訂位</p>
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @liangshaoyu66</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @ruby_eat_yummy</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @heivian</a></p>
-    <p class="tags"><span class="tag trip">跟行程有關：12/8 晚餐已訂位（21:30，心齋橋店，和牛 90 分鐘）</span></p>
+    <p class="tags"><span class="tag trip">跟行程有關：12/8 晚餐已訂位（21:30，心齋橋店，和牛 90 分鐘）</span><span class="tag label">代表照</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-076.webp" alt="燒肉力丸（心齋橋店／道頓堀店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="輝kirari 大阪 不在觀光區、大阪市中心在地人的小眾店，無菜單日本料理；店名取自照片署名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-077.jpg" alt="輝kirari" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#77</span>輝kirari</h3>
     <p class="meta">大阪</p>
@@ -741,6 +965,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="katsukura tonkatsu sanjo main store（京都） 京都 炸豬排，雖然在京都但真心推薦，要早點去，進去的路超神秘，剛開門進去、吃完出來一堆人排隊；google 4.5★（2415 則）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-078.jpg" alt="Katsukura Tonkatsu Sanjo Main Store（京都）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#78</span>Katsukura Tonkatsu Sanjo Main Store（京都）</h3>
     <p class="meta">京都</p>
@@ -748,9 +975,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @girafdo.127</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-078.jpg" alt="Katsukura Tonkatsu Sanjo Main Store（京都）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="梅田卡士達千層（店名未明示） 大阪・梅田 人生必吃甜點；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#79</span>梅田卡士達千層（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -760,6 +989,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="炸豬排＋鰻魚飯店（店名未明示） 大阪 炸豬排厲害，不能預約，營業前半小時去排，超好吃還很便宜；店名未在留言中寫出，留言附 2 個地圖連結">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#80</span>炸豬排＋鰻魚飯店（店名未明示）</h3>
     <p class="meta">大阪</p>
@@ -769,6 +1001,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="廻転鮨 銀座おのでら 大阪 連鎖壽司，集團獲米其林，中文平板點餐、現點現做，海膽吃起來跟奶油一樣，章魚滿滿海味，比東京根室花丸更厲害；店名讀自照片招牌">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-081.webp" alt="廻転鮨 銀座おのでら" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#81</span>廻転鮨 銀座おのでら</h3>
     <p class="meta">大阪</p>
@@ -776,9 +1011,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @sandyp22344</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-081.webp" alt="廻転鮨 銀座おのでら" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="元祖串かつ だるま 新世界総本店 大阪・新世界 通天閣附近有名店，牛筋土手燒必須點，超級好吃；另有留言：連鎖達摩不會特別推，蝦子好吃、其他普普、吃不飽偏貴；另見本頁 #31 心齋橋周邊美食特輯">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-082.jpg" alt="元祖串かつ だるま 新世界総本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#82</span>元祖串かつ だるま 新世界総本店</h3>
     <p class="meta">大阪・新世界</p>
@@ -786,9 +1023,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @hs._.0314</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @gogooutcom</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @lillianov27</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-082.jpg" alt="元祖串かつ だるま 新世界総本店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="新梅田食道街關東煮（店名未明示） 大阪・梅田 氛圍像日劇，關東煮在面前任選，每個食材都很入味，還有隱藏菜單；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#83</span>新梅田食道街關東煮（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -798,6 +1037,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="梅田 lucua b1 沙拉碗（店名未明示） 大阪・梅田 lucua b1 美食街生鮮超市沙拉碗，隨便裝只要 ¥500，約十多種配料、雞肉、花椰菜、地瓜等任裝到滿；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#84</span>梅田 Lucua B1 沙拉碗（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -807,6 +1049,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="千代松聖豬排飯 大阪 記得點小碗就好，飲料點一杯就好；疑似與本頁 #1 千代松勝蓋飯同一家店，留言未寫地址，未能確認">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#85</span>千代松聖豬排飯</h3>
     <p class="meta">大阪</p>
@@ -816,6 +1061,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="丸福珈琲店千日前本店 大阪・心齋橋 復古昭和咖啡廳，咖啡很苦要加兩顆方糖跟奶精，甜點好吃尤其是蛋沙拉三明治，店內氛圍棒">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-086.jpg" alt="丸福珈琲店千日前本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#86</span>丸福珈琲店千日前本店</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -825,6 +1073,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="new babe 豬排（大阪） 大阪 聽說超好吃；京都分店另見本頁 #20 京都三間餐廳">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-087.jpg" alt="New Babe 豬排（大阪）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#87</span>New Babe 豬排（大阪）</h3>
     <p class="meta">大阪</p>
@@ -834,6 +1085,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="新宿焼肉 牛たんの檸檬 大阪本店 大阪・心齋橋 名物「極み」厚切牛舌燒定食 ¥3,780、「牛たんの檸檬まるごとざんまい 3 種燒定食」¥3,980，抹茶檸檬茶 ¥700，自慢檸檬沙瓦 ¥630，建議預約，免費續飯；燒肉套餐是烤好上來，逛一整天後不用自己動手的晚餐很爽；是「老辣妹」推的店；一則整理表格寫 21:30 開店（原文如此，出發前請確認）；另見本頁 #31 心齋橋周邊美食特輯">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-088.jpg" alt="新宿焼肉 牛たんの檸檬 大阪本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#88</span>新宿焼肉 牛たんの檸檬 大阪本店</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -841,9 +1095,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @rocky_i_food</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @lichengliang9453</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @6688.1391</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @mmonngg99</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @aronkao727</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-088.jpg" alt="新宿焼肉 牛たんの檸檬 大阪本店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="yasaikushimaki 燒鳥 大阪 好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-089.jpg" alt="Yasaikushimaki 燒鳥" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#89</span>Yasaikushimaki 燒鳥</h3>
     <p class="meta">大阪</p>
@@ -853,6 +1109,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="拉麵店 maren 大阪 念念不忘；留言只寫店名與一句感想">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-090.jpg" alt="拉麵店 Maren" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#90</span>拉麵店 Maren</h3>
     <p class="meta">大阪</p>
@@ -861,7 +1120,10 @@
     
   </div>
 </article>
-<article class="card" data-area="大阪" data-text="環球影城雞腿＋小小兵蘇打冰 大阪・環球影城 雞腿有 2 種，要選好吃的，早晚 1 隻；小小兵蘇打冰">
+<article class="card" data-area="大阪" data-trip="1" data-text="環球影城雞腿＋小小兵蘇打冰 大阪・環球影城 雞腿有 2 種，要選好吃的，早晚 1 隻；小小兵蘇打冰">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-091.jpg" alt="環球影城雞腿＋小小兵蘇打冰" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#91</span>環球影城雞腿＋小小兵蘇打冰</h3>
     <p class="meta">大阪・環球影城</p>
@@ -871,6 +1133,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="おでん まる米（天下茶屋關東煮） 大阪・天下茶屋 真的好好吃，都是日本人去吃的，無意間發現的；店名讀自照片上的地點標籤">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-092.jpg" alt="おでん まる米（天下茶屋關東煮）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#92</span>おでん まる米（天下茶屋關東煮）</h3>
     <p class="meta">大阪・天下茶屋</p>
@@ -878,9 +1143,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @sc.32781</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-092.jpg" alt="おでん まる米（天下茶屋關東煮）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="梅田車站章魚燒（店名未明示） 大阪・梅田 特製美乃滋超解膩；天橋下排隊，下午三點半排約 35 分鐘，隊伍會分成兩段、人多要從柱子那邊開始排，後續會有工作人員拿菜單；蔥花超多，一顆都不放過；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#93</span>梅田車站章魚燒（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -890,6 +1157,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="iwaidori 岩井鳥 淀屋橋本店 大阪・淀屋橋 無菜單燒鳥一直上直到喊停，依串數計費，超好吃；google 4.2★（329 則）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-094.jpg" alt="Iwaidori 岩井鳥 淀屋橋本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#94</span>Iwaidori 岩井鳥 淀屋橋本店</h3>
     <p class="meta">大阪・淀屋橋</p>
@@ -897,9 +1167,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @adia2862</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-094.jpg" alt="Iwaidori 岩井鳥 淀屋橋本店" loading="lazy">
 </article>
 <article class="card" data-area="京都" data-text="gion duck noodles 京都・祇園 八阪神社附近巷子；拉麵幾好，沾麵未食">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-095.jpg" alt="Gion Duck Noodles" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#95</span>Gion Duck Noodles</h3>
     <p class="meta">京都・祇園</p>
@@ -907,9 +1179,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @sherrylo314</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-095.jpg" alt="Gion Duck Noodles" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="鯛魚麵 鯛白湯 ramen ○de▽ 大阪 大阪 鯛魚味好濃，湯有鯛魚碎，香港有分店，大阪一碗約 50–60 港幣">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-096.jpg" alt="鯛魚麵 鯛白湯 ramen ○de▽ 大阪" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#96</span>鯛魚麵 鯛白湯 ramen ○de▽ 大阪</h3>
     <p class="meta">大阪</p>
@@ -919,6 +1193,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="ぼっこ志雞白湯（心齋橋） 大阪・心齋橋 雞白湯拉麵；留言者註明自己未食過，不知好不好食">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-097.jpg" alt="ぼっこ志雞白湯（心齋橋）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#97</span>ぼっこ志雞白湯（心齋橋）</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -928,6 +1205,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="kichi kichi omurice（京都） 京都 要預約的蛋包飯；留言者註明未食過">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-098.jpg" alt="kichi kichi omurice（京都）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#98</span>kichi kichi omurice（京都）</h3>
     <p class="meta">京都</p>
@@ -936,7 +1216,10 @@
     
   </div>
 </article>
-<article class="card" data-area="大阪" data-text="株式会社うなぎじん田（甚田）鰻魚飯 大阪・天滿 店主鰻魚汁配方由大正年代用到現在">
+<article class="card" data-area="大阪" data-text="株式会社うなぎじん田（甚田）鰻魚飯 大阪・天滿（天滿池田町 7-6） 店主鰻魚汁配方由大正年代用到現在">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-099.jpg" alt="株式会社うなぎじん田（甚田）鰻魚飯" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#99</span>株式会社うなぎじん田（甚田）鰻魚飯</h3>
     <p class="meta">大阪・天滿（天滿池田町 7-6）</p>
@@ -944,9 +1227,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @sherrylo314</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-099.jpg" alt="株式会社うなぎじん田（甚田）鰻魚飯" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="やきとり鳥琴 備後町店 大阪・備後町 ¥1,300 午餐定食，主菜三選：日式炸雞塊、南蠻雞、直火炭烤雞肉，南蠻雞醬配飯很下飯，價格實惠份量夠大">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-100.jpg" alt="やきとり鳥琴 備後町店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#100</span>やきとり鳥琴 備後町店</h3>
     <p class="meta">大阪・備後町</p>
@@ -954,18 +1239,23 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @tonyku33</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-100.jpg" alt="やきとり鳥琴 備後町店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="磯丸水產（道頓堀金龍附近店）＋鳥貴族 大阪・道頓堀 磯丸推道頓堀金龍附近那家，不是尾巴上新聞那家">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-101.jpg" alt="磯丸水產（道頓堀金龍附近店）＋鳥貴族" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#101</span>磯丸水產（道頓堀金龍附近店）＋鳥貴族</h3>
     <p class="meta">大阪・道頓堀</p>
     <p class="info">磯丸推道頓堀金龍附近那家，不是尾巴上新聞那家</p>
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @lilly820</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="國產牛 大阪 燒肉，環境乾淨、分店多、平價；肉醃過會鹹、不要加醬">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-102.jpg" alt="國產牛" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#102</span>國產牛</h3>
     <p class="meta">大阪</p>
@@ -975,6 +1265,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="河童拉麵（カッパラーメン） 大阪 生日月免費加料、可加一球麵、幾乎都在地人吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-103.jpg" alt="河童拉麵（カッパラーメン）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#103</span>河童拉麵（カッパラーメン）</h3>
     <p class="meta">大阪</p>
@@ -984,6 +1277,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="六鮮 大阪・通天閣附近 壽司店，很好吃，推雞肉串；留言在主串被截斷，點進串文頁才看到完整店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-104.jpg" alt="六鮮" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#104</span>六鮮</h3>
     <p class="meta">大阪・通天閣附近</p>
@@ -993,6 +1289,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="豪快立ち寿司 大阪・千日前 牡蠣、海膽壽司，價格不貴 cp 值高">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-105.jpg" alt="豪快立ち寿司" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#105</span>豪快立ち寿司</h3>
     <p class="meta">大阪・千日前</p>
@@ -1002,6 +1301,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="整隻小章魚的章魚燒（神座拉麵旁，店名未明示） 大阪・道頓堀 神座拉麵旁的章魚燒，整隻小章魚；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#106</span>整隻小章魚的章魚燒（神座拉麵旁，店名未明示）</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1011,6 +1313,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="炭火焼肉 道頓堀みつる 道頓堀總店 大阪・道頓堀 黑毛和牛一頭買燒肉；google 4.6★；店名讀自照片中的 google 地圖截圖；同品牌心齋橋店另見本頁 #12">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-107.webp" alt="炭火焼肉 道頓堀みつる 道頓堀總店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#107</span>炭火焼肉 道頓堀みつる 道頓堀總店</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1018,9 +1323,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @jackkk0522.22</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-107.webp" alt="炭火焼肉 道頓堀みつる 道頓堀總店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="浪花鶏から 北野屋 大阪・新世界 新世界小巷子，炸雞／唐揚專門店，定食份量大，雞翅，排隊幾乎都是西方人；店名讀自招牌照片">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-108.jpg" alt="浪花鶏から 北野屋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#108</span>浪花鶏から 北野屋</h3>
     <p class="meta">大阪・新世界</p>
@@ -1030,6 +1337,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="ふらっ～と。居酒家 難波店 大阪・難波 附地圖連結，留言未寫推薦內容">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-109.jpg" alt="ふらっ～と。居酒家 難波店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#109</span>ふらっ～と。居酒家 難波店</h3>
     <p class="meta">大阪・難波</p>
@@ -1039,6 +1349,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="西九條站廣島燒（店名未明示） 大阪・西九條 3 桌四人座，有中文菜單；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#110</span>西九條站廣島燒（店名未明示）</h3>
     <p class="meta">大阪・西九條</p>
@@ -1048,6 +1361,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="利久牛舌 大阪 牛舌；留言只寫店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-111.jpg" alt="利久牛舌" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#111</span>利久牛舌</h3>
     <p class="meta">大阪</p>
@@ -1057,6 +1373,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="阪急三番街章魚燒（店名未明示） 大阪・梅田 滿滿的蔥；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#112</span>阪急三番街章魚燒（店名未明示）</h3>
     <p class="meta">大阪・梅田</p>
@@ -1066,26 +1385,33 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="道頓堀黒船 うなぎ 大阪・心齋橋 東心齋橋店：心齋橋筋 2-2-13 寶山心齋橋大樓 1 樓；鰻魚飯，網路可預約，11:10 排隊、出來快 12 點就完售；google 4.9★（2924 則）、¥3,000–4,000；另有長堀橋店，¥3,500 一客、記得先加 line 訂位、店員會出來鞠躬送客">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-113.jpg" alt="道頓堀黒船 うなぎ" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#113</span>道頓堀黒船 うなぎ</h3>
     <p class="meta">大阪・心齋橋</p>
     <p class="info">東心齋橋店：心齋橋筋 2-2-13 寶山心齋橋大樓 1 樓；鰻魚飯，網路可預約，11:10 排隊、出來快 12 點就完售；Google 4.9★（2924 則）、¥3,000–4,000；另有長堀橋店，¥3,500 一客、記得先加 LINE 訂位、店員會出來鞠躬送客</p>
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @z6226tew</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @lillianov27</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-113.jpg" alt="道頓堀黒船 うなぎ" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="dorajyu 大阪・東心齋橋 東心齋橋 1-16-19 日宝周防町会館 1 階；大阪燒，太好吃；後面那杯橘子汁不用點；另有留言：脆脆的大阪燒超好吃，店員長得很好看但偏冷漠">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-114.jpg" alt="Dorajyu" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#114</span>Dorajyu</h3>
     <p class="meta">大阪・東心齋橋</p>
     <p class="info">東心齋橋 1-16-19 日宝周防町会館 1 階；大阪燒，太好吃；後面那杯橘子汁不用點；另有留言：脆脆的大阪燒超好吃，店員長得很好看但偏冷漠</p>
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @s.umyy__</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @ycamber_0214</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-114.jpg" alt="Dorajyu" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="北極星 心齋橋本店 大阪・心齋橋 蛋包飯">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-115.jpg" alt="北極星 心齋橋本店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#115</span>北極星 心齋橋本店</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1095,6 +1421,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="大阪燒 千房 道頓堀ビル店 大阪・道頓堀 道頓堀 1-5-5 道頓堀大樓 1-6f；大阪燒；google 4.1★（4910 則）、¥2,000–3,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-116.jpg" alt="大阪燒 千房 道頓堀ビル店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#116</span>大阪燒 千房 道頓堀ビル店</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1102,9 +1431,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @hsuan._.0131</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-116.jpg" alt="大阪燒 千房 道頓堀ビル店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="肉丼專門店 道頓堀肉劇場 大阪・道頓堀 道頓堀 2-2-2；肉丼，中文點餐機；google 3.9★（1715 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-117.webp" alt="肉丼專門店 道頓堀肉劇場" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#117</span>肉丼專門店 道頓堀肉劇場</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1112,9 +1443,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @who0isirene_</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @__itslx</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @wulu_0.8.1.3</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-117.webp" alt="肉丼專門店 道頓堀肉劇場" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="moq pancake cafe 大阪・難波 難波站；舒芙蕾，手機掃碼點餐，約 ¥1,500–1,800">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-118.jpg" alt="Moq Pancake Cafe" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#118</span>Moq Pancake Cafe</h3>
     <p class="meta">大阪・難波</p>
@@ -1124,6 +1457,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="新時代 大阪難波店 大阪・難波 難波站；串燒，便宜">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-119.jpg" alt="新時代 大阪難波店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#119</span>新時代 大阪難波店</h3>
     <p class="meta">大阪・難波</p>
@@ -1133,6 +1469,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="mooken 大阪・心齋橋 心齋橋筋 1-5-26；泡芙排隊名店（週一二不開）；20 顆 ¥1,600，外殼酥脆帶焦糖香氣、卡士達醬，平日排快 30 分鐘；焦糖泡芙買了現場就吃掉">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-120.webp" alt="MooKEN" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#120</span>MooKEN</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1140,9 +1479,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @chenghsu_0525</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @jen_1.5</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @cccrjpxx</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-120.webp" alt="MooKEN" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="元祖麻婆カレー專門店 大阪・難波 難波站；麻婆豆腐 ¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-121.jpg" alt="元祖麻婆カレー專門店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#121</span>元祖麻婆カレー專門店</h3>
     <p class="meta">大阪・難波</p>
@@ -1152,6 +1493,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="yakiniku kitan 大阪・南船場 minamisenba main store；牛排丼飯，便宜好吃，大阪行第一名；另有留言：人生吃過最頂的燒肉，服務跟餐點都很完美，kkday 可訂位">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-122.jpg" alt="Yakiniku KITAN" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#122</span>Yakiniku KITAN</h3>
     <p class="meta">大阪・南船場</p>
@@ -1159,9 +1503,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @623__yun</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @daniel_liu_kz</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-122.jpg" alt="Yakiniku KITAN" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="aburiya 道頓堀御堂筋店 大阪・道頓堀／御堂筋 記得預約；另有留言：道頓堀附近有分店，很方便">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-123.jpg" alt="ABURIYA 道頓堀御堂筋店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#123</span>ABURIYA 道頓堀御堂筋店</h3>
     <p class="meta">大阪・道頓堀／御堂筋</p>
@@ -1171,6 +1517,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="kiki, dashi and spice shokudo 大阪・天神 天神的咖哩飯，價位約 ¥1,000–3,000；留言者說剛剛發現歇業了">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-124.jpg" alt="KIKI, Dashi and Spice Shokudo" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#124</span>KIKI, Dashi and Spice Shokudo</h3>
     <p class="meta">大阪・天神</p>
@@ -1180,6 +1529,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="神戶牛牧場 大阪 神戶牛，好吃、肉很多">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-125.jpg" alt="神戶牛牧場" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#125</span>神戶牛牧場</h3>
     <p class="meta">大阪</p>
@@ -1189,6 +1541,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燒肉一斗 大阪 燒肉；有夠好吃，同行友人每個都念念不忘">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-126.jpg" alt="燒肉一斗" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#126</span>燒肉一斗</h3>
     <p class="meta">大阪</p>
@@ -1198,6 +1553,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="千歲（ちとせ） 大阪 大阪燒，好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-127.jpg" alt="千歲（ちとせ）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#127</span>千歲（ちとせ）</h3>
     <p class="meta">大阪</p>
@@ -1207,6 +1565,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="拉麵 天道 大阪・日本橋 大阪府大阪市中央区日本橋 1-19-7；拉麵，愛吃蔥的話激推，滿滿的蔥、還能自行加洋蔥碎；google 4.6★（1118 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-128.webp" alt="拉麵 天道" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#128</span>拉麵 天道</h3>
     <p class="meta">大阪・日本橋</p>
@@ -1214,9 +1575,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @0403_19</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-128.webp" alt="拉麵 天道" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="玄品 大阪 河豚，生魚片跟魚皮很讚，魚子推薦乾煎">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-129.jpg" alt="玄品" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#129</span>玄品</h3>
     <p class="meta">大阪</p>
@@ -1226,6 +1589,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="炭火焼鳥 とこ葉 なんば店 大阪・難波 烤功超好、炭火味超香，雞心跟雞皮好吃到炸掉，一串台幣不到 50，生雞肉很有名、很新鮮">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-130.jpg" alt="炭火焼鳥 とこ葉 なんば店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#130</span>炭火焼鳥 とこ葉 なんば店</h3>
     <p class="meta">大阪・難波</p>
@@ -1235,6 +1601,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="鶏soba toraや 大阪 拉麵，「好想為了這碗拉麵飛去大阪」；店名來自留言附的地圖連結">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-131.jpg" alt="鶏Soba Toraや" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#131</span>鶏Soba Toraや</h3>
     <p class="meta">大阪</p>
@@ -1244,6 +1613,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="らいと餃子 大阪 餃子、牛肉，非常值得去吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-132.jpg" alt="らいと餃子" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#132</span>らいと餃子</h3>
     <p class="meta">大阪</p>
@@ -1253,6 +1625,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="沾麵 雀 本店（つけ麺 雀 アメ村本店） 大阪・美國村 西心齋橋 2-11-11；沾麵，建議最少點一星辣；google 4.3★（1239 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-133.jpg" alt="沾麵 雀 本店（つけ麺 雀 アメ村本店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#133</span>沾麵 雀 本店（つけ麺 雀 アメ村本店）</h3>
     <p class="meta">大阪・美國村</p>
@@ -1260,9 +1635,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @ttoooya__</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-133.jpg" alt="沾麵 雀 本店（つけ麺 雀 アメ村本店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="壽 sushi たかうち 大阪 板前壽司，女將會英文、主廚會請女將用英文解釋特別菜式">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#134</span>壽 sushi たかうち</h3>
     <p class="meta">大阪</p>
@@ -1272,6 +1649,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="俺の焼肉 大阪・難波 法善寺旁邊；燒肉，「每一口都是我的 all time high」；店名從照片招牌書法體判讀，不確定">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#135</span>俺の焼肉</h3>
     <p class="meta">大阪・難波</p>
@@ -1281,6 +1661,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="大阪國產燒肉 大阪 國產燒肉，超好吃；原文「大阪 國產燒肉 超好吃」，是否為店名不明；照片為燒肉桌菜、無招牌">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#136</span>大阪國產燒肉</h3>
     <p class="meta">大阪</p>
@@ -1290,6 +1673,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="niku no tenma-ya（肉の天満屋） 大阪 燒肉，肉好吃不貴；google 4.7★（1231 則）、¥4,000–5,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-137.jpg" alt="Niku no Tenma-ya（肉の天満屋）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#137</span>Niku no Tenma-ya（肉の天満屋）</h3>
     <p class="meta">大阪</p>
@@ -1297,19 +1683,23 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @peace_y</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-137.jpg" alt="Niku no Tenma-ya（肉の天満屋）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="燒肉曉牛 大阪 燒肉吃到飽，目前燒肉第一名，贏敘敘苑，肉品不馬虎，一人大概 2000 台幣有找，店員都會說中文，厚度的牛排有 4-5 款可選">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-138.jpg" alt="燒肉曉牛" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#138</span>燒肉曉牛</h3>
     <p class="meta">大阪</p>
     <p class="info">燒肉吃到飽，目前燒肉第一名，贏敘敘苑，肉品不馬虎，一人大概 2000 台幣有找，店員都會說中文，厚度的牛排有 4-5 款可選</p>
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @bella_0401__</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-138.jpg" alt="燒肉曉牛" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="重亭 大阪 只有店名＋照片，未寫推薦吃什麼">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-139.jpg" alt="重亭" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#139</span>重亭</h3>
     <p class="meta">大阪</p>
@@ -1319,6 +1709,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="enya namba-sennichimae 大阪・難波千日前 居酒屋，大阪在地人推薦；店名來自留言附的地圖連結">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-140.jpg" alt="Enya Namba-sennichimae" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#140</span>Enya Namba-sennichimae</h3>
     <p class="meta">大阪・難波千日前</p>
@@ -1328,6 +1721,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="梅田 龜壽司 大阪・梅田 壽司；留言只寫店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-141.jpg" alt="梅田 龜壽司" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#141</span>梅田 龜壽司</h3>
     <p class="meta">大阪・梅田</p>
@@ -1337,6 +1733,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="串カツ しろたや 大阪 炸串（串カツ），日本大胃王巨人白石開的店；店名來自照片中的招牌">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-142.jpg" alt="串カツ しろたや" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#142</span>串カツ しろたや</h3>
     <p class="meta">大阪</p>
@@ -1346,6 +1745,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="古樹軒 大阪・心齋橋 大丸心齋橋店地下層美食廣場；紅燒魚翅飯，cp 值超高">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#143</span>古樹軒</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1355,6 +1757,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="くくる 大阪・心齋橋 大丸心齋橋店地下層同層；章魚燒">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-144.jpg" alt="くくる" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#144</span>くくる</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1364,6 +1769,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="吉次牛舌 大阪・心齋橋 心齋橋店：心齋橋筋 2-1-3；牛舌；google 4.4★（676 則）、¥3,000–4,000，18:00 開始營業">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-145.jpg" alt="吉次牛舌" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#145</span>吉次牛舌</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1371,9 +1779,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @dddeanhhh</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @andy10110606</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-145.jpg" alt="吉次牛舌" loading="lazy">
 </article>
 <article class="card" data-area="京都" data-text="猪ㄧ麵屋 京都 麵屋；留言註明京都，未寫推薦吃什麼">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#146</span>猪ㄧ麵屋</h3>
     <p class="meta">京都</p>
@@ -1383,6 +1793,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="風來軒 大阪 豚骨拉麵；留言只寫店名">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#147</span>風來軒</h3>
     <p class="meta">大阪</p>
@@ -1392,6 +1805,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="喝鈍豬排 法善寺橫町店 大阪・法善寺橫町 豬排，念念不忘">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#148</span>喝鈍豬排 法善寺橫町店</h3>
     <p class="meta">大阪・法善寺橫町</p>
@@ -1401,6 +1817,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="铁板神社 大阪 只說超級好吃，未寫吃什麼">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-149.jpg" alt="铁板神社" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#149</span>铁板神社</h3>
     <p class="meta">大阪</p>
@@ -1410,6 +1829,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="らぁ麺はやし田道頓堀店 大阪・道頓堀 道頓堀 1-10-1 道頓堀観光ビル地下 1 階；沾麵／拉麵，沾麵很多層次、加溏心蛋很棒；固力果跑跑人招牌橋下面；雞白湯超級濃郁；google 4.4★（714 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-150.jpg" alt="らぁ麺はやし田道頓堀店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#150</span>らぁ麺はやし田道頓堀店</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1417,9 +1839,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @jed_1203</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @rachiato_63</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @xuu.92</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-150.jpg" alt="らぁ麺はやし田道頓堀店" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="金龍拉麵 御堂筋店 大阪・難波 大阪府大阪市中央区難波 1-7-13；拉麵，立食的用餐區（站著吃），建議先吃原味再用湯匙加配菜">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-151.jpg" alt="金龍拉麵 御堂筋店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#151</span>金龍拉麵 御堂筋店</h3>
     <p class="meta">大阪・難波</p>
@@ -1429,6 +1853,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="二和鳥 大阪・道頓堀 大阪府大阪市中央区道頓堀 1-7-7；燒鳥串燒，十分推介；營業 17:00–22:00（l.o. 21:30），週日公休">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-152.jpg" alt="二和鳥" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#152</span>二和鳥</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1436,9 +1863,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @lw1hhh.koala</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-152.jpg" alt="二和鳥" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="吉野家 大阪 只有店名，未寫推薦吃什麼">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-153.jpg" alt="吉野家" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#153</span>吉野家</h3>
     <p class="meta">大阪</p>
@@ -1448,6 +1877,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="新潟カツ丼タレカツ 心斎橋店 大阪・心齋橋 卡滋丼（豬排丼），肉非常入味，價格大概 ¥1,200 左右">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-154.jpg" alt="新潟カツ丼タレカツ 心斎橋店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#154</span>新潟カツ丼タレカツ 心斎橋店</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1457,6 +1889,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="龜丸拉麵 大阪 只有店名">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#155</span>龜丸拉麵</h3>
     <p class="meta">大阪</p>
@@ -1466,6 +1901,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="hanadako／はなだこ 大阪・梅田 新梅田食道街；章魚燒，小眾、時常大排長龍、位置不好找，關西吃過 10 幾家章魚燒、這家最頂">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-156.jpg" alt="Hanadako／はなだこ" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#156</span>Hanadako／はなだこ</h3>
     <p class="meta">大阪・梅田</p>
@@ -1473,9 +1911,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @haoo__0310</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @wkhn_0717</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-156.jpg" alt="Hanadako／はなだこ" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="北村（kitamura）壽喜燒 大阪 壽喜燒，曾拿過米其林一星；地圖連結未展開，未寫詳細地址">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-157.jpg" alt="北村（KITAMURA）壽喜燒" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#157</span>北村（KITAMURA）壽喜燒</h3>
     <p class="meta">大阪</p>
@@ -1485,6 +1925,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="onigiri gorichan（おにぎりごりちゃん 中崎町本店） 大阪・中崎町 中崎町 1-5-20 tk 大樓 1 階；湯泡飯＋飯糰，不起眼、超驚豔；吃一半可以變茶泡飯；google 4.9★（14,059 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-158.jpg" alt="Onigiri Gorichan（おにぎりごりちゃん 中崎町本店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#158</span>Onigiri Gorichan（おにぎりごりちゃん 中崎町本店）</h3>
     <p class="meta">大阪・中崎町</p>
@@ -1492,9 +1935,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @charlenee915</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @bauer.hung</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @rosana170526</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-158.jpg" alt="Onigiri Gorichan（おにぎりごりちゃん 中崎町本店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="akasaka fukinuki（赤坂ふきぬき 大丸心斎橋店） 大阪・心齋橋 大丸心齋橋本館 10f（心齋橋筋 1-7-1）；鰻魚飯，刺處理很乾淨，推商業午餐；google 4.1★（430 則）、¥2,000–6,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-159.webp" alt="Akasaka Fukinuki（赤坂ふきぬき 大丸心斎橋店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#159</span>Akasaka Fukinuki（赤坂ふきぬき 大丸心斎橋店）</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1502,9 +1947,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @charlenee915</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-159.webp" alt="Akasaka Fukinuki（赤坂ふきぬき 大丸心斎橋店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="afternoon tea 大阪 蛋糕，大愛；未寫分店">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-160.jpg" alt="Afternoon Tea" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#160</span>Afternoon Tea</h3>
     <p class="meta">大阪</p>
@@ -1514,6 +1961,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="kyushu ramen kio dotonbori（九州らーめん亀王 道頓堀店） 大阪・道頓堀 拉麵，cp 值很高、排隊十到二十分鐘；google 4.4★（1736 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-161.jpg" alt="Kyushu Ramen Kio Dotonbori（九州らーめん亀王 道頓堀店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#161</span>Kyushu Ramen Kio Dotonbori（九州らーめん亀王 道頓堀店）</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1523,6 +1973,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="誠平鳥居酒屋 大阪 居酒屋，超好吃，宵夜第一選擇">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-162.jpg" alt="誠平鳥居酒屋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#162</span>誠平鳥居酒屋</h3>
     <p class="meta">大阪</p>
@@ -1532,6 +1985,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="takoyaki ebisu nippombashi（たこ焼きえびす 日本橋店） 大阪・日本橋 日本橋 1-10-12；章魚燒，路邊燒烤店、老闆很熱情、便宜、滿滿章魚燒；google 3.6★（693 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-163.jpg" alt="Takoyaki Ebisu Nippombashi（たこ焼きえびす 日本橋店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#163</span>Takoyaki Ebisu Nippombashi（たこ焼きえびす 日本橋店）</h3>
     <p class="meta">大阪・日本橋</p>
@@ -1539,9 +1995,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @jasmine530ya</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-163.jpg" alt="Takoyaki Ebisu Nippombashi（たこ焼きえびす 日本橋店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="大喜豬排 大阪 豬排，排爆也要吃到">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-164.jpg" alt="大喜豬排" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#164</span>大喜豬排</h3>
     <p class="meta">大阪</p>
@@ -1551,16 +2009,21 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="fugutenjin（ふぐ天神 宗右衛門町なんば店） 大阪・心齋橋 心齋橋筋 2-3-12 鑽石大樓 1 階；河豚套餐，不用預約，生食、燒烤、炸物、火鍋、炊飯，冬天有季節限定（白子）；店長人很好，會拿生前的河豚給你摸、現殺；google 4.4★（149 則）、¥5,000–10,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-165.webp" alt="Fugutenjin（ふぐ天神 宗右衛門町なんば店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#165</span>Fugutenjin（ふぐ天神 宗右衛門町なんば店）</h3>
     <p class="meta">大阪・心齋橋</p>
     <p class="info">心齋橋筋 2-3-12 鑽石大樓 1 階；河豚套餐，不用預約，生食、燒烤、炸物、火鍋、炊飯，冬天有季節限定（白子）；店長人很好，會拿生前的河豚給你摸、現殺；Google 4.4★（149 則）、¥5,000–10,000</p>
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @pilutey</a></p>
-    
+    <p class="tags"><span class="tag label">代表照</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-165.webp" alt="Fugutenjin（ふぐ天神 宗右衛門町なんば店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="御好燒 三平 大阪・心齋橋 心齋橋筋 2-2-10；大阪燒，好吃到下次還想去吃；google 4.3★（857 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-166.jpg" alt="御好燒 三平" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#166</span>御好燒 三平</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1568,9 +2031,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @wulu_0.8.1.3</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-166.jpg" alt="御好燒 三平" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="salon tamago-to-watashi lucua-osaka（サロン卵と私 ルクア大阪） 大阪・梅田 梅田 lucua 大阪；蛋包飯，全部都是日本人在排隊；google 3.2★（275 則）；店名來自留言附的地圖連結，經原留言者本人確認">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-167.jpg" alt="Salon Tamago-to-watashi Lucua-osaka（サロン卵と私 ルクア大阪）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#167</span>Salon Tamago-to-watashi Lucua-osaka（サロン卵と私 ルクア大阪）</h3>
     <p class="meta">大阪・梅田</p>
@@ -1578,9 +2043,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @xinxin_1201</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-167.jpg" alt="Salon Tamago-to-watashi Lucua-osaka（サロン卵と私 ルクア大阪）" loading="lazy">
 </article>
-<article class="card" data-area="大阪" data-text="燒肉 但馬屋 大阪・梅田 梅田 e-ma 百貨五樓（大阪府大阪市北区梅田 1-12-6 e-ma 5f）；燒肉，推薦中餐時段，網路預約只有比較貴的套餐，11:00 一營業現場排也能排到，有 ¥2,000–5,000 多樣套餐可選擇，超便宜超好吃">
+<article class="card" data-area="大阪" data-trip="1" data-text="燒肉 但馬屋 大阪・梅田 梅田 e-ma 百貨五樓（大阪府大阪市北区梅田 1-12-6 e-ma 5f）；燒肉，推薦中餐時段，網路預約只有比較貴的套餐，11:00 一營業現場排也能排到，有 ¥2,000–5,000 多樣套餐可選擇，超便宜超好吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-168.webp" alt="燒肉 但馬屋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#168</span>燒肉 但馬屋</h3>
     <p class="meta">大阪・梅田</p>
@@ -1588,9 +2055,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @sprayflame</a></p>
     <p class="tags"><span class="tag trip">跟行程有關：12/3 梅田下午可參考</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-168.webp" alt="燒肉 但馬屋" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="天ぷらと蕎麦 hi,ki 大阪・梅田 梅田橋下；天婦羅＋蕎麥麵，不會很鹹超好吃，位置有點少、滿人要等一下下">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-169.jpg" alt="天ぷらと蕎麦 Hi,KI" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#169</span>天ぷらと蕎麦 Hi,KI</h3>
     <p class="meta">大阪・梅田</p>
@@ -1600,6 +2069,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="モリタ屋 大阪 關西風壽喜燒；留言只列店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-170.jpg" alt="モリタ屋" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#170</span>モリタ屋</h3>
     <p class="meta">大阪</p>
@@ -1609,6 +2081,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="板前燒肉一抖 大阪 燒肉，只列店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-171.jpg" alt="板前燒肉一抖" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#171</span>板前燒肉一抖</h3>
     <p class="meta">大阪</p>
@@ -1618,6 +2093,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="暁牛難波店 大阪・難波 黑毛和牛吃到飽，避雷：cp 值低、甜點一人只限點一次、上菜慢、加點肉常漏單、時間到還沒吃飽；另有留言附和：難吃又拉肚子，甜點只能依人數份數">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-172.jpg" alt="暁牛難波店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#172</span>暁牛難波店</h3>
     <p class="meta">大阪・難波</p>
@@ -1627,6 +2105,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="牛次郎燒肉 大阪 燒肉，只有店名">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-173.jpg" alt="牛次郎燒肉" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#173</span>牛次郎燒肉</h3>
     <p class="meta">大阪</p>
@@ -1636,6 +2117,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="拉麵 辻（つじ） 大阪・大阪城附近 谷町四丁目站附近；準特製醬油拉麵、迷你叉燒丼">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-174.jpg" alt="拉麵 辻（つじ）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#174</span>拉麵 辻（つじ）</h3>
     <p class="meta">大阪・大阪城附近</p>
@@ -1645,6 +2129,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="麺に光を 大阪・心齋橋／美國村 西心齋橋 2-17-8 レバンガ心斎橋ビル b1 階；拉麵、叉燒飯（叉燒超多顆、骰子牛形狀、噴燈炙燒、淋醬汁）；難波、美國村各有一間；鴨肉そば：京都直送鴨肉配貝湯，很入味又很清爽；google 4.6★（944 則）、¥1,000–2,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-175.jpg" alt="麺に光を" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#175</span>麺に光を</h3>
     <p class="meta">大阪・心齋橋／美國村</p>
@@ -1652,9 +2139,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @tzuyi0702</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @pluus_ju</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @intact_sofa</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-175.jpg" alt="麺に光を" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="okini 大阪・難波 難波附近；和牛吃到飽，一人 ¥5,000，環境堪憂">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-176.jpg" alt="Okini" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#176</span>Okini</h3>
     <p class="meta">大阪・難波</p>
@@ -1664,6 +2153,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="宮田麵兒 大阪・心齋橋 心齋橋附近；沾麵，濃厚豚骨味、加番茄等蔬菜熬的、酸甜解膩，蕎麥麵很有嚼勁，建議 11:00 開門前去；另有留言寫「宮田麵見」，疑為同一家寫法不同">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-177.jpg" alt="宮田麵兒" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#177</span>宮田麵兒</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1673,6 +2165,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="mabo-curry namba store 大阪・難波 麻婆咖喱飯，辣味超過癮">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-178.jpg" alt="Mabo-Curry Namba Store" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#178</span>Mabo-Curry Namba Store</h3>
     <p class="meta">大阪・難波</p>
@@ -1682,6 +2177,9 @@
   </div>
 </article>
 <article class="card" data-area="京都" data-text="kyogoku kaneyo 京都 只說兩間中午去都不用排，未寫推薦吃什麼">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-179.jpg" alt="Kyogoku Kaneyo" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#179</span>Kyogoku Kaneyo</h3>
     <p class="meta">京都</p>
@@ -1691,6 +2189,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="wagyu to buta shinsaibashi（和牛と豚 心斎橋店） 大阪・東心齋橋 東心齋橋 2-5-8 京屋大樓 2f；火鍋／壽喜燒吃到飽，很少有觀光客、有英文菜單；google 4.8★（3291 則）、¥7,000–8,000">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-180.webp" alt="Wagyu to Buta Shinsaibashi（和牛と豚 心斎橋店）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#180</span>Wagyu to Buta Shinsaibashi（和牛と豚 心斎橋店）</h3>
     <p class="meta">大阪・東心齋橋</p>
@@ -1698,9 +2199,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @cc.10171</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-180.webp" alt="Wagyu to Buta Shinsaibashi（和牛と豚 心斎橋店）" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="bake cheese tart 大阪 起司塔，幾乎沒有外國人、都是日本本地人在買，唯一一家買了兩次的店；作者自更正：原拼 back">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-181.jpg" alt="Bake cheese tart" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#181</span>Bake cheese tart</h3>
     <p class="meta">大阪</p>
@@ -1710,6 +2213,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="galette au butter 大阪・心齋橋 大阪高島屋內；留言寫法為產品名，一定要早上去排隊，不然下午一定完售，連續兩個晚上去都完售">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-182.jpg" alt="Galette au butter" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#182</span>Galette au butter</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1719,6 +2225,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="蟹道樂 大阪 螃蟹料理，很多道，很便宜約一千六台幣左右，一定要訂位，四人訂到包廂；可以訂總店就訂總店">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-183.webp" alt="蟹道樂" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#183</span>蟹道樂</h3>
     <p class="meta">大阪</p>
@@ -1726,9 +2235,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @mimi816130</a> ＋ <a href="https://www.threads.com/@cingsyuan0121/post/DQ8GSvwEiCv" target="_blank" rel="noopener">Threads @s.hao.channel</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-183.webp" alt="蟹道樂" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="肉のオカヤマ直売所 大阪 燒肉，去好幾次大阪、燒肉唯一的選擇，有附設烤肉區；店名來自留言附的地圖連結，經原留言者確認「不用買回去，他有附設烤肉區」">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-184.jpg" alt="肉のオカヤマ直売所" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#184</span>肉のオカヤマ直売所</h3>
     <p class="meta">大阪</p>
@@ -1738,6 +2249,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="燃えよ麺助 大阪 拉麵，在台吃 90 幾間、在日吃 15 間，印象最深刻，食量夠大一定要連打，兩碗都很強：鴨醬油（偏鹹、風味重）、干貝清湯，建議先吃干貝">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#185</span>燃えよ麺助</h3>
     <p class="meta">大阪</p>
@@ -1747,6 +2261,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="龍の巣 大阪・心齋橋 心齋橋巷子裡；燒肉ホルモン（內臟燒肉），價格實在、有少見的內臟">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-186.jpg" alt="龍の巣" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#186</span>龍の巣</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1756,6 +2273,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="天満 焼肉 藤四郎 大阪・天滿 燒肉，也有 2-6 人座，午市套餐 ¥1,500–2,500">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-187.jpg" alt="天満 焼肉 藤四郎" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#187</span>天満 焼肉 藤四郎</h3>
     <p class="meta">大阪・天滿</p>
@@ -1765,6 +2285,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="味乃家 大阪・心齋橋 心齋橋附近；大阪燒，年糕鐵板燒超喜歡，章魚燒也超好吃；沒訂位要排一小時多，建議能訂就訂">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-188.jpg" alt="味乃家" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#188</span>味乃家</h3>
     <p class="meta">大阪・心齋橋</p>
@@ -1774,6 +2297,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="十円燒道頓堀店 大阪・道頓堀 十円燒，熱熱的牽絲、好吃">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#189</span>十円燒道頓堀店</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1783,6 +2309,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="本家章魚燒 大阪・道頓堀 章魚燒，裡面章魚腳少說 1.5 公分">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-190.jpg" alt="本家章魚燒" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#190</span>本家章魚燒</h3>
     <p class="meta">大阪・道頓堀</p>
@@ -1792,6 +2321,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="博多串焼き バッテンよかとぉ アメリカ村店 大阪・美國村 串燒，必點烤玉米、肉類、蕎麥麵、炸山藥，兩個人點一大堆吃到撐才 ¥6,000，每一道都超好吃；店員不是很熱情">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-191.jpg" alt="博多串焼き バッテンよかとぉ アメリカ村店" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#191</span>博多串焼き バッテンよかとぉ アメリカ村店</h3>
     <p class="meta">大阪・美國村</p>
@@ -1801,6 +2333,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="八味 大阪 鰻魚飯；留言只說「那一定沒吃過八味的鰻魚飯」">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#192</span>八味</h3>
     <p class="meta">大阪</p>
@@ -1810,6 +2345,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="宇奈とと 大阪 鰻魚飯；留言只說「可能我只適合吃宇奈とと吧」">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-193.jpg" alt="宇奈とと" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#193</span>宇奈とと</h3>
     <p class="meta">大阪</p>
@@ -1819,6 +2357,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="魚伊鰻魚飯 大阪・天神橋筋 鰻魚飯">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#194</span>魚伊鰻魚飯</h3>
     <p class="meta">大阪・天神橋筋</p>
@@ -1828,6 +2369,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="鴨to蔥 大阪 鴨蔥拉麵">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-195.jpg" alt="鴨To蔥" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#195</span>鴨To蔥</h3>
     <p class="meta">大阪</p>
@@ -1837,6 +2381,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="麻婆豆腐シン 大阪 麻婆豆腐，主廚對麻婆豆腐有執著">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#196</span>麻婆豆腐シン</h3>
     <p class="meta">大阪</p>
@@ -1846,6 +2393,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="忍鬨 大阪 厚切蔥鹽牛舌燒肉 ¥1,450；另有留言推測某張牛舌照片是「忍鬨 日本橋店」，未經原留言者確認">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-197.jpg" alt="忍鬨" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#197</span>忍鬨</h3>
     <p class="meta">大阪</p>
@@ -1855,6 +2405,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="荒川肉料理 大阪 肉料理，「會升天」">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-198.jpg" alt="荒川肉料理" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#198</span>荒川肉料理</h3>
     <p class="meta">大阪</p>
@@ -1864,6 +2417,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="harbs 大阪・梅田 千層蛋糕；逛完可以再吃個 harbs 之類的">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-199.jpg" alt="HARBS" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#199</span>HARBS</h3>
     <p class="meta">大阪・梅田</p>
@@ -1873,6 +2429,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="teppan okonomiyaki mitsuki（鉄板 お好み焼き 美月） 大阪 大阪燒、炒麵，海苔、柴魚可自己加；留言者與朋友給了 ¥5,000 小費；google 4.8★（1096 則）、¥1,000–2,000；地圖截圖底部地址被截斷，未寫詳細地址">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#200</span>Teppan Okonomiyaki Mitsuki（鉄板 お好み焼き 美月）</h3>
     <p class="meta">大阪</p>
@@ -1882,6 +2441,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="油そば きりん寺 大阪 油蕎麥麵；店名來自照片碗上的字">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-201.jpg" alt="油そば きりん寺" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#201</span>油そば きりん寺</h3>
     <p class="meta">大阪</p>
@@ -1891,6 +2453,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="揪久拉麵 大阪 拉麵；留言附照片，未寫推薦內容">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#202</span>揪久拉麵</h3>
     <p class="meta">大阪</p>
@@ -1900,6 +2465,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="難波肉劇場 大阪・難波 雞脖子蓋飯；與本頁 #117 肉丼專門店 道頓堀肉劇場疑為同系列，留言寫法不同">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-203.jpg" alt="難波肉劇場" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#203</span>難波肉劇場</h3>
     <p class="meta">大阪・難波</p>
@@ -1909,6 +2477,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="俺たちのカレー 大阪 超級好吃的湯咖哩；店名從照片招牌判讀，招牌左右被裁切，僅能辨認「俺たちのカレー」">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#204</span>俺たちのカレー</h3>
     <p class="meta">大阪</p>
@@ -1917,7 +2488,10 @@
     
   </div>
 </article>
-<article class="card" data-area="大阪" data-text="木津市場 大阪・大國町 批發市場，在地人的廚房；留言說法不一：有人說現在不開放觀光客進去、會白跑一趟，也有人說門口貼告示但還是可以進去、不能在裡面吃東西、有規劃用餐區；建議 8、9 點前到，約 10:30 慢慢收；干貝一盒 8 顆 ¥1,500，帶保冷袋拿回飯店吃；買完可走到旁邊的公園開吃">
+<article class="card" data-area="大阪" data-trip="1" data-text="木津市場 大阪・大國町 批發市場，在地人的廚房；留言說法不一：有人說現在不開放觀光客進去、會白跑一趟，也有人說門口貼告示但還是可以進去、不能在裡面吃東西、有規劃用餐區；建議 8、9 點前到，約 10:30 慢慢收；干貝一盒 8 顆 ¥1,500，帶保冷袋拿回飯店吃；買完可走到旁邊的公園開吃">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-205.jpg" alt="木津市場" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#205</span>木津市場</h3>
     <p class="meta">大阪・大國町</p>
@@ -1925,9 +2499,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @gong_bai</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @pping1004</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @dachuen</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @nanawu_0423</a> ＋ <a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @s.h.huang0110</a></p>
     <p class="tags"><span class="tag trip">跟行程有關：12/3 早上木津市場已在行程內，出發前請再確認是否開放觀光客</span></p>
   </div>
-  <img class="thumb" src="images/sweep-food-205.jpg" alt="木津市場" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="黑門市場 高橋食品豆漿・石橋食品關東煮 大阪・黑門市場 高橋食品超濃豆漿、石橋食品關東煮；另有留言指日本橋 2-2-20 有一家招牌「惣菜の店 石橋」的關東煮（09:00–17:00，週日休息），是否同一家未確認">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-206.jpg" alt="黑門市場 高橋食品豆漿・石橋食品關東煮" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#206</span>黑門市場 高橋食品豆漿・石橋食品關東煮</h3>
     <p class="meta">大阪・黑門市場</p>
@@ -1937,6 +2513,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="磯丸水產旁的京都拉麵（店名未明示） 大阪・千日前 千日前店，難波 rikuro&#x27;s 附近；座標 34°40&#x27;02.3&quot;n 135°30&#x27;11.8&quot;e；店名未寫文字，只在地圖連結裡">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#207</span>磯丸水產旁的京都拉麵（店名未明示）</h3>
     <p class="meta">大阪・千日前</p>
@@ -1946,6 +2525,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="環球影城門口章魚燒店（店名未明示） 大阪・環球影城 環球影城門口右手邊大樓 2～3 樓有很多間章魚燒店；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#208</span>環球影城門口章魚燒店（店名未明示）</h3>
     <p class="meta">大阪・環球影城</p>
@@ -1955,6 +2537,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="難波金魚酒吧（店名未明示） 大阪・難波 地點隱蔽；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#209</span>難波金魚酒吧（店名未明示）</h3>
     <p class="meta">大阪・難波</p>
@@ -1964,6 +2549,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="日本橋女僕餐廳（店名未明示） 大阪・日本橋 女僕餐廳；店名未在留言中寫出">
+  <div class="thumb-wrap">
+    <div class="thumb-ph" aria-hidden="true"><span>美</span></div>
+  </div>
   <div class="card-body">
     <h3><span class="num">#210</span>日本橋女僕餐廳（店名未明示）</h3>
     <p class="meta">大阪・日本橋</p>
@@ -1973,6 +2561,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="taro 大阪・通天閣附近 動物園前～新今宮中間的巷弄小店；豬肉火鍋很驚艷、玉子燒、炸雞超讚；店名讀自照片中的地圖卡片">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-211.jpg" alt="Taro" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#211</span>Taro</h3>
     <p class="meta">大阪・通天閣附近</p>
@@ -1980,9 +2571,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @yrr.721</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-211.jpg" alt="Taro" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="truffle bakery 大阪 松露麵包；店名讀自照片">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-212.jpg" alt="TRUFFLE Bakery" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#212</span>TRUFFLE Bakery</h3>
     <p class="meta">大阪</p>
@@ -1992,6 +2585,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="hannoc 大阪 甜點／蛋糕店；店名讀自照片">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-213.jpg" alt="hannoc" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#213</span>hannoc</h3>
     <p class="meta">大阪</p>
@@ -2001,6 +2597,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="daifuku benzaiten 大阪 大福甜點；google 4.4★">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-214.jpg" alt="Daifuku Benzaiten" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#214</span>Daifuku Benzaiten</h3>
     <p class="meta">大阪</p>
@@ -2008,9 +2607,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @rosana170526</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-214.jpg" alt="Daifuku Benzaiten" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="鮪魚屋黑銀（黑門市場） 大阪・黑門市場 反向警示：¥5,000 多日圓鮪魚生魚片被刷兩盒價格；另見本頁 #31 心齋橋周邊美食特輯（黑銀鮪魚專賣店）">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-215.jpg" alt="鮪魚屋黑銀（黑門市場）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#215</span>鮪魚屋黑銀（黑門市場）</h3>
     <p class="meta">大阪・黑門市場</p>
@@ -2020,6 +2621,9 @@
   </div>
 </article>
 <article class="card" data-area="其他" data-text="lawson 沙拉蛋吐司＋辣味炸雞 日本・lawson 沙拉蛋吐司＋辣味炸雞">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-216.jpg" alt="Lawson 沙拉蛋吐司＋辣味炸雞" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#216</span>Lawson 沙拉蛋吐司＋辣味炸雞</h3>
     <p class="meta">日本・Lawson</p>
@@ -2029,6 +2633,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="自由軒咖哩 大阪・難波 難波第一家洋食咖哩，生雞蛋拌入">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-217.webp" alt="自由軒咖哩" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#217</span>自由軒咖哩</h3>
     <p class="meta">大阪・難波</p>
@@ -2036,9 +2643,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @chiahsi_1107</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-217.webp" alt="自由軒咖哩" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="燒肉 maido wagyuyakiniku 吃到飽 大阪 ¥5,500 和牛吃到飽，店員幫忙烤；店在 5 樓，招牌不明顯，店員在一樓門口招攬客人">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-218.jpg" alt="燒肉 MAIDO Wagyuyakiniku 吃到飽" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#218</span>燒肉 MAIDO Wagyuyakiniku 吃到飽</h3>
     <p class="meta">大阪</p>
@@ -2046,9 +2655,11 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @lllily502241</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-218.jpg" alt="燒肉 MAIDO Wagyuyakiniku 吃到飽" loading="lazy">
 </article>
 <article class="card" data-area="大阪" data-text="time out market（梅田） 大阪・梅田 出現在梅田地圖照片上；細節未在留言文字中寫出">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/thumb-food-219.jpg" alt="Time Out Market（梅田）" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#219</span>Time Out Market（梅田）</h3>
     <p class="meta">大阪・梅田</p>
@@ -2058,6 +2669,9 @@
   </div>
 </article>
 <article class="card" data-area="大阪" data-text="きんのぶた premium 大阪・梅田 大丸百貨正對面馬路的地下道；心目中 no.1 壽喜燒，肉不油膩很耐吃，連吃 2 天；店名讀自照片">
+  <div class="thumb-wrap">
+    <img class="thumb" src="images/sweep-food-220.jpg" alt="きんのぶた PREMIUM" loading="lazy">
+  </div>
   <div class="card-body">
     <h3><span class="num">#220</span>きんのぶた PREMIUM</h3>
     <p class="meta">大阪・梅田</p>
@@ -2065,13 +2679,20 @@
     <p class="src">來源：<a href="https://www.threads.com/@mai.___.1024/post/De07Bz1EzYL" target="_blank" rel="noopener">Threads @pig.yahoo.com.tw</a></p>
     
   </div>
-  <img class="thumb" src="images/sweep-food-220.jpg" alt="きんのぶた PREMIUM" loading="lazy">
 </article>
+</div>
 </main>
 <footer class="foot">
   <p>價錢、營業時間、地址都是原作者貼文當時寫的，不是即時查證，出發前請再確認。細節只在影片裡的標「文案未列細節」，沒寫店名的標「店名未明示」。</p>
   <p><a href="../index.html">← 回到大阪行程表（12/2–12/9）</a></p>
 </footer>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button class="lb-btn" id="lbClose" type="button" aria-label="關閉">×</button>
+  <button class="lb-btn" id="lbPrev" type="button" aria-label="上一張">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-btn" id="lbNext" type="button" aria-label="下一張">›</button>
+</div>
 <script src="main.js"></script>
 </body>
 </html>

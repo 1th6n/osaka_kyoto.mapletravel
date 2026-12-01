@@ -25,11 +25,12 @@
     });
     render();
   }
-  // ---- List page: search + area filter ----
+  // ---- List page: search + area filter + trip filter ----
   var q = document.getElementById('q');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   if (q && cards.length) {
     var area = '全部';
+    var tripOnly = false;
     var countEl = document.getElementById('count');
     var noEl = document.getElementById('noresults');
     var total = cards.length;
@@ -39,7 +40,8 @@
       cards.forEach(function(c){
         var okArea = (area === '全部') || (c.dataset.area || '').split(' ').indexOf(area) !== -1;
         var okText = !query || (c.dataset.text || '').indexOf(query) !== -1;
-        var show = okArea && okText;
+        var okTrip = !tripOnly || c.dataset.trip === '1';
+        var show = okArea && okText && okTrip;
         c.hidden = !show;
         if (show) shown++;
       });
@@ -47,13 +49,65 @@
       if (noEl) noEl.hidden = shown !== 0;
     }
     q.addEventListener('input', apply);
-    Array.prototype.forEach.call(document.querySelectorAll('.area-btn'), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll('.area-btn[data-area]'), function(b){
       b.addEventListener('click', function(){
         area = b.dataset.area;
-        Array.prototype.forEach.call(document.querySelectorAll('.area-btn'), function(x){ x.classList.toggle('on', x === b); });
+        Array.prototype.forEach.call(document.querySelectorAll('.area-btn[data-area]'), function(x){ x.classList.toggle('on', x === b); });
         apply();
       });
     });
+    var tripBtn = document.getElementById('tripBtn');
+    if (tripBtn) {
+      tripBtn.addEventListener('click', function(){
+        tripOnly = !tripOnly;
+        tripBtn.classList.toggle('on', tripOnly);
+        tripBtn.setAttribute('aria-pressed', tripOnly ? 'true' : 'false');
+        apply();
+      });
+    }
     apply();
+  }
+  // ---- Lightbox: click a thumbnail to view the full image ----
+  var lb = document.getElementById('lightbox');
+  if (lb) {
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    var currentList = [];
+    var currentIdx = 0;
+    function visibleThumbs(){
+      return Array.prototype.slice.call(document.querySelectorAll('.card:not([hidden]) .thumb'));
+    }
+    function show(i){
+      currentList = visibleThumbs();
+      if (!currentList.length) return;
+      currentIdx = (i + currentList.length) % currentList.length;
+      var t = currentList[currentIdx];
+      lbImg.src = t.src;
+      lbImg.alt = t.alt || '';
+      lbCap.textContent = t.alt || '';
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', function(ev){
+      var t = ev.target.closest ? ev.target.closest('.thumb') : null;
+      if (t) {
+        var list = visibleThumbs();
+        show(list.indexOf(t));
+      }
+    });
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', function(){ show(currentIdx - 1); });
+    document.getElementById('lbNext').addEventListener('click', function(){ show(currentIdx + 1); });
+    lb.addEventListener('click', function(ev){ if (ev.target === lb) closeLb(); });
+    document.addEventListener('keydown', function(ev){
+      if (lb.hidden) return;
+      if (ev.key === 'Escape') closeLb();
+      else if (ev.key === 'ArrowLeft') show(currentIdx - 1);
+      else if (ev.key === 'ArrowRight') show(currentIdx + 1);
+    });
   }
 })();
