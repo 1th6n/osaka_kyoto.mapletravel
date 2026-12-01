@@ -70,8 +70,25 @@
       .ov .d{font-size:.85rem;color:var(--ink2)}
 
       /* ---------- Booking reminders ---------- */
-      .booksec{margin:20px 0 6px;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:20px 20px 16px;box-shadow:var(--shadow)}
-      .booksec>h2{font-family:"Noto Serif TC",serif;font-size:1.55rem;font-weight:900;margin:0 0 8px;color:var(--accent)}
+      .booksec{margin:20px 0 6px;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+      /* Collapsed-by-default header bar: the whole strip is one big button
+         with a tinted background, a summary line and a pill CTA, so the
+         section never looks empty or missing while folded. The script
+         right after the section owns the .expanded class and the body's
+         animated max-height. */
+      .book-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:100%;appearance:none;text-align:left;background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+      .book-toggle:hover{filter:brightness(1.03)}
+      .book-toggle .bt-title{font-family:"Noto Serif TC",serif;font-size:1.4rem;font-weight:900;color:var(--accent);line-height:1.3}
+      .book-toggle .bt-meta{font-size:.86rem;font-weight:700;color:var(--ink2)}
+      .book-toggle .bt-cta{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border-radius:999px;padding:7px 16px;font-size:.9rem;font-weight:900;white-space:nowrap}
+      .book-toggle .bt-chev{display:inline-block;font-size:.78rem;transition:transform .25s ease}
+      .booksec.expanded .book-toggle .bt-chev{transform:rotate(180deg)}
+      .book-body{overflow:hidden;transition:max-height .38s ease,opacity .3s ease}
+      .booksec:not(.expanded) .book-body{max-height:0;opacity:0}
+      .book-body>.seclead:first-child{margin-top:14px}
+      @media (prefers-reduced-motion: reduce){
+        .book-body,.book-toggle .bt-chev{transition:none}
+      }
       .booksec h3.bsub{font-size:1.08rem;font-weight:900;margin:20px 0 6px}
       .booksec h3.bsub:first-of-type{margin-top:14px}
       .bookgrid{display:grid;gap:12px;margin-top:12px}
@@ -719,7 +736,12 @@
       </section>
 
       <section class="booksec" id="booking" aria-label="訂位提醒與注意事項">
-        <h2>📌 訂位提醒與注意事項</h2>
+        <button class="book-toggle" id="bookToggle" type="button" aria-expanded="false" aria-controls="bookBody">
+          <span class="bt-title">📌 訂位提醒與注意事項</span>
+          <span class="bt-meta">已訂 1 項（燒肉力丸）・待選／待確認 5 張卡＋29 家待確認清單</span>
+          <span class="bt-cta"><span class="bt-chev" aria-hidden="true">▼</span><span class="bt-label">展開查看</span></span>
+        </button>
+        <div class="book-body" id="bookBody">
         <p class="seclead" style="margin-bottom:0">美食清單 45 家店＋木津市場裡，<b>已經查到「需訂位」的先照下面 5 張卡處理</b>；12/5 嵐山午餐與 12/7 晚餐都還是<b>待選、尚未決定</b>，卡片只列候選與訂法，不要當成已經選定。其餘標「訂位待確認」的 29 家另外列在後面，<b>不要當成全都要訂</b>，出發前再逐家確認就好。怎麼訂只寫已經查到的訂法，沒查到的就寫「待確認」，不亂猜。</p>
 
         <h3 class="bsub">一、先訂位／待決清單（依行程日期排）</h3>
@@ -822,7 +844,48 @@
           <div class="booknote"><b>💴 價格都是約略範圍。</b>清單裡的價格出發前再對一次店家官網或 Tabelog，編預算前務必先確認，不要照單一數字抓。</div>
         </div>
         <p class="booksmall"><b>另外三個小提醒（跟訂位分開看）：</b>現金——新世界一帶多家小店只收現金（八重勝、てんぐ、きじ、新福菜館等），木津市場多數店也只收現金，金龍拉麵的食券機刷卡也不穩，出門先領一筆現金最保險；排隊——免訂位的名店盡量避開尖峰（よしむら與人類みな麺類避開 12:00–13:00、串炸達摩總本店尖峰等 20–60 分），把排隊時間留給真的想吃的店；永觀堂夜楓——12/5 晚上在京都，夜間拜觀 17:30–20:30、只到 12/6，祇園晚餐前後順路去，不要排錯天。</p>
+        </div>
       </section>
+      <script>
+        // Booking reminders section: collapsed by default at every width.
+        // The header strip is one big button; clicking it expands the body,
+        // clicking again folds it back. The chevron rotates via the
+        // .expanded class in CSS, and the CTA label flips between
+        // 「展開查看」 and 「收起」. In-memory UI state only.
+        (function(){
+          var sec = document.getElementById('booking');
+          var btn = document.getElementById('bookToggle');
+          var body = document.getElementById('bookBody');
+          if (!sec || !btn || !body) return;
+          var label = btn.querySelector('.bt-label');
+          var open = false, clearTimer = null;
+          function setOpen(next, animate){
+            if (clearTimer){ clearTimeout(clearTimer); clearTimer = null; }
+            open = next;
+            sec.classList.toggle('expanded', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (label) label.textContent = open ? '收起' : '展開查看';
+            if (!animate){
+              body.style.maxHeight = open ? 'none' : '0px';
+              return;
+            }
+            if (open){
+              body.style.maxHeight = body.scrollHeight + 'px';
+              // Release the fixed height once settled so the body can
+              // re-wrap freely if the viewport changes size.
+              clearTimer = setTimeout(function(){ if (open) body.style.maxHeight = 'none'; }, 430);
+            } else {
+              // Pin the current height first so closing animates smoothly
+              // even from the released 'none' state.
+              body.style.maxHeight = body.scrollHeight + 'px';
+              void body.offsetHeight;
+              body.style.maxHeight = '0px';
+            }
+          }
+          btn.addEventListener('click', function(){ setOpen(!open, true); });
+          setOpen(false, false);
+        })();
+      </script>
 
       <nav class="visualnav" aria-label="圖像快速導覽">
         <a class="vtile" href="#d6"><img src="images/img-013.jpg" alt="京都清水寺木造舞台與滿山紅葉" /><span class="vscrim"></span><span class="vt">楓葉主場<small>清水寺・嵐山・箕面・大阪城</small></span></a>
