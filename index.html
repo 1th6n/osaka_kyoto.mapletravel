@@ -506,6 +506,15 @@
       .bv-face-l{fill:rgba(16,38,96,.38);stroke:#33549c;stroke-width:1.2}
       .bv-face-r{fill:rgba(24,54,128,.32);stroke:#33549c;stroke-width:1.2}
       .bv-slab{cursor:pointer}
+      .bv-hit{fill:#ffffff;fill-opacity:0;stroke:none;pointer-events:all;cursor:pointer}
+      @media(hover:hover){
+        .bv-slab:hover .bv-face-t{fill:rgba(70,150,255,.42);stroke:#8fd4ff;stroke-width:1.6}
+        .bv-slab:hover .bv-face-l{fill:rgba(40,100,220,.45);stroke:#8fd4ff}
+        .bv-slab:hover .bv-face-r{fill:rgba(50,120,240,.40);stroke:#8fd4ff}
+        .bv-slab:hover .bv-flabel{fill:#bfe6ff}
+        .bv-slab.unv:hover .bv-face-t{fill:rgba(130,140,160,.07);stroke:#5d6a80;stroke-width:1.2}
+        .bv-slab.unv:hover .bv-face-l,.bv-slab.unv:hover .bv-face-r{fill:rgba(130,140,160,.07);stroke:#5d6a80}
+      }
       .bv-slab:focus-visible{outline:none}
       .bv-slab:focus-visible .bv-face-t{stroke:#fff;stroke-width:2}
       .bv-slab.on{filter:drop-shadow(0 0 9px rgba(90,190,255,.85))}
@@ -532,6 +541,35 @@
         .bv-side{flex:none;overflow:visible;padding:10px 16px 20px}
         .bv-head h3{font-size:1.18rem}
       }
+      /* ---------- Umeda shop detail sheet (photo + intro + market rating) ---------- */
+      .sd-backdrop{position:fixed;inset:0;z-index:130;background:rgba(12,9,7,.62);opacity:0;transition:opacity .26s ease}
+      .sd-backdrop.show{opacity:1}
+      .sd-backdrop[hidden]{display:none !important}
+      .sd-sheet{position:fixed;left:0;right:0;bottom:0;z-index:131;margin:0 auto;width:100%;max-width:600px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.42);transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.9,.3,1);-webkit-overflow-scrolling:touch}
+      .sd-sheet.show{transform:translateY(0)}
+      .sd-sheet[hidden]{display:none !important}
+      @media(min-width:760px){.sd-sheet{border-radius:20px;margin-bottom:18px}}
+      @media (prefers-reduced-motion: reduce){.sd-sheet,.sd-backdrop{transition:none}}
+      .sd-handle{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:10px 0 4px;background:var(--surface)}
+      .sd-handle i{display:block;width:44px;height:5px;border-radius:999px;background:var(--line)}
+      .sd-close{position:absolute;top:12px;right:12px;z-index:6;width:2.6rem;height:2.6rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+      .sd-close:hover{border-color:var(--accent);color:var(--accent)}
+      .sd-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      .sd-media{background:var(--surface2)}
+      .sd-media img{width:100%;max-height:300px;object-fit:cover;display:block}
+      .sd-body{padding:14px 20px 22px}
+      .sd-kick{margin:0 0 2px;font-size:.76rem;font-weight:900;letter-spacing:.06em;color:var(--accent)}
+      .sd-body h3{margin:0 0 3px;font-size:1.28rem;font-weight:900;line-height:1.35}
+      .sd-loc{margin:0;font-size:.92rem;font-weight:700;color:var(--ink2)}
+      .sd-note{margin:8px 0 0;font-size:.86rem;color:var(--ink);background:var(--accent-soft);border-radius:9px;padding:7px 11px}
+      .sd-intro{margin:10px 0 0;font-size:.95rem;line-height:1.65;color:var(--ink)}
+      .sd-rate{margin:12px 0 0;font-size:.95rem;font-weight:900}
+      .sd-rate .sd-stars{color:#e8a13a;letter-spacing:.04em}
+      .sd-rate .sd-src{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--ink2)}
+      .sd-links{margin:12px 0 0;font-size:.92rem}
+      .umdshopbtn{appearance:none;background:none;border:none;padding:0;font:inherit;font-weight:900;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+      .umdshopbtn:hover{color:var(--ink)}
+      .umdshopbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
       .photocap{font-size:.74rem;color:var(--ink2);margin:0;padding:7px 14px 0}
       .shopcard .photocap{padding:7px 14px 0}
       .allshop .sbody p{margin:0 0 5px}
@@ -2212,7 +2250,7 @@
 <li><b>JOURNAL STANDARD</b>（LUCUA 3F）— 跟 BEAMS 同層，順路一起逛。</li>
 <li><b>atmos</b>（LUCUA 5F）— 球鞋主力。</li>
 <li><b>WEGO／stussy／HUF／XLARGE</b>（HEP FIVE 5F）— 街頭潮流集中在這一層。</li>
-<li><b>Kolor</b>（HEP FIVE 2F）</li>
+<li><b>Kolor</b>（HEP FIVE 2F）— HEP FIVE 樓層指南未列出，分店存在性待確認。</li>
 </ul>
 </div>
 <div class="umdcat">
@@ -2238,11 +2276,12 @@
 <h4>🎮 動漫・IP</h4>
 <p class="umdcat-fit">適合：寶可夢、任天堂、Chiikawa 與扭蛋愛好者。</p>
 <ul>
-<li><b>寶可夢中心大阪＋任天堂大阪</b>（大丸 13F）— 梅田動漫的第一站。</li>
+<li><b>寶可夢中心大阪＋任天堂大阪</b>（13F，現屬 LUCUA SOUTH，位置不變）— 梅田動漫的第一站。</li>
 <li><b>Chiikawa Land</b>（阪急三番街 北館 B1）— 同棟還有 Kiddy Land。</li>
 <li><b>JUMP SHOP／MARVEL STORE</b>（HEP FIVE 6F）</li>
 <li><b>Bandai Namco Cross Store</b>（HEP FIVE 8–9F）— 扭蛋、海賊王卡牌、塔麻可吉。</li>
-<li><b>POP MART</b>（LUCUA 1100 4F）</li>
+<li><b>POP MART</b>（LUCUA 1100 4F，期間限定 POPUP；另有 LUCUA SOUTH 13F 直營店）</li>
+<li><b><button type="button" class="umdshopbtn" data-shopdetail="nu-godzilla-store-umeda">哥吉拉商店</button></b>（NU 茶屋町 7F，2026/4/6 由大丸 5F 移轉）— 點店名看詳情。</li>
 <li><b>金子眼鏡</b>（LUCUA 1100 7F）／<b>999.9 眼鏡</b>（LUCUA 1100 8F）— 眼鏡品牌順路看。</li>
 </ul>
 </div>
@@ -2250,16 +2289,16 @@
 <h4>🍜 美食・伴手禮</h4>
 <p class="umdcat-fit">適合：逛街途中要吃飯、離開前集中買伴手禮的人。</p>
 <ul>
-<li><b>阪急百貨 B1／B2 食品賣場</b> — 梅田伴手禮主場。</li>
-<li><b>LUCUA B2 美食街／10F 餐廳</b> — 大阪站旁吃飯最方便。</li>
+<li><b>阪急百貨 B1／B2 食品賣場</b> — 梅田伴手禮主場：LUPICIA（B2）、Grand Calbee（B1F）、ÉCHIRÉ（B2F）都在這棟。</li>
+<li><b>LUCUA 1100 B2F バルチカ／LUCUA 10F 餐廳</b> — 大阪站旁吃飯最方便。</li>
 <li><b>EST FOODHALL</b>（梅田EST B1）— 東側潮流區的美食街。</li>
-<li><b>大丸 B1／B2 食品</b> — LUPICIA、Grand Calbee、ÉCHIRÉ 等伴手禮品牌。</li>
+<li><b>大丸 B1／B2 食品</b> — 食品樓層，逛街途中順路補給。</li>
 </ul>
 </div>
 </div>
 
 <h3 class="shopsub">百貨樓層剖面：五棟樓，每一層有什麼（點樓板或店家互相對照）</h3>
-<p class="seclead">先選一棟樓：左邊是這棟樓的 2D 剖面（樓層由下往上疊，B 段在最下面、頂樓在最上面），右邊是依樓層分組的店家清單。點店家，左邊對應的樓板會亮起來，並顯示小資訊卡；點樓板，右邊該層的店家會跟著標亮。灰階虛線的樓層是本頁尚未核實的樓層，只保留樓的形狀、不填店家。</p>
+<p class="seclead">先選一棟樓：左邊是這棟樓的 2D 剖面（樓層由下往上疊，B 段在最下面、頂樓在最上面），右邊是依樓層分組的店家清單。點店家，左邊對應的樓板會亮起來，並跳出該店的詳情小卡（有實照的店附照片，加上中文介紹與市面評價）；點樓板，右邊該層的店家會跟著標亮。灰階虛線的樓層是本頁尚未核實的樓層，只保留樓的形狀、不填店家。</p>
 <div class="xfchips" id="xftabs" role="group" aria-label="選擇百貨建築">
 <button class="xftab" type="button" data-xf="lucua" aria-pressed="true">LUCUA</button>
 <button class="xftab" type="button" data-xf="lucua1100" aria-pressed="false">LUCUA 1100</button>
@@ -2291,25 +2330,26 @@
       {f:"9F", span:1, items:[{n:"LOFT", d:"生活雜貨與文具"}]},
       {f:"8F", span:1, items:[{n:"MUJI 無印良品", d:"衣料與生活雜貨"}, {n:"Francfranc", d:"家居雜貨"}, {n:"LUSH", d:"美妝保養品牌"}, {n:"MOOMIN SHOP", d:"嚕嚕米周邊商品"}]},
       {f:"7F", span:1, items:[{n:"FREAK'S STORE 男裝", d:"男裝在 7F、女裝在 3F"}, {n:"URBAN RESEARCH", d:"日系選品店"}]},
-      {f:"6F", span:1, items:[{n:"DIESEL", d:"時裝品牌"}]},
-      {f:"5F", span:1, items:[{n:"atmos", d:"球鞋店"}]},
+      {f:"6F", span:1, unv:true},
+      {f:"5F", span:1, items:[{n:"atmos", d:"球鞋店"}, {n:"DIESEL", d:"丹寧時裝品牌"}]},
       {f:"4F", span:1, unv:true},
       {f:"3F", span:1, items:[{n:"BEAMS", d:"含 purple label、PILGRIM、Barbour"}, {n:"JOURNAL STANDARD", d:"日系潮流選品"}, {n:"FREAK'S STORE 女裝", d:"女裝在 3F、男裝在 7F"}]},
       {f:"2F", span:1, items:[{n:"lululemon", d:"瑜伽・運動服飾"}]},
       {f:"1F", span:1, unv:true},
       {f:"B1", span:1, unv:true},
-      {f:"B2", span:1, items:[{n:"銀座篝", d:"雞白湯拉麵"}, {n:"旧ヤム鐵道", d:"咖哩店"}, {n:"Truffle Mini", d:"B2 美食街店家"}]}
+      {f:"B2", span:1, unv:true}
     ]},
     lucua1100: { name: "LUCUA 1100", addr: "梅田 3-1-3（與 LUCUA 相鄰、2F 有連通橋）", hours: "約 10:30–20:30", q: "LUCUA 1100 梅田 大阪", floors: [
       {f:"8F", span:1, items:[{n:"Red Wing", d:"工裝靴品牌"}, {n:"THE NORTH FACE", d:"戶外品牌（8F 男裝樓層）"}, {n:"Nigel Cabourn", d:"英倫工裝時裝"}, {n:"999.9 眼鏡", d:"眼鏡品牌"}]},
       {f:"7F", span:1, items:[{n:"金子眼鏡", d:"眼鏡品牌"}]},
-      {f:"6F", span:1, items:[{n:"KEEN", d:"戶外鞋品牌"}, {n:"MERRELL", d:"戶外鞋品牌"}, {n:"Gramicci", d:"戶外攀岩服飾"}, {n:"Snow Peak", d:"露營戶外品牌"}, {n:"ABC-MART", d:"鞋類量販"}, {n:"A&F COUNTRY", d:"戶外選品店"}]},
+      {f:"6F", span:1, items:[{n:"KEEN", d:"戶外鞋品牌"}, {n:"MERRELL", d:"戶外鞋品牌"}, {n:"Gramicci", d:"戶外攀岩服飾"}, {n:"Snow Peak", d:"露營戶外品牌"}, {n:"ABC-MART GRAND STAGE", d:"鞋類量販旗艦業態"}, {n:"A&F COUNTRY", d:"戶外選品店"}]},
       {f:"5F", span:1, items:[{n:"Disney Store", d:"迪士尼官方商店"}]},
-      {f:"4F", span:1, items:[{n:"POP MART", d:"潮玩盲盒"}]},
+      {f:"4F", span:1, items:[{n:"POP MART", d:"潮玩盲盒（期間限定 POPUP；另有 LUCUA SOUTH 13F 直營店）"}]},
       {f:"3F", span:1, items:[{n:"@cosme OSAKA", d:"美妝選品主場"}, {n:"Aesop", d:"美妝保養品牌"}, {n:"Barbour", d:"戶外時裝品牌"}]},
       {f:"2F", span:1, items:[{n:"TRUFFLE Mini", d:"麵包店"}, {n:"IPSA", d:"美妝保養品牌"}, {n:"Jo Malone", d:"香氛品牌"}, {n:"SABON", d:"美妝保養品牌"}]},
       {f:"1F", span:1, unv:true},
-      {f:"B1", span:1, items:[{n:"UNIQLO", d:"平價基本款，與 GU 同層"}, {n:"GU", d:"流行款與褲款，比 Uniqlo 再便宜"}]}
+      {f:"B1", span:1, items:[{n:"UNIQLO", d:"平價基本款，與 GU 同層"}, {n:"GU", d:"流行款與褲款，比 Uniqlo 再便宜"}]},
+      {f:"B2F", span:1, items:[{n:"銀座篝", d:"雞白湯拉麵（B2F バルチカ）"}, {n:"旧ヤム鐵道", d:"咖哩店（B2F バルチカ）"}]}
     ]},
     hepfive: { name: "HEP FIVE", addr: "角田町 5-15（B2F–9F）", hours: "商店 11:00–21:00", q: "HEP FIVE 梅田 大阪", floors: [
       {f:"8F–9F", span:2, items:[{n:"Bandai Namco Cross Store", d:"扭蛋、ONE PIECE 卡牌店、塔麻可吉店、namco 電玩，營業至 22:30"}]},
@@ -2318,13 +2358,13 @@
       {f:"5F", span:1, items:[{n:"stussy", d:"街頭潮流品牌"}, {n:"adidas Originals", d:"運動潮流"}, {n:"HUF", d:"街頭品牌"}, {n:"XLARGE", d:"街頭品牌"}, {n:"RIPNDIP", d:"街頭品牌"}, {n:"WEGO", d:"年輕流行服飾"}, {n:"Rageblue", d:"年輕潮流男裝"}]},
       {f:"4F", span:1, items:[{n:"Disney Store", d:"迪士尼官方商店"}, {n:"Sanrio vivitix", d:"三麗鷗周邊商品"}, {n:"蠟筆小新官方店", d:"蠟筆小新周邊商品"}, {n:"PLAZA", d:"雜貨選品店"}]},
       {f:"3F", span:1, items:[{n:"GYDA", d:"女裝品牌"}, {n:"JEANASIS", d:"女裝品牌"}]},
-      {f:"2F", span:1, items:[{n:"Kolor", d:"時裝品牌"}]},
+      {f:"2F", span:1, items:[{n:"Kolor", d:"時裝品牌（分店存在性待確認）"}]},
       {f:"1F", span:1, items:[{n:"BEAMS STREET", d:"含 purple label、GRAMICCI、SSZ、始祖鳥、Danton"}, {n:"Dr. Martens", d:"靴鞋品牌"}, {n:"章魚燒市場", d:"章魚燒店"}]},
       {f:"B1F", span:1, items:[{n:"退稅櫃台", d:"退稅在 B1F 辦理"}]},
       {f:"B2F", span:1, unv:true}
     ]},
     daimaru: { name: "大丸梅田店", addr: "梅田 3-1-1", hours: "約 10:00–20:30", q: "大丸梅田店", floors: [
-      {f:"13F", span:1, items:[{n:"寶可夢中心大阪", d:"寶可夢官方商店"}, {n:"任天堂大阪", d:"任天堂官方商店"}, {n:"哥吉拉商店", d:"哥吉拉周邊商品"}]},
+      {f:"13F", span:1, items:[{n:"寶可夢中心大阪", d:"寶可夢官方商店（13F，現屬 LUCUA SOUTH，位置不變）"}, {n:"任天堂大阪", d:"任天堂官方商店（13F，現屬 LUCUA SOUTH，位置不變）"}]},
       {f:"12F", span:1, unv:true},
       {f:"11F", span:1, unv:true},
       {f:"10F", span:1, unv:true},
@@ -2334,7 +2374,7 @@
       {f:"3F", span:1, unv:true},
       {f:"2F", span:1, items:[{n:"SK-II", d:"高級美妝"}, {n:"Shiseido", d:"美妝保養"}]},
       {f:"1F", span:1, unv:true},
-      {f:"B1–B2", span:2, items:[{n:"LUPICIA", d:"茶葉專賣"}, {n:"Grand Calbee", d:"Calbee 高級伴手禮"}, {n:"ÉCHIRÉ", d:"奶油甜點伴手禮"}]}
+      {f:"B1–B2", span:2, items:[{n:"食品賣場", d:"B1／B2 食品樓層（個別店家未逐一核實）"}]}
     ]},
     hankyu: { name: "阪急梅田本店", addr: "角田町 8-7", hours: "約 10:00–20:00", q: "阪急百貨店 梅田本店", floors: [
       {f:"8F", span:1, items:[{n:"THE NORTH FACE", d:"部分 purple label"}, {n:"F/CE", d:"日系戶外，包包多"}, {n:"WIND AND SEA", d:"潮流品牌"}, {n:"RAFLUM", d:"設計感綠植，僅供欣賞"}]},
@@ -2345,12 +2385,13 @@
       {f:"3F", span:1, unv:true},
       {f:"2F", span:1, unv:true},
       {f:"1F", span:1, unv:true},
-      {f:"B1–B2", span:2, items:[{n:"美食街・伴手禮", d:"B1／B2 食品賣場，梅田伴手禮主場"}]}
+      {f:"B1F", span:1, items:[{n:"Grand Calbee", d:"Calbee 高級洋芋片伴手禮"}]},
+      {f:"B2F", span:1, items:[{n:"LUPICIA", d:"世界茶葉專賣（B2 銘茶賣場）"}, {n:"ÉCHIRÉ", d:"發酵奶油甜點伴手禮"}]}
     ],
     mens: { f: "阪急男士館 5F", items: [
       {n:"RRL", d:"美式復古品牌"},
       {n:"NEIGHBORHOOD", d:"潮流品牌"},
-      {n:"BILLY'S", d:"球鞋集合店"}
+      {n:"BILLY'S ENT", d:"球鞋選貨店"}
     ]}}
   };
   window.UMEDA_XF = XF;
@@ -2442,7 +2483,12 @@
   listEl.addEventListener("click", function(e){
     var c = e.target.closest(".xfstore"); if (!c) return;
     var fi = c.getAttribute("data-fi");
-    select(fi === "m" ? "m" : parseInt(fi, 10), parseInt(c.getAttribute("data-si"), 10));
+    var fiv = fi === "m" ? "m" : parseInt(fi, 10);
+    var siv = parseInt(c.getAttribute("data-si"), 10);
+    select(fiv, siv);
+    var fl2 = floorOf(fiv);
+    var it2 = fl2 && fl2.items ? fl2.items[siv] : null;
+    if (it2 && window.openUmedaShopFor) window.openUmedaShopFor(fi === "m" ? "mens" : cur, it2.n);
   });
   render("lucua");
 })();
@@ -2450,7 +2496,7 @@
 
 <div class="shopalert">
 <h3>🧭 到梅田先這樣逛（跟下方 12/3 路線同一條線）</h3>
-<p>先鎖定 <b>1–2 個分類</b>，照分類找店，不要漫無目的亂逛：<b>平價</b>先攻 LINKS UMEDA 與 LUCUA 1100（大阪站兩側、2F 連通橋相連）；<b>潮流</b>去 HEP FIVE 與 LUCUA；<b>動漫</b>直上大丸 13F。逛累了去 <b>Grand Front</b> 坐下來吃飯休息，或去 <b>うめきた温泉蓮</b> 泡湯＋岩盤浴。最後提醒：<b>一天逛不完是正常的，看到喜歡的先買</b>——梅田很容易迷路，猶豫完通常很難找回原路。這套分類就是下方「12/3 下午建議走法」的找店方式：路線決定先後順序，分類卡決定每棟進去找什麼。</p>
+<p>先鎖定 <b>1–2 個分類</b>，照分類找店，不要漫無目的亂逛：<b>平價</b>先攻 LINKS UMEDA 與 LUCUA 1100（大阪站兩側、2F 連通橋相連）；<b>潮流</b>去 HEP FIVE 與 LUCUA；<b>動漫</b>直上 13F（寶可夢中心大阪＋任天堂大阪，現屬 LUCUA SOUTH，位置不變）。逛累了去 <b>Grand Front</b> 坐下來吃飯休息，或去 <b>うめきた温泉蓮</b> 泡湯＋岩盤浴。最後提醒：<b>一天逛不完是正常的，看到喜歡的先買</b>——梅田很容易迷路，猶豫完通常很難找回原路。這套分類就是下方「12/3 下午建議走法」的找店方式：路線決定先後順序，分類卡決定每棟進去找什麼。</p>
 </div>
 
 <div class="shopalert tax">
@@ -2462,7 +2508,7 @@
 <h3 class="shopsub">12/3 下午建議走法（照連通圖排，逛不完就斷在任一點）</h3>
 <ol class="shoptrip">
 <li><b>大阪站出發 → LUCUA</b>（lululemon 在 2F、BEAMS 在 3F）<b>→ LUCUA 1100</b>（中間橫向穿過大阪站中央口）</li>
-<li><b>→ 大丸</b>（13F 寶可夢中心大阪＋任天堂大阪）<b>→ 阪神／阪急</b>（上方橫向、左側縱向都連通）</li>
+<li><b>→ 大丸／LUCUA SOUTH</b>（13F 寶可夢中心大阪＋任天堂大阪，2026/4/5 起改屬 LUCUA SOUTH，位置不變）<b>→ 阪神／阪急</b>（上方橫向、左側縱向都連通）</li>
 <li><b>→ HEP FIVE → 梅田EST</b>（都在東側角田町一帶，年輕潮流區）</li>
 <li><b>→ 友都八喜 LINKS UMEDA → Grand Front</b>（友都八喜 ↔ 南館 2F 連通，南館上二樓到 Grand Front 北館）</li>
 <li><b>→ 梅田藍天大廈空中庭園夜景</b>收尾（Day 2 晚上原本就排這裡）。</li>
@@ -2479,14 +2525,14 @@
 <tr><td><b>LUCUA 5F</b></td><td>atmos（球鞋）</td></tr>
 <tr><td><b>LUCUA 7F</b></td><td>FREAK'S STORE（男裝；女裝在 3F）</td></tr>
 <tr><td><b>LUCUA 1100 3F</b></td><td>Barbour</td></tr>
-<tr><td><b>LUCUA 1100 6F</b></td><td>Snow Peak、ABC-MART、A&amp;F COUNTRY</td></tr>
+<tr><td><b>LUCUA 1100 6F</b></td><td>Snow Peak、ABC-MART GRAND STAGE、A&amp;F COUNTRY</td></tr>
 <tr><td><b>LUCUA 1100 7F</b></td><td>金子眼鏡</td></tr>
 <tr><td><b>LUCUA 1100 8F</b></td><td>Red Wing、THE NORTH FACE、Nigel Cabourn、999.9 眼鏡</td></tr>
 <tr><td><b>GRAND FRONT OSAKA 1F</b></td><td>and wander、Chrome Hearts</td></tr>
 <tr><td><b>GRAND FRONT OSAKA 3F</b></td><td>PORTER</td></tr>
 <tr><td><b>GRAND FRONT OSAKA 5F</b></td><td>THE NORTH FACE（梅田最大店，黑標白標紫標童裝齊全）</td></tr>
 <tr><td><b>HEP FIVE 1F</b></td><td>BEAMS（大阪最好逛的 BEAMS：紫標、GRAMICCI、SSZ、始祖鳥、Danton、STANDARD SUPPLY）、Sacai、PORTER</td></tr>
-<tr><td><b>HEP FIVE 2F</b></td><td>Kolor</td></tr>
+<tr><td><b>HEP FIVE 2F</b></td><td>Kolor（樓層指南未列出，分店存在性待確認）</td></tr>
 </tbody>
 </table></div>
 
@@ -2494,9 +2540,9 @@
 <div class="ladderwrap"><table class="ladder">
 <thead><tr><th>商場</th><th>地址・營業時間</th><th>重點樓層</th><th>地圖</th></tr></thead>
 <tbody>
-<tr><td><b>LUCUA</b></td><td>梅田 3-1-3，約 10:30–20:30</td><td>lululemon 2F、BEAMS 3F、freak's store 女裝 3F／男裝 7F、MUJI 8F、LOFT 9F、10F 餐廳、B2 美食街</td><td><a href="https://www.google.com/maps/search/?api=1&query=LUCUA%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
-<tr><td><b>LUCUA 1100</b></td><td>約 10:30–20:30（與 LUCUA 之間有 2F 連通橋）</td><td>B1 UNIQLO／GU、2F TRUFFLE Mini、3F @cosme OSAKA、4F POP MART、5F 迪士尼商店、6F 戶外（KEEN、MERRELL、Gramicci）、8F 男裝</td><td><a href="https://www.google.com/maps/search/?api=1&query=LUCUA%201100%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
-<tr><td><b>大丸梅田店</b></td><td>約 10:00–20:30</td><td>13F 寶可夢中心大阪＋任天堂大阪、2F 化妝品、6–9F 服飾、B1／B2 食品；樓上有 LUCUA SOUTH（2026-04-05 新開，South Gate Building 10–16F：10–13F 角色商品、14–16F 餐廳）</td><td><a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97" target="_blank" rel="noopener">Google Maps</a></td></tr>
+<tr><td><b>LUCUA</b></td><td>梅田 3-1-3，約 10:30–20:30</td><td>lululemon 2F、BEAMS 3F、freak's store 女裝 3F／男裝 7F、MUJI 8F、LOFT 9F、10F 餐廳</td><td><a href="https://www.google.com/maps/search/?api=1&query=LUCUA%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
+<tr><td><b>LUCUA 1100</b></td><td>約 10:30–20:30（與 LUCUA 之間有 2F 連通橋）</td><td>B1 UNIQLO／GU、B2F バルチカ美食街（銀座篝、旧ヤム鐵道）、2F TRUFFLE Mini、3F @cosme OSAKA、4F POP MART、5F 迪士尼商店、6F 戶外（KEEN、MERRELL、Gramicci）、8F 男裝</td><td><a href="https://www.google.com/maps/search/?api=1&query=LUCUA%201100%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
+<tr><td><b>大丸梅田店</b></td><td>約 10:00–20:30</td><td>13F 寶可夢中心大阪＋任天堂大阪（2026-04-05 起改屬 LUCUA SOUTH，位置不變）、2F 化妝品、6–9F 服飾、B1／B2 食品；樓上有 LUCUA SOUTH（2026-04-05 新開，South Gate Building 10–16F：10–13F 角色商品、14–16F 餐廳）</td><td><a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97" target="_blank" rel="noopener">Google Maps</a></td></tr>
 <tr><td><b>阪急梅田本店</b></td><td>約 10:00–20:00</td><td>B1／B2 食品賣場（伴手禮）；8F 日潮戶外、男士館 5F（見上表）</td><td><a href="https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">Google Maps</a></td></tr>
 <tr><td><b>阪神梅田本店</b></td><td>約 10:00–20:00</td><td>B1 食品（Snack Park 章魚燒）</td><td><a href="https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">Google Maps</a></td></tr>
 <tr><td><b>HEP FIVE</b></td><td>角田町 5-15，約 11:00–21:00，約 170 間店，B2F–9F；阪急梅田站走約 3 分、JR 大阪站走約 4 分</td><td>7F 摩天輪（票約 ¥1,000，約 11:00–22:30，2026 年 11 月更新的指南價）、8–9F 萬代南夢宮 Cross Store（扭蛋、海賊王卡牌、塔麻可吉）、4F 迪士尼／三麗鷗／蠟筆小新、5F 街頭潮流（stussy、adidas Originals、HUF、XLARGE、WEGO）、6F 3COINS／JUMP SHOP；退稅櫃台 B1F</td><td><a href="https://www.google.com/maps/search/?api=1&query=HEP%20FIVE%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
@@ -2512,7 +2558,7 @@
 <thead><tr><th>店</th><th>在哪逛</th></tr></thead>
 <tbody>
 <tr><td><b>梅田EST</b></td><td>角田町 3-25，JR 大阪站東側高架橋下；B1 美食街、2F Standard Products／THREEPY／E-earphone</td></tr>
-<tr><td><b>HEP FIVE</b></td><td>角田町 5-15，B2F–9F；1F BEAMS、2F Kolor、5F 街頭潮流、7F 摩天輪</td></tr>
+<tr><td><b>HEP FIVE</b></td><td>角田町 5-15，B2F–9F；1F BEAMS、2F Kolor（分店存在性待確認）、5F 街頭潮流、7F 摩天輪</td></tr>
 <tr><td><b>LUCUA</b></td><td>梅田 3-1-3；BEAMS 3F、lululemon 2F、LOFT 9F、MUJI 8F</td></tr>
 <tr><td><b>LUCUA 1100</b></td><td>B1 UNIQLO／GU、3F Barbour、6F 戶外、8F 男裝；與 LUCUA 有 2F 連通橋</td></tr>
 <tr><td><b>Rageblue</b></td><td>HEP FIVE 5F（Adastria 官網店鋪一覽確認）</td></tr>
@@ -3470,12 +3516,12 @@
         // address lookup (2026-12) — do not nudge them.
         var BUILDINGS = [
           {"n": "梅田EST", "addr": "角田町 3-25，北區（JR 大阪站東側高架橋下）", "hours": "約 11:00–21:00", "floors": "B1 EST FOODHALL 美食街、2F Standard Products／THREEPPY／E-earphone", "note": "約 100 間店、主打年輕女裝；跟 HEP FIVE 同在角田町東側潮流區，一起逛。", "tags": "年輕潮流・平價・美食", "q": "梅田EST 大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0EST%20%E5%A4%A7%E9%98%AA", "lat": 34.7046442, "lng": 135.5006264},
-          {"n": "HEP FIVE", "addr": "角田町 5-15，北區", "hours": "約 11:00–21:00", "floors": "1F BEAMS、2F Kolor、4F 迪士尼／三麗鷗、5F 街頭潮流（stussy、HUF、XLARGE、WEGO）、6F 3COINS／JUMP SHOP、7F 摩天輪、8–9F Bandai Namco Cross Store", "note": "B2F–9F 約 170 間店；退稅櫃台在 B1F。阪急梅田站走約 3 分、JR 大阪站走約 4 分。", "tags": "年輕潮流・動漫IP・平價", "q": "HEP FIVE 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=HEP%20FIVE%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7041025, "lng": 135.5004514},
-          {"n": "阪急百貨 梅田本店", "addr": "角田町 8-7，北區", "hours": "約 10:00–20:00", "floors": "B1／B2 食品賣場（伴手禮）、8F 日潮戶外（THE NORTH FACE、F/CE、WIND AND SEA）、男士館 5F（RRL、NEIGHBORHOOD、BILLY'S）", "note": "梅田伴手禮主場；8F 戶外有部分紫標，東西不多但值得順路看。", "tags": "美食伴手禮・戶外機能・潮流", "q": "阪急百貨店 梅田本店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97", "lat": 34.7028564, "lng": 135.4986044},
+          {"n": "HEP FIVE", "addr": "角田町 5-15，北區", "hours": "約 11:00–21:00", "floors": "1F BEAMS、2F Kolor（分店存在性待確認）、4F 迪士尼／三麗鷗、5F 街頭潮流（stussy、HUF、XLARGE、WEGO）、6F 3COINS／JUMP SHOP、7F 摩天輪、8–9F Bandai Namco Cross Store", "note": "B2F–9F 約 170 間店；退稅櫃台在 B1F。阪急梅田站走約 3 分、JR 大阪站走約 4 分。", "tags": "年輕潮流・動漫IP・平價", "q": "HEP FIVE 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=HEP%20FIVE%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7041025, "lng": 135.5004514},
+          {"n": "阪急百貨 梅田本店", "addr": "角田町 8-7，北區", "hours": "約 10:00–20:00", "floors": "B1／B2 食品賣場（伴手禮：Grand Calbee B1F、LUPICIA B2、ÉCHIRÉ B2F）、8F 日潮戶外（THE NORTH FACE、F/CE、WIND AND SEA）、男士館 5F（RRL、NEIGHBORHOOD、BILLY'S ENT）", "note": "梅田伴手禮主場；8F 戶外有部分紫標，東西不多但值得順路看。", "tags": "美食伴手禮・戶外機能・潮流", "q": "阪急百貨店 梅田本店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97", "lat": 34.7028564, "lng": 135.4986044},
           {"n": "阪神百貨 梅田本店", "addr": "梅田 1-13-13，北區", "hours": "約 10:00–20:00", "floors": "B1 食品（Snack Park 章魚燒）", "note": "跟大丸在大阪站南側、彼此橫向連通（見梅田攻略區連通圖）；B1 是覓食與伴手禮的順路點。", "tags": "美食・伴手禮", "q": "阪神百貨 梅田本店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97", "lat": 34.7007925, "lng": 135.4989517},
           {"n": "阪急三番街", "addr": "芝田 1-1-3，北區", "hours": "未查證（出發前再確認）", "floors": "北館 B1 Chiikawa Land、Kiddy Land", "note": "在阪急梅田站一帶；連通圖上是梅田最左側縱向的那一條。", "tags": "動漫IP", "q": "阪急三番街 大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E4%B8%89%E7%95%AA%E8%A1%97%20%E5%A4%A7%E9%98%AA", "lat": 34.7047553, "lng": 135.4983681},
-          {"n": "LUCUA／LUCUA 1100", "addr": "梅田 3-1-3，北區（同一街區相鄰兩棟、2F 有連通橋，共用一個圖釘）", "hours": "約 10:30–20:30", "floors": "LUCUA：lululemon 2F、BEAMS 3F、FREAK'S STORE 女裝 3F／男裝 7F、MUJI 8F、LOFT 9F、10F 餐廳、B2 美食街；1100：UNIQLO／GU B1、@cosme OSAKA 3F、POP MART 4F、Snow Peak 與戶外 6F、金子眼鏡 7F、男裝 8F", "note": "大阪站中央口兩側就是這兩棟；平價、潮流、戶外、美妝、動漫全集中在這裡——先鎖定分類再進去找店，才不會大海撈針。", "tags": "平價・潮流・戶外・美妝・動漫", "q": "LUCUA 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=LUCUA%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7029561, "lng": 135.4951944},
-          {"n": "大丸梅田店", "addr": "梅田 3-1-1，北區", "hours": "約 10:00–20:30", "floors": "13F 寶可夢中心大阪＋任天堂大阪、2F 化妝品、6–9F 服飾、B1／B2 食品", "note": "6F 往下連往大阪站方向（見連通圖）；樓上是 LUCUA SOUTH（10–16F：角色商品與餐廳，2026-04 新開）。", "tags": "動漫IP・美妝・美食", "q": "大丸梅田店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97", "lat": 34.7020422, "lng": 135.49465},
+          {"n": "LUCUA／LUCUA 1100", "addr": "梅田 3-1-3，北區（同一街區相鄰兩棟、2F 有連通橋，共用一個圖釘）", "hours": "約 10:30–20:30", "floors": "LUCUA：lululemon 2F、BEAMS 3F、FREAK'S STORE 女裝 3F／男裝 7F、MUJI 8F、LOFT 9F、10F 餐廳；1100：UNIQLO／GU B1、B2F バルチカ（銀座篝、旧ヤム鐵道）、@cosme OSAKA 3F、POP MART 4F、Snow Peak 與戶外 6F、金子眼鏡 7F、男裝 8F", "note": "大阪站中央口兩側就是這兩棟；平價、潮流、戶外、美妝、動漫全集中在這裡——先鎖定分類再進去找店，才不會大海撈針。", "tags": "平價・潮流・戶外・美妝・動漫", "q": "LUCUA 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=LUCUA%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7029561, "lng": 135.4951944},
+          {"n": "大丸梅田店", "addr": "梅田 3-1-1，北區", "hours": "約 10:00–20:30", "floors": "13F 寶可夢中心大阪＋任天堂大阪（現屬 LUCUA SOUTH，位置不變）、2F 化妝品、6–9F 服飾、B1／B2 食品", "note": "6F 往下連往大阪站方向（見連通圖）；樓上是 LUCUA SOUTH（10–16F：角色商品與餐廳，2026-04 新開）。", "tags": "動漫IP・美妝・美食", "q": "大丸梅田店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97", "lat": 34.7020422, "lng": 135.49465},
           {"n": "LINKS UMEDA（友都八喜）", "addr": "大深町 1-1，北區（JR 大阪站直結）", "hours": "約 10:00–21:00", "floors": "UNIQLO 1F（西日本最大旗艦）、GU 3F、Global Work 4F、Daiso／3COINS 5F、8F 餐廳", "note": "梅田平價主場：UNIQLO 與 GU 同棟比價最有效率；B1 直通梅田地鐵站 4、5 號出口。跟南館以 2F 連通（見連通圖）。", "tags": "平價・年輕潮流", "q": "LINKS UMEDA 梅田", "url": "https://www.google.com/maps/search/?api=1&query=LINKS%20UMEDA%20%E5%8F%8B%E9%83%BD%E5%85%AB%E5%96%9C%20%E6%A2%85%E7%94%B0", "lat": 34.7043967, "lng": 135.4961442},
           {"n": "Grand Front 大阪 北館", "addr": "大深町 4-1，北區（南館在同一街區南側）", "hours": "約 10:00–21:00", "floors": "and wander／Chrome Hearts 1F、MUJI 2F–4F、PORTER 3F、THE NORTH FACE 5F（梅田最大店）、BEAMS HOUSE、頂樓花園", "note": "從南館上二樓連通過來（見連通圖，北館有門 1、門 2 兩個入口）；南北兩館共約 260 間店、50 間以上餐廳，逛累了在這裡休息最舒服。", "tags": "戶外機能・潮流・生活雜貨", "q": "グランフロント大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA", "lat": 34.7034467, "lng": 135.4944969}
         ];
@@ -3610,7 +3656,7 @@
         <div class="bv-body">
           <div class="bv-iso">
             <div id="bvIso"></div>
-            <p class="bv-isocap" id="bvIsoCap">暗藍色是尚未選取的樓層；點任一層樓板，那層會亮起來，右邊（手機版在下方）同步顯示該層店家。</p>
+            <p class="bv-isocap" id="bvIsoCap">暗藍色是尚未選取的樓層；點任一層樓板，那層會亮起來，右邊（手機版在下方）同步顯示該層店家；點店家會再跳出詳情小卡（實照、中文介紹、市面評價）。</p>
           </div>
           <div class="bv-side">
             <div class="bv-card" id="bvCard" aria-live="polite"></div>
@@ -3646,7 +3692,7 @@
         // ---- Isometric slab drawing (2D SVG, blueprint wireframe style) ----
         var W = 180, D = 104, COS = 0.866;
         function buildIso(fl, selFi){
-          var P = 24, GAP = 7, i, f;
+          var P = 27, GAP = 6, i, f;
           var zs = new Array(fl.length), cur = 0;
           for (i = fl.length - 1; i >= 0; i--){ f = fl[i]; if (f.mens) cur += 14; zs[i] = cur; cur += (f.span || 1) * P; }
           var totalZ = cur;
@@ -3668,10 +3714,11 @@
             var left = pts([pt(0, D, z0), pt(W, D, z0), pt(W, D, z1), pt(0, D, z1)]);
             var right = pts([pt(W, 0, z0), pt(W, D, z0), pt(W, D, z1), pt(W, 0, z1)]);
             var label = pt(0, D, z0 + th / 2);
+            var hit = pts([pt(0, 0, z1 + 4), pt(W, 0, z1 + 4), pt(W, D, z1 + 4), pt(W, D, z0 - 3), pt(0, D, z0 - 3), pt(0, D, z1 + 4)]);
             if (f.unv){
               s += '<g class="' + cls + '"><polygon class="bv-face-l" points="' + left + '"/><polygon class="bv-face-r" points="' + right + '"/><polygon class="bv-face-t" points="' + top + '"/>';
             } else {
-              s += '<g class="' + cls + '" data-fi="' + i + '" tabindex="0" role="button" aria-label="' + esc(f.f) + ' 樓層"><polygon class="bv-face-l" points="' + left + '"/><polygon class="bv-face-r" points="' + right + '"/><polygon class="bv-face-t" points="' + top + '"/>';
+              s += '<g class="' + cls + '" data-fi="' + i + '" tabindex="0" role="button" aria-label="' + esc(f.f) + ' 樓層"><polygon class="bv-face-l" points="' + left + '"/><polygon class="bv-face-r" points="' + right + '"/><polygon class="bv-face-t" points="' + top + '"/><polygon class="bv-hit" points="' + hit + '"/>';
             }
             s += '<text class="bv-flabel" x="' + (label[0] - 9).toFixed(1) + '" y="' + (label[1] + 4).toFixed(1) + '" text-anchor="end">' + esc(f.mens ? '男士館' : f.f) + '</text>';
             if (f.unv){ var ctr = pt(W / 2, D / 2, z1); s += '<text class="bv-unv-t" x="' + ctr[0].toFixed(1) + '" y="' + (ctr[1] + 3).toFixed(1) + '" text-anchor="middle">未核實</text>'; }
@@ -3824,7 +3871,1304 @@
         });
         listEl.addEventListener('click', function(e){
           var c = e.target.closest('.bv-store'); if (!c) return;
-          select(parseInt(c.getAttribute('data-fi'), 10), parseInt(c.getAttribute('data-si'), 10));
+          var fi = parseInt(c.getAttribute('data-fi'), 10), si = parseInt(c.getAttribute('data-si'), 10);
+          select(fi, si);
+          var fl = floorsOf(curKey), flc = fl ? fl[fi] : null;
+          var it = flc && flc.items ? flc.items[si] : null;
+          if (it && window.openUmedaShopFor) window.openUmedaShopFor(flc.mens ? 'mens' : curKey, it.n);
+        });
+      })();
+    </script>
+    <!-- Umeda shop detail sheet: opened by tapping a shop in the building
+         popup list, the 2D cross-section list, or a category-card shop
+         button. Shows only research-verified data (window.UMEDA_SHOP_DETAILS):
+         a real photo when one exists, the official-site intro in Chinese,
+         and the Google Maps rating with its review count. Shops without a
+         verified rating say 未查到; shops without a photo show text only. -->
+    <div class="sd-backdrop" id="sdBackdrop" hidden></div>
+    <div class="sd-sheet" id="sdSheet" role="dialog" aria-modal="true" aria-labelledby="sdName" aria-hidden="true" hidden>
+      <div class="sd-handle" aria-hidden="true"><i></i></div>
+      <button class="sd-close" id="sdClose" type="button" aria-label="關閉店家詳情">✕</button>
+      <div class="sd-media" id="sdMedia" hidden><img id="sdImg" alt="" /></div>
+      <div class="sd-body">
+        <p class="sd-kick">梅田店家詳情</p>
+        <h3 id="sdName"></h3>
+        <p class="sd-loc" id="sdLoc"></p>
+        <p class="sd-note" id="sdNote" hidden></p>
+        <p class="sd-intro" id="sdIntro"></p>
+        <p class="sd-rate" id="sdRate"></p>
+        <p class="sd-links"><a id="sdMap" href="#" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a></p>
+      </div>
+    </div>
+    <script>
+      // Shop detail data + sheet behaviour. Classic script; in-memory state only.
+      window.UMEDA_SHOP_DETAILS = [
+ {
+  "id": "lucua1100-ginza-kagari",
+  "bkey": "lucua1100",
+  "names": [
+   "銀座篝",
+   "Ginza Kagari"
+  ],
+  "name": "銀座篝",
+  "bname": "LUCUA 1100",
+  "floor": "B2F",
+  "intro": "東京銀座發跡的拉麵名店，曾兩度獲米其林指南必比登推介；招牌雞白湯Soba以國產雞長時間熬煮，濃厚中帶清爽後味，另有沾麵與松露版本。",
+  "rating": 3.9,
+  "rc": 1121,
+  "photo": "lucua-ginza-kagari.jpg",
+  "note": "",
+  "gq": "銀座篝 LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-kyu-yamu-tetsudo",
+  "bkey": "lucua1100",
+  "names": [
+   "旧ヤム鐵道",
+   "Kyu Yamu Tetsudo"
+  ],
+  "name": "旧ヤム鐵道",
+  "bname": "LUCUA 1100",
+  "floor": "B2F",
+  "intro": "以舊食堂車為主題的懷舊摩登咖哩店，每月推出 4 種期間限定咖哩，可任選 2 種以上拼盤，另附小壺和風高湯變換口味。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua-kyuu-yamu-tetsudo.jpg",
+  "note": "",
+  "gq": "旧ヤム鐵道 LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua-lululemon",
+  "bkey": "lucua",
+  "names": [
+   "lululemon"
+  ],
+  "name": "lululemon",
+  "bname": "LUCUA",
+  "floor": "2F",
+  "intro": "加拿大發源的瑜伽與運動服飾品牌，以功能性瑜伽褲、慢跑與訓練服飾聞名，另有包款與瑜伽配件。",
+  "rating": 3.9,
+  "rc": 331,
+  "photo": null,
+  "note": "",
+  "gq": "lululemon LUCUA 大阪"
+ },
+ {
+  "id": "lucua-beams",
+  "bkey": "lucua",
+  "names": [
+   "BEAMS"
+  ],
+  "name": "BEAMS",
+  "bname": "LUCUA",
+  "floor": "3F",
+  "intro": "日本代表性選貨店，混合自有品牌與國內外品牌，男女裝、鞋履與配件齊全。",
+  "rating": 4.4,
+  "rc": 393,
+  "photo": "lucua-beams.jpg",
+  "note": "",
+  "gq": "BEAMS LUCUA 大阪"
+ },
+ {
+  "id": "lucua-journal-standard",
+  "bkey": "lucua",
+  "names": [
+   "JOURNAL STANDARD"
+  ],
+  "name": "JOURNAL STANDARD",
+  "bname": "LUCUA",
+  "floor": "3F",
+  "intro": "以原創商品與國內外選品混搭為特色，販售基本款與當季品牌男女裝、鞋包與飾品。",
+  "rating": 3.5,
+  "rc": 17,
+  "photo": null,
+  "note": "",
+  "gq": "JOURNAL STANDARD LUCUA 大阪"
+ },
+ {
+  "id": "lucua-freak-s-store-women-s",
+  "bkey": "lucua",
+  "names": [
+   "FREAK'S STORE 女裝店",
+   "FREAK'S STORE Women's",
+   "FREAK'S STORE 女裝"
+  ],
+  "name": "FREAK'S STORE 女裝店",
+  "bname": "LUCUA",
+  "floor": "3F",
+  "intro": "1986 年創業的美式休閒風選貨店，經營原創品牌與以美國為中心的全球進口服飾雜貨。",
+  "rating": 4.5,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "FREAK'S STORE 女裝店 LUCUA 大阪"
+ },
+ {
+  "id": "lucua-atmos",
+  "bkey": "lucua",
+  "names": [
+   "atmos"
+  ],
+  "name": "atmos",
+  "bname": "LUCUA",
+  "floor": "5F",
+  "intro": "原宿發源的球鞋專門店，以球鞋牆聞名，販售 Nike、adidas 等人氣品牌球鞋與服飾，另有限定別注款。",
+  "rating": 3.4,
+  "rc": 87,
+  "photo": "lucua-atmos.jpg",
+  "note": "",
+  "gq": "atmos LUCUA 大阪"
+ },
+ {
+  "id": "lucua-diesel",
+  "bkey": "lucua",
+  "names": [
+   "DIESEL"
+  ],
+  "name": "DIESEL",
+  "bname": "LUCUA",
+  "floor": "5F",
+  "intro": "1978 年於義大利創立的高級休閒品牌，以丹寧為核心，經營男女裝、鞋履與配件。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "DIESEL LUCUA 大阪"
+ },
+ {
+  "id": "lucua-freak-s-store-men-s",
+  "bkey": "lucua",
+  "names": [
+   "FREAK'S STORE 男裝店",
+   "FREAK'S STORE Men's",
+   "FREAK'S STORE 男裝"
+  ],
+  "name": "FREAK'S STORE 男裝店",
+  "bname": "LUCUA",
+  "floor": "7F",
+  "intro": "1986 年創業的美式休閒風選貨店，經營原創品牌與以美國為中心的全球進口服飾雜貨；男裝店另有 Needles、Nautica、Barbour、Salomon 等別注聯名商品。",
+  "rating": 3.0,
+  "rc": 25,
+  "photo": null,
+  "note": "",
+  "gq": "FREAK'S STORE 男裝店 LUCUA 大阪"
+ },
+ {
+  "id": "lucua-urban-research",
+  "bkey": "lucua",
+  "names": [
+   "URBAN RESEARCH"
+  ],
+  "name": "URBAN RESEARCH",
+  "bname": "LUCUA",
+  "floor": "7F",
+  "intro": "以旗下多個品牌（URBAN RESEARCH、DOORS、ROSSO、KBF、SENSE OF PLACE 等）組成的大型旗艦店，提案多樣生活風格。",
+  "rating": 2.9,
+  "rc": null,
+  "photo": "lucua-urban-research.png",
+  "note": "",
+  "gq": "URBAN RESEARCH LUCUA 大阪"
+ },
+ {
+  "id": "lucua-muji",
+  "bkey": "lucua",
+  "names": [
+   "MUJI",
+   "MUJI 無印良品"
+  ],
+  "name": "MUJI",
+  "bname": "LUCUA",
+  "floor": "8F",
+  "intro": "無印良品 LUCUA 店於 2024-10-11 重新開幕為女裝與美妝保養特化店，店內分女裝一般衣料、MUJI Labo、美妝保養三區。",
+  "rating": 3.2,
+  "rc": 220,
+  "photo": null,
+  "note": "",
+  "gq": "MUJI LUCUA 大阪"
+ },
+ {
+  "id": "lucua-francfranc",
+  "bkey": "lucua",
+  "names": [
+   "Francfranc"
+  ],
+  "name": "Francfranc",
+  "bname": "LUCUA",
+  "floor": "8F",
+  "intro": "以「Casual Stylish」為概念的家居雜貨品牌，販售家具、食器、家電與浴室用品等，像逛時裝店一樣享受布置生活。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Francfranc LUCUA 大阪"
+ },
+ {
+  "id": "lucua-lush",
+  "bkey": "lucua",
+  "names": [
+   "LUSH"
+  ],
+  "name": "LUSH",
+  "bname": "LUCUA",
+  "floor": "8F",
+  "intro": "英國發源的天然美妝品牌，以手工製作的新鮮入浴球、香皂與護膚品聞名，堅持新鮮原料與環保理念。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua-lush.jpg",
+  "note": "",
+  "gq": "LUSH LUCUA 大阪"
+ },
+ {
+  "id": "lucua-moomin-shop",
+  "bkey": "lucua",
+  "names": [
+   "MOOMIN SHOP"
+  ],
+  "name": "MOOMIN SHOP",
+  "bname": "LUCUA",
+  "floor": "8F",
+  "intro": "以北歐嚕嚕米故事與藝術為主題的官方商店，販售廚房雜貨、時尚雜貨、美妝、文具與食品等約 1,100 種商品，北歐進口品約 550 種。",
+  "rating": 4.1,
+  "rc": 43,
+  "photo": "lucua-moomin-shop.jpg",
+  "note": "",
+  "gq": "MOOMIN SHOP LUCUA 大阪"
+ },
+ {
+  "id": "lucua-loft",
+  "bkey": "lucua",
+  "names": [
+   "LOFT"
+  ],
+  "name": "LOFT",
+  "bname": "LUCUA",
+  "floor": "9F",
+  "intro": "日本知名的生活雜貨專門店，販售文具、美妝保養、生活雜貨與角色商品，講究設計感與話題性。",
+  "rating": 3.6,
+  "rc": 309,
+  "photo": null,
+  "note": "",
+  "gq": "LOFT LUCUA 大阪"
+ },
+ {
+  "id": "lucua1100-uniqlo",
+  "bkey": "lucua1100",
+  "names": [
+   "UNIQLO"
+  ],
+  "name": "UNIQLO",
+  "bname": "LUCUA 1100",
+  "floor": "B1",
+  "intro": "以簡約實穿的日常服飾為主的平價服飾店，男女裝、童裝與嬰幼兒服飾齊全，店內另有鮮花區 UNIQLO FLOWER。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-uniqlo.jpg",
+  "note": "",
+  "gq": "UNIQLO LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-gu",
+  "bkey": "lucua1100",
+  "names": [
+   "GU"
+  ],
+  "name": "GU",
+  "bname": "LUCUA 1100",
+  "floor": "B1",
+  "intro": "與 UNIQLO 同屬迅銷集團的平價流行服飾品牌，以親民價格提供緊跟潮流的男女裝、童裝與配件。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-gu.jpg",
+  "note": "",
+  "gq": "GU LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-truffle-mini",
+  "bkey": "lucua1100",
+  "names": [
+   "TRUFFLE Mini"
+  ],
+  "name": "TRUFFLE Mini",
+  "bname": "LUCUA 1100",
+  "floor": "2F",
+  "intro": "以招牌「白松露鹽麵包」聞名的麵包店，另有黑松露等口味麵包與小點，可外帶。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-truffle-mini.jpg",
+  "note": "",
+  "gq": "TRUFFLE Mini LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-ipsa",
+  "bkey": "lucua1100",
+  "names": [
+   "IPSA"
+  ],
+  "name": "IPSA",
+  "bname": "LUCUA 1100",
+  "floor": "2F",
+  "intro": "資生堂集團旗下的護膚品牌，以一對一肌膚諮詢與依膚質挑選的化粧液 ME 為特色，另有彩妝與保養品。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "IPSA LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-jo-malone-london",
+  "bkey": "lucua1100",
+  "names": [
+   "Jo Malone",
+   "Jo Malone London"
+  ],
+  "name": "Jo Malone",
+  "bname": "LUCUA 1100",
+  "floor": "2F",
+  "intro": "英國香氛品牌，販售古龍水、身體護理與居家香氛，特色是可將不同香味疊擦混搭。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Jo Malone LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-sabon",
+  "bkey": "lucua1100",
+  "names": [
+   "SABON"
+  ],
+  "name": "SABON",
+  "bname": "LUCUA 1100",
+  "floor": "2F",
+  "intro": "以色列天然保養品牌，以死海礦物鹽身體磨砂膏聞名，主打「洗、磨、潤」三步驟身體護理，另有沐浴與居家香氛。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "SABON LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-cosme-osaka",
+  "bkey": "lucua1100",
+  "names": [
+   "@cosme OSAKA"
+  ],
+  "name": "@cosme OSAKA",
+  "bname": "LUCUA 1100",
+  "floor": "3F",
+  "intro": "關西首家 @cosme 旗艦店，約 500 個品牌、約 12,000 件商品幾乎都可試用，涵蓋專櫃與開架彩妝保養。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-at-cosme-osaka.jpg",
+  "note": "",
+  "gq": "@cosme OSAKA LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-aesop",
+  "bkey": "lucua1100",
+  "names": [
+   "Aesop"
+  ],
+  "name": "Aesop",
+  "bname": "LUCUA 1100",
+  "floor": "3F",
+  "intro": "澳洲護膚品牌，販售臉部、身體與頭髮護理及香氛，以植物與實驗室成分調配、簡約包裝與店內試用體驗聞名。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-aesop.jpg",
+  "note": "",
+  "gq": "Aesop LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-barbour",
+  "bkey": "lucua1100",
+  "names": [
+   "Barbour"
+  ],
+  "name": "Barbour",
+  "bname": "LUCUA 1100",
+  "floor": "3F",
+  "intro": "英國戶外品牌，以上蠟棉布夾克 Bedale、Beaufort 等經典款聞名，另有男女裝、鞋履與配件。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-barbour.webp",
+  "note": "",
+  "gq": "Barbour LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-pop-mart",
+  "bkey": "lucua1100",
+  "names": [
+   "POP MART"
+  ],
+  "name": "POP MART",
+  "bname": "LUCUA 1100",
+  "floor": "4F",
+  "intro": "販售設計師公仔盲盒的潮流玩具品牌，MOLLY、DIMOO、LABUBU 等角色系列開盒前不知款式，另有毛絨掛飾等周邊；此處為期間限定快閃店。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "期間限定 POPUP（非長期直營店）；另有 LUCUA SOUTH 13F 直營店。",
+  "gq": "POP MART LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-disney-store",
+  "bkey": "lucua1100",
+  "names": [
+   "Disney Store"
+  ],
+  "name": "Disney Store",
+  "bname": "LUCUA 1100",
+  "floor": "5F",
+  "intro": "迪士尼官方商店，販售絨毛玩偶、服飾、包袋與生活雜貨；此店以大人取向選品為特色，店內有城堡意象裝潢。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-disney-store.jpg",
+  "note": "",
+  "gq": "Disney Store LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-keen",
+  "bkey": "lucua1100",
+  "names": [
+   "KEEN"
+  ],
+  "name": "KEEN",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "美國奧勒岡州波特蘭的戶外鞋品牌，以包覆腳趾的混合式涼鞋 NEWPORT 與戶外運動鞋聞名，另有登山鞋與童鞋。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "KEEN LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-merrell",
+  "bkey": "lucua1100",
+  "names": [
+   "MERRELL"
+  ],
+  "name": "MERRELL",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "1981 年創立的美國戶外鞋品牌，以登山靴與越野跑鞋聞名，代表作有 Moab 系列與 Jungle Moc。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "MERRELL LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-gramicci",
+  "bkey": "lucua1100",
+  "names": [
+   "Gramicci"
+  ],
+  "name": "Gramicci",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "1982 年源自美國加州攀岩文化的戶外服飾品牌，以可 180 度開腳的三角檔片與織帶腰帶設計的 Gramicci Pant 為代表作。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Gramicci LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-snow-peak",
+  "bkey": "lucua1100",
+  "names": [
+   "Snow Peak"
+  ],
+  "name": "Snow Peak",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "1958 年創立於新潟燕三条的日本戶外品牌，販售帳篷、焚火台、桌椅等露營裝備與戶外服飾。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-snow-peak.jpg",
+  "note": "",
+  "gq": "Snow Peak LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-abc-mart-grand-stage",
+  "bkey": "lucua1100",
+  "names": [
+   "ABC-MART",
+   "ABC-MART GRAND STAGE"
+  ],
+  "name": "ABC-MART GRAND STAGE",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "日本最大連鎖鞋店，販售 Nike、adidas、New Balance、Vans 等品牌運動鞋與休閒鞋；此處為高階業態 GRAND STAGE，有日本限定配色。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "ABC-MART LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-a-f-country",
+  "bkey": "lucua1100",
+  "names": [
+   "A&F COUNTRY"
+  ],
+  "name": "A&F COUNTRY",
+  "bname": "LUCUA 1100",
+  "floor": "6F",
+  "intro": "代理世界各地戶外與露營用品的選品店，販售背包、露營雜貨、旅行用品與 MYSTERY RANCH、YETI 等品牌。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-af-country.jpg",
+  "note": "",
+  "gq": "A&F COUNTRY LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-kaneko-optical",
+  "bkey": "lucua1100",
+  "names": [
+   "金子眼鏡",
+   "KANEKO OPTICAL"
+  ],
+  "name": "金子眼鏡",
+  "bname": "LUCUA 1100",
+  "floor": "7F",
+  "intro": "1958 年創立於福井鯖江的眼鏡品牌，自家工廠一貫生產，以職人手工與日本製鏡框聞名。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "金子眼鏡 LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-red-wing",
+  "bkey": "lucua1100",
+  "names": [
+   "Red Wing"
+  ],
+  "name": "Red Wing",
+  "bname": "LUCUA 1100",
+  "floor": "8F",
+  "intro": "1905 年創立於美國明尼蘇達州的工作靴品牌，以手工製作的皮革工作靴聞名，代表作是 1952 年推出的 Irish Setter。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Red Wing LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-the-north-face",
+  "bkey": "lucua1100",
+  "names": [
+   "THE NORTH FACE"
+  ],
+  "name": "THE NORTH FACE",
+  "bname": "LUCUA 1100",
+  "floor": "8F",
+  "intro": "1966 年創立於美國舊金山的戶外品牌，販售登山、露營、滑雪等機能性服飾與背包、帳篷等裝備，日常穿搭亦常見。",
+  "rating": null,
+  "rc": null,
+  "photo": "lucua1100-the-north-face.jpg",
+  "note": "",
+  "gq": "THE NORTH FACE LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-nigel-cabourn",
+  "bkey": "lucua1100",
+  "names": [
+   "Nigel Cabourn"
+  ],
+  "name": "Nigel Cabourn",
+  "bname": "LUCUA 1100",
+  "floor": "8F",
+  "intro": "英國設計師品牌，以其收藏的 4,000 多件古著軍裝與戶外服為靈感，復刻機能性細節，推出英製與日製兩條服飾線。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Nigel Cabourn LUCUA 1100 大阪"
+ },
+ {
+  "id": "lucua1100-four-nines",
+  "bkey": "lucua1100",
+  "names": [
+   "999.9 眼鏡",
+   "Four Nines"
+  ],
+  "name": "999.9 眼鏡",
+  "bname": "LUCUA 1100",
+  "floor": "8F",
+  "intro": "1995 年創立的日本眼鏡品牌，名字取自純金純度標示，講究掛得舒適、耐用、易調整的鏡框設計，以鈦金屬鏡框與逆 R 鉸鏈聞名。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "999.9 眼鏡 LUCUA 1100 大阪"
+ },
+ {
+  "id": "hepfive-beams-street",
+  "bkey": "hepfive",
+  "names": [
+   "BEAMS STREET"
+  ],
+  "name": "BEAMS STREET",
+  "bname": "HEP FIVE",
+  "floor": "1F",
+  "intro": "位於大阪梅田 HEP FIVE 的選品店，限定商品眾多，主打潮流休閒與街頭風格。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-beams-street.webp",
+  "note": "",
+  "gq": "BEAMS STREET HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-dr-martens",
+  "bkey": "hepfive",
+  "names": [
+   "Dr. Martens"
+  ],
+  "name": "Dr. Martens",
+  "bname": "HEP FIVE",
+  "floor": "1F",
+  "intro": "1960 年誕生的英國靴品牌，以 8 孔靴「1460」、AirWair 氣墊鞋底與黃色車線為特徵。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Dr. Martens HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-kolor",
+  "bkey": "hepfive",
+  "names": [
+   "Kolor"
+  ],
+  "name": "Kolor",
+  "bname": "HEP FIVE",
+  "floor": "2F",
+  "intro": "2004 年由設計師阿部潤一創立的日本品牌，擅長異材質拼接，2012 年起登上巴黎男裝時裝週。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "HEP FIVE 官方樓層指南未列出此分店，存在性待確認。",
+  "gq": "Kolor HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-gyda",
+  "bkey": "hepfive",
+  "names": [
+   "GYDA"
+  ],
+  "name": "GYDA",
+  "bname": "HEP FIVE",
+  "floor": "3F",
+  "intro": "MARK STYLER 旗下的女裝品牌，以「Edge of the era」為概念，走 LA 辣妹風格。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-gyda.jpg",
+  "note": "",
+  "gq": "GYDA HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-jeanasis",
+  "bkey": "hepfive",
+  "names": [
+   "JEANASIS"
+  ],
+  "name": "JEANASIS",
+  "bname": "HEP FIVE",
+  "floor": "3F",
+  "intro": "Adastria 旗下品牌，以不變的黑色與優雅的白色為基調，推出俐落、帶有個性的服飾，目標客群為 20 至 30 歲女性。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "JEANASIS HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-disney-store",
+  "bkey": "hepfive",
+  "names": [
+   "Disney Store"
+  ],
+  "name": "Disney Store",
+  "bname": "HEP FIVE",
+  "floor": "4F",
+  "intro": "以米奇擔任導演的電影攝影棚為主題的店內裝潢，販售迪士尼與皮克斯角色商品。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-disney-store.jpg",
+  "note": "",
+  "gq": "Disney Store HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-sanrio-vivitix",
+  "bkey": "hepfive",
+  "names": [
+   "Sanrio vivitix"
+  ],
+  "name": "Sanrio vivitix",
+  "bname": "HEP FIVE",
+  "floor": "4F",
+  "intro": "針對喜愛三麗鷗角色的成年女性推出的禮品選物店。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-sanrio-vivitix.jpg",
+  "note": "",
+  "gq": "Sanrio vivitix HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-crayon-shin-chan-official-shop",
+  "bkey": "hepfive",
+  "names": [
+   "蠟筆小新官方店",
+   "Crayon Shin-chan Official Shop"
+  ],
+  "name": "蠟筆小新官方店",
+  "bname": "HEP FIVE",
+  "floor": "4F",
+  "intro": "以劇中野原一家常去的「アクションデパート」為主題的官方商店，販售蠟筆小新周邊與大阪店限定商品。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-crayon-shinchan.jpg",
+  "note": "",
+  "gq": "蠟筆小新官方店 HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-plaza",
+  "bkey": "hepfive",
+  "names": [
+   "PLAZA"
+  ],
+  "name": "PLAZA",
+  "bname": "HEP FIVE",
+  "floor": "4F",
+  "intro": "1966 年創業、源自 Sony Plaza 的進口雜貨專門店，販售歐美進口化妝品、角色商品與零食雜貨。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-plaza.webp",
+  "note": "",
+  "gq": "PLAZA HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-stussy",
+  "bkey": "hepfive",
+  "names": [
+   "stussy",
+   "Stussy"
+  ],
+  "name": "stussy",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "1980 年由 Shawn Stussy 在美國創立的街頭品牌，源自衝浪文化。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-stussy.jpg",
+  "note": "",
+  "gq": "stussy HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-adidas-originals",
+  "bkey": "hepfive",
+  "names": [
+   "adidas Originals"
+  ],
+  "name": "adidas Originals",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "adidas 的復刻傳承系列，以三葉草標誌為代表，經典鞋款包括 Superstar、Stan Smith 與 Gazelle。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-adidas-originals.jpg",
+  "note": "",
+  "gq": "adidas Originals HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-huf",
+  "bkey": "hepfive",
+  "names": [
+   "HUF"
+  ],
+  "name": "HUF",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "2002 年由滑板手 Keith Hufnagel 創立的滑板品牌。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-huf.jpg",
+  "note": "",
+  "gq": "HUF HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-xlarge",
+  "bkey": "hepfive",
+  "names": [
+   "XLARGE"
+  ],
+  "name": "XLARGE",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "1991 年誕生於洛杉磯的街頭品牌，融合音樂、藝術與滑板文化，以大猩猩標誌聞名。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-xlarge.jpg",
+  "note": "",
+  "gq": "XLARGE HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-ripndip",
+  "bkey": "hepfive",
+  "names": [
+   "RIPNDIP"
+  ],
+  "name": "RIPNDIP",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "2009 年由滑板手 Ryan O'Connor 創立的滑板服飾品牌，以豎中指的白貓 Lord Nermal 圖案聞名。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "RIPNDIP HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-wego",
+  "bkey": "hepfive",
+  "names": [
+   "WEGO"
+  ],
+  "name": "WEGO",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "1994 年從大阪 3 坪古著店起家的平價潮流服飾店，標語為「YOUR FAN」。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-wego.jpg",
+  "note": "",
+  "gq": "WEGO HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-rageblue",
+  "bkey": "hepfive",
+  "names": [
+   "Rageblue"
+  ],
+  "name": "Rageblue",
+  "bname": "HEP FIVE",
+  "floor": "5F",
+  "intro": "Adastria 旗下男裝休閒品牌，鎖定 18 至 25 歲客群，美式休閒融合歐洲傳統風格。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "Rageblue HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-jump-shop",
+  "bkey": "hepfive",
+  "names": [
+   "JUMP SHOP"
+  ],
+  "name": "JUMP SHOP",
+  "bname": "HEP FIVE",
+  "floor": "6F",
+  "intro": "集英社公認的官方授權店，販售《週刊少年 Jump》作品（如 ONE PIECE、咒術迴戰）的官方周邊。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-jump-shop.jpg",
+  "note": "",
+  "gq": "JUMP SHOP HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-marvel-store",
+  "bkey": "hepfive",
+  "names": [
+   "MARVEL STORE"
+  ],
+  "name": "MARVEL STORE",
+  "bname": "HEP FIVE",
+  "floor": "6F",
+  "intro": "日本首家漫威周邊專門店，店內以 MARVEL COMICS 原畫裝飾，販售電影新作周邊與店鋪限定商品。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-marvel-store.jpg",
+  "note": "",
+  "gq": "MARVEL STORE HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-3coins",
+  "bkey": "hepfive",
+  "names": [
+   "3COINS"
+  ],
+  "name": "3COINS",
+  "bname": "HEP FIVE",
+  "floor": "6F",
+  "intro": "PAL 旗下的生活雜貨店，大多商品為 300 日圓（稅入 330 日圓）均一價。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-3coins.webp",
+  "note": "",
+  "gq": "3COINS HEP FIVE 大阪"
+ },
+ {
+  "id": "hepfive-bandai-namco-cross-store",
+  "bkey": "hepfive",
+  "names": [
+   "Bandai Namco Cross Store"
+  ],
+  "name": "Bandai Namco Cross Store",
+  "bname": "HEP FIVE",
+  "floor": "8F–9F",
+  "intro": "8F 與 9F 共有約 810 台扭蛋機（8F 約 300 台、9F 約 510 台），另有一番賞、ONE PIECE 卡牌官方店等。",
+  "rating": null,
+  "rc": null,
+  "photo": "hepfive-bandai-namco-cross-store.png",
+  "note": "",
+  "gq": "Bandai Namco Cross Store HEP FIVE 大阪"
+ },
+ {
+  "id": "hankyu-lupicia",
+  "bkey": "hankyu",
+  "names": [
+   "LUPICIA"
+  ],
+  "name": "LUPICIA",
+  "bname": "阪急梅田本店",
+  "floor": "B2",
+  "intro": "世界各國產地嚴選的紅茶、烏龍茶、日本茶專門店，另有原創調配茶、風味茶、草本茶等，全年逾400種茶葉，也販售茶具與雜貨。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "LUPICIA 阪急梅田本店"
+ },
+ {
+  "id": "hankyu-grand-calbee",
+  "bkey": "hankyu",
+  "names": [
+   "Grand Calbee",
+   "GRAND Calbee"
+  ],
+  "name": "Grand Calbee",
+  "bname": "阪急梅田本店",
+  "floor": "B1F",
+  "intro": "卡爾比旗下的高級洋芋片專賣店，以厚切洋芋片為主打，有多種製法與限定口味，是大阪人氣伴手禮之一。",
+  "rating": 3.56,
+  "rc": 5,
+  "photo": null,
+  "note": "",
+  "gq": "Grand Calbee 阪急梅田本店"
+ },
+ {
+  "id": "hankyu-chir-march-au-beurre",
+  "bkey": "hankyu",
+  "names": [
+   "ÉCHIRÉ",
+   "ÉCHIRÉ Marché au Beurre"
+  ],
+  "name": "ÉCHIRÉ",
+  "bname": "阪急梅田本店",
+  "floor": "B2F",
+  "intro": "法國 A.O.P. 認證發酵奶油「Échiré」的專門店，販售以 100% Échiré 奶油製作的燒菓子（如可頌、磅蛋糕、奶油蛋捲）與奶油本品。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "ÉCHIRÉ 阪急梅田本店"
+ },
+ {
+  "id": "daimaru-sk-ii",
+  "bkey": "daimaru",
+  "names": [
+   "SK-II"
+  ],
+  "name": "SK-II",
+  "bname": "大丸梅田",
+  "floor": "2F",
+  "intro": "以酵母發酵成分 PITERA™ 為核心的高級護膚品牌，代表商品為含 90% 以上 PITERA™ 的青春露（Facial Treatment Essence）。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "SK-II 大丸梅田 大阪"
+ },
+ {
+  "id": "daimaru-shiseido",
+  "bkey": "daimaru",
+  "names": [
+   "資生堂",
+   "SHISEIDO",
+   "Shiseido"
+  ],
+  "name": "資生堂",
+  "bname": "大丸梅田",
+  "floor": "2F",
+  "intro": "資生堂旗下的高階護膚彩妝品牌，以先端肌膚科學為基礎，代表系列包括 Ultimune 紅妍肌活精華、Vital Perfection 等，主打素肌美與光澤。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "資生堂 大丸梅田 大阪"
+ },
+ {
+  "id": "daimaru-pok-mon-center-osaka",
+  "bkey": "daimaru",
+  "names": [
+   "寶可夢中心大阪",
+   "Pokémon Center Osaka"
+  ],
+  "name": "寶可夢中心大阪",
+  "bname": "LUCUA SOUTH",
+  "floor": "13F",
+  "intro": "寶可夢官方商店，販售遊戲軟體、卡牌遊戲、玩偶、文具、服飾等豐富的原創商品，並設有寶可夢卡牌站，定期舉辦卡牌活動。",
+  "rating": 4.3,
+  "rc": 3049,
+  "photo": "daimaru-pokemon-center-osaka.jpg",
+  "note": "2026/4/5 起 13F 改屬 LUCUA SOUTH，實體位置不變。",
+  "gq": "寶可夢中心大阪 LUCUA SOUTH 大阪"
+ },
+ {
+  "id": "daimaru-nintendo-osaka",
+  "bkey": "daimaru",
+  "names": [
+   "任天堂大阪",
+   "Nintendo OSAKA"
+  ],
+  "name": "任天堂大阪",
+  "bname": "LUCUA SOUTH",
+  "floor": "13F",
+  "intro": "任天堂官方直營商店，販售瑪利歐、薩爾達傳說、斯普拉遁、星之卡比、皮克敏等作品的限定周邊與原創商品，店內有角色雕像可拍照。",
+  "rating": 4.4,
+  "rc": 1286,
+  "photo": "daimaru-nintendo-osaka.jpg",
+  "note": "2026/4/5 起 13F 改屬 LUCUA SOUTH，實體位置不變。",
+  "gq": "任天堂大阪 LUCUA SOUTH 大阪"
+ },
+ {
+  "id": "nu-godzilla-store-umeda",
+  "bkey": "nu",
+  "names": [
+   "哥吉拉商店",
+   "Godzilla Store Umeda"
+  ],
+  "name": "哥吉拉商店",
+  "bname": "NU 茶屋町",
+  "floor": "7F",
+  "intro": "東寶哥吉拉官方商店，販售哥吉拉公仔、模型、生活雜貨與門市限定商品；店內有背鰭發藍光的「哥吉拉（2023）熱線放射版」大型雕像迎賓。",
+  "rating": 4.3,
+  "rc": null,
+  "photo": null,
+  "note": "原大丸梅田 5F，2026/3/9 結束營業，2026/4/6 移轉至 NU 茶屋町 7F（TOHO entertainment STORE 內）。",
+  "gq": "哥吉拉商店 NU 茶屋町 大阪"
+ },
+ {
+  "id": "hankyu-the-north-face",
+  "bkey": "hankyu",
+  "names": [
+   "The North Face",
+   "THE NORTH FACE"
+  ],
+  "name": "The North Face",
+  "bname": "阪急梅田本店",
+  "floor": "8F",
+  "intro": "美國戶外品牌，1966年創立於舊金山，販售登山、滑雪與露營等機能性服飾與裝備，經典單品包括羽絨外套與背包，近年也發展出日常穿搭的都會戶外支線。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "The North Face 阪急梅田本店"
+ },
+ {
+  "id": "hankyu-f-ce",
+  "bkey": "hankyu",
+  "names": [
+   "F/CE.",
+   "F/CE"
+  ],
+  "name": "F/CE.",
+  "bname": "阪急梅田本店",
+  "floor": "8F",
+  "intro": "日本時裝與機能品牌，名稱取自 Functionality、Culture、Exploration；每季以一個國家為主題，將旅途中的文化靈感融入機能性服飾與包款設計。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "F/CE. 阪急梅田本店"
+ },
+ {
+  "id": "hankyu-wind-and-sea",
+  "bkey": "hankyu",
+  "names": [
+   "WIND AND SEA"
+  ],
+  "name": "WIND AND SEA",
+  "bname": "阪急梅田本店",
+  "floor": "8F",
+  "intro": "創意總監熊谷隆志於2018年創立的日本服飾品牌，融合青年文化與當代潮流，以跨界聯名聞名；阪急店以環保材質的服飾與雜貨為主。",
+  "rating": 5.0,
+  "rc": 1,
+  "photo": null,
+  "note": "",
+  "gq": "WIND AND SEA 阪急梅田本店"
+ },
+ {
+  "id": "hankyu-raflum",
+  "bkey": "hankyu",
+  "names": [
+   "RAFLUM"
+  ],
+  "name": "RAFLUM",
+  "bname": "阪急梅田本店",
+  "floor": "8F",
+  "intro": "塊根植物與龍舌蘭專賣店，販售造型獨特的塊根植物、龍舌蘭，以及原創的龐克風花盆，主打以植物妝點生活的療癒風格。",
+  "rating": null,
+  "rc": null,
+  "photo": "hankyu-raflum.jpg",
+  "note": "",
+  "gq": "RAFLUM 阪急梅田本店"
+ },
+ {
+  "id": "mens-rrl",
+  "bkey": "mens",
+  "names": [
+   "RRL"
+  ],
+  "name": "RRL",
+  "bname": "阪急男士館",
+  "floor": "5F",
+  "intro": "Ralph Lauren 旗下的高級復古支線，以20世紀初至1940年代的美國工作服與軍裝為藍本，講究素材、製法與仿舊細節，代表單品為丹寧褲與皮衣。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "RRL 阪急メンズ大阪"
+ },
+ {
+  "id": "mens-neighborhood",
+  "bkey": "mens",
+  "names": [
+   "NEIGHBORHOOD"
+  ],
+  "name": "NEIGHBORHOOD",
+  "bname": "阪急男士館",
+  "floor": "5F",
+  "intro": "日本街頭品牌，以機車、軍裝、戶外與傳統服飾等元素重新詮釋基本款服飾，並延伸出相關的生活風格雜貨。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "NEIGHBORHOOD 阪急メンズ大阪"
+ },
+ {
+  "id": "mens-billy-s-ent",
+  "bkey": "mens",
+  "names": [
+   "BILLY'S ENT"
+  ],
+  "name": "BILLY'S ENT",
+  "bname": "阪急男士館",
+  "floor": "5F",
+  "intro": "以球鞋為主的日本選貨店，精選國內外品牌的球鞋與服飾，常有期間限定聯名與獨家款式。",
+  "rating": null,
+  "rc": null,
+  "photo": null,
+  "note": "",
+  "gq": "BILLY'S ENT 阪急メンズ大阪"
+ }
+];
+      (function(){
+        var backdrop = document.getElementById('sdBackdrop');
+        var sheet = document.getElementById('sdSheet');
+        if (!backdrop || !sheet || !window.UMEDA_SHOP_DETAILS) return;
+        var closeBtn = document.getElementById('sdClose');
+        var mediaEl = document.getElementById('sdMedia');
+        var imgEl = document.getElementById('sdImg');
+        var nameEl = document.getElementById('sdName');
+        var locEl = document.getElementById('sdLoc');
+        var noteEl = document.getElementById('sdNote');
+        var introEl = document.getElementById('sdIntro');
+        var rateEl = document.getElementById('sdRate');
+        var mapEl = document.getElementById('sdMap');
+        var lastFocus = null, open = false;
+        function norm(s){ return String(s || '').toLowerCase().replace(/[\s・'’.\-]/g, ''); }
+        function findRec(bkey, name){
+          var target = norm(name), list = window.UMEDA_SHOP_DETAILS;
+          for (var i = 0; i < list.length; i++){
+            var r = list[i];
+            if (r.bkey !== bkey) continue;
+            for (var j = 0; j < r.names.length; j++){ if (norm(r.names[j]) === target) return r; }
+          }
+          return null;
+        }
+        function rateHtml(r){
+          if (r.rating === null || r.rating === undefined){
+            return '市面評價：未查到<span class="sd-src">這家分店在 Google Maps 上查不到可引用的評分，就不寫數字。</span>';
+          }
+          var stars = '';
+          var full = Math.round(r.rating);
+          for (var i = 0; i < 5; i++) stars += i < full ? '★' : '☆';
+          var cnt = (r.rc === null || r.rc === undefined) ? '評論數未公布' : r.rc.toLocaleString('en-US') + ' 則評論';
+          return '市面評價：<span class="sd-stars">' + stars + '</span> ' + r.rating + '★（' + cnt + '）' +
+            '<span class="sd-src">來源：Google Maps 該分店評分（2026-12-01 查核）；評論數一併列出，方便判斷可信度。</span>';
+        }
+        function openRec(r){
+          if (!r) return;
+          lastFocus = document.activeElement;
+          nameEl.textContent = r.name;
+          locEl.textContent = r.bname + ' ・ ' + r.floor;
+          if (r.note){ noteEl.textContent = r.note; noteEl.hidden = false; } else { noteEl.hidden = true; noteEl.textContent = ''; }
+          introEl.textContent = r.intro;
+          rateEl.innerHTML = rateHtml(r);
+          mapEl.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.gq);
+          if (r.photo){
+            imgEl.src = 'assets/' + r.photo;
+            imgEl.alt = r.name + '（' + r.bname + ' ' + r.floor + '）店面／店內實照';
+            mediaEl.hidden = false;
+          } else {
+            mediaEl.hidden = true;
+            imgEl.removeAttribute('src');
+            imgEl.alt = '';
+          }
+          backdrop.hidden = false;
+          sheet.hidden = false;
+          sheet.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          open = true;
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){
+            backdrop.classList.add('show'); sheet.classList.add('show');
+          }); });
+          try { closeBtn.focus(); } catch(e){}
+        }
+        function closeSheet(){
+          if (!open) return;
+          open = false;
+          backdrop.classList.remove('show');
+          sheet.classList.remove('show');
+          sheet.setAttribute('aria-hidden', 'true');
+          var bv = document.getElementById('bvBackdrop');
+          if (!bv || bv.hidden) document.body.style.overflow = '';
+          setTimeout(function(){ backdrop.hidden = true; sheet.hidden = true; }, 300);
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+        }
+        window.openUmedaShopFor = function(bkey, name){
+          var r = findRec(bkey, name);
+          if (r) openRec(r);
+          return !!r;
+        };
+        window.openUmedaShopById = function(id){
+          var list = window.UMEDA_SHOP_DETAILS;
+          for (var i = 0; i < list.length; i++){ if (list[i].id === id){ openRec(list[i]); return true; } }
+          return false;
+        };
+        closeBtn.addEventListener('click', closeSheet);
+        backdrop.addEventListener('click', closeSheet);
+        document.addEventListener('keydown', function(e){
+          if (open && (e.key === 'Escape' || e.key === 'Esc')){ e.stopPropagation(); closeSheet(); }
+        }, true);
+        document.querySelectorAll('[data-shopdetail]').forEach(function(btn){
+          btn.addEventListener('click', function(){ window.openUmedaShopById(btn.getAttribute('data-shopdetail')); });
         });
       })();
     </script>
