@@ -570,6 +570,29 @@
       .umdshopbtn{appearance:none;background:none;border:none;padding:0;font:inherit;font-weight:900;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
       .umdshopbtn:hover{color:var(--ink)}
       .umdshopbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+      /* ---------- Umeda all-shops overview (below the building chips) ---------- */
+      .umdall{margin-top:20px}
+      .umdall-group{margin:0 0 16px}
+      .umdall-group>h4{margin:0 0 7px;font-size:1rem;font-weight:900}
+      .umdall-group>h4 .uag-n{font-size:.8rem;font-weight:700;color:var(--ink2);margin-left:6px}
+      .umdall-group .uag-note{margin:0 0 7px;font-size:.82rem;color:var(--ink2)}
+      .umdall-grid{display:grid;gap:7px}
+      @media(min-width:700px){.umdall-grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:1020px){.umdall-grid{grid-template-columns:1fr 1fr 1fr}}
+      .umdall-btn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer;min-height:2.6rem}
+      .umdall-btn:hover{border-color:var(--accent)}
+      .umdall-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      .umdall-btn .uan{flex:1;min-width:0}
+      .umdall-btn .uan b{display:block;font-size:.93rem;line-height:1.4}
+      .umdall-btn .uan span{display:block;font-size:.78rem;color:var(--ink2);line-height:1.4}
+      .umdall-tag{flex:none;font-size:.7rem;font-weight:900;border-radius:999px;padding:2px 8px;background:var(--gold-soft);color:var(--gold);white-space:nowrap}
+      .umdall-tag.rate{background:var(--teal-soft);color:var(--teal)}
+      .umdall-arrow{flex:none;font-weight:900;color:var(--accent)}
+      .shopdetailbtn{appearance:none;display:inline-flex;align-items:center;min-height:2.4rem;padding:7px 15px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;font:inherit;font-size:.88rem;font-weight:900;cursor:pointer}
+      .shopdetailbtn[hidden]{display:none !important}
+      .shopdetailbtn:hover{filter:brightness(1.08)}
+      .shopdetailbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      .fmcard .flinks .shopdetailbtn{flex:1 1 100%;justify-content:center}
       .photocap{font-size:.74rem;color:var(--ink2);margin:0;padding:7px 14px 0}
       .shopcard .photocap{padding:7px 14px 0}
       .allshop .sbody p{margin:0 0 5px}
@@ -1616,7 +1639,7 @@
                 <p class="fmbadge k-chain" id="smbadge">含稅 ¥990–9,990</p>
                 <p class="fo" id="smorder">買：基本款、發熱衣／AIRism、牛仔褲、日本限定 UT；可免費改褲長</p>
                 <p class="fnote" id="smnote"></p>
-                <div class="flinks"><a id="smgmap" href="#" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a><a href="#shopall">看 32 家完整清單 ↓</a></div>
+                <div class="flinks"><a id="smgmap" href="#" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a><a href="#shopall">看 32 家完整清單 ↓</a><button class="shopdetailbtn" id="smDetailBtn" type="button" data-deepdetail="hepfive-3coins" hidden>🏬 看梅田店家詳情：HEP FIVE 6F・3COINS（剖面＋圖卡）</button></div>
               </div>
             </div>
             <ol class="fmlist" id="smlist">
@@ -1670,6 +1693,13 @@
             <button class="bldgchip" type="button" data-bldg="7" aria-pressed="false">LINKS UMEDA</button>
             <button class="bldgchip" type="button" data-bldg="8" aria-pressed="false">Grand Front 北館</button>
           </div>
+        </div>
+
+        <div class="umdall" id="umdall">
+          <h3 class="shopsub">梅田全部店家：點一家，直接進到那一棟、那一層看詳情</h3>
+          <p class="seclead">有樓層資料的 5 棟建築（LUCUA、LUCUA 1100、HEP FIVE、大丸梅田、阪急梅田本店＋阪急男士館）裡，<b>每一家有核實詳情資料的店都在這裡，一家不漏</b><span id="umdallCount"></span>。點任一家店，會一次完成：<b>打開該棟的藍色線框剖面小視窗 → 亮起它所在的樓層 → 跳出該店的詳情圖卡</b>（有實照的附照片，加上中文介紹、市面評價與 Google Maps 連結；沒實照的只有文字、查不到評價的寫未查到）。按鈕上的 📷 代表有實照、★ 是 Google Maps 評分，先看標籤就知道點進去有什麼。</p>
+          <div id="umdallList"></div>
+          <p class="rnote">只列已有核實詳情資料的店家；沒有逐層核實過的建築（梅田EST、阪神、三番街、LINKS UMEDA、Grand Front）不硬湊進這份清單，它們的建築資訊看上方建築按鈕。</p>
         </div>
 
         <div class="shopalert amemura">
@@ -2014,6 +2044,7 @@
               <p><b>適合買：</b>梅田補小物：飾品、旅行用品、居家雜貨，兩家都在梅田購物線上</p>
               <p>HEP FIVE 本身就是年輕服飾樓（1–3F 衣料 ¥1,000–5,000），逛 3COINS 順便掃服飾樓層。</p>
               <p class="shopsrc">資料來源：研究報告 §1（LINKS UMEDA／HEP FIVE） <a href="https://www.3coins.jp/" target="_blank" rel="noopener">來源</a></p>
+              <p style="margin-top:8px"><button class="shopdetailbtn" type="button" data-deepdetail="hepfive-3coins">🏬 看 HEP FIVE 分店詳情：6F・3COINS（剖面＋圖卡）</button></p>
               <p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=3COINS%2Bplus%20%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%B9%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a></p></div>
             </div>
             <div class="shopcard allshop">
@@ -3849,6 +3880,49 @@
           document.body.style.overflow = '';
           if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
         }
+        // Deep link: open a building AND land on one shop's floor, with that
+        // floor lit and the shop selected, so callers (the all-shops overview
+        // list, the 32-store cards) can do building -> floor -> shop in one
+        // tap. Matching uses the shop-detail records' verified name aliases
+        // against this viewer's floor items; returns false when the shop's
+        // building has no floor data here (e.g. NU 茶屋町), so the caller can
+        // fall back to the detail sheet alone instead of opening a wrong
+        // building.
+        var BKEY_TO_BLDG = { lucua: [5, 'lucua'], lucua1100: [5, 'lucua1100'], hepfive: [1, 'hepfive'], daimaru: [6, 'daimaru'], hankyu: [2, 'hankyu'], mens: [2, 'hankyu'] };
+        function normShopName(s){ return String(s || '').toLowerCase().replace(/[\s・'’.\-]/g, ''); }
+        function findShopFiSi(key, names){
+          var fl = floorsOf(key); if (!fl) return null;
+          var targets = (names || []).map(normShopName).filter(function(t){ return !!t; });
+          var best = null;
+          fl.forEach(function(f, fi){
+            if (f.unv || !f.items) return;
+            f.items.forEach(function(it, si){
+              var inm = normShopName(it.n);
+              targets.forEach(function(t){
+                var score = 0;
+                if (inm === t) score = 3;
+                else if (t.length >= 2 && inm.indexOf(t) > -1) score = 2;
+                else if (inm.length >= 3 && t.indexOf(inm) > -1) score = 1;
+                if (score && (!best || score > best.score)) best = { fi: fi, si: si, score: score };
+              });
+            });
+          });
+          return best;
+        }
+        function openBldgShop(bkey, names){
+          var m = BKEY_TO_BLDG[bkey]; if (!m) return false;
+          openBldg(m[0]);
+          if (curKey !== m[1]) renderBuilding(m[1]);
+          var hit = findShopFiSi(m[1], names);
+          if (hit){
+            isoEl.innerHTML = buildIso(floorsOf(m[1]), hit.fi);
+            select(hit.fi, hit.si);
+            var onBtn = listEl.querySelector('.bv-store.on');
+            if (onBtn && onBtn.scrollIntoView) { try { onBtn.scrollIntoView({ block: 'nearest' }); } catch(e){} }
+          }
+          return true;
+        }
+        window.openUmedaBuildingShop = openBldgShop;
         window.openUmedaBuilding = openBldg;
         closeBtn.addEventListener('click', closeBldg);
         backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeBldg(); });
@@ -5170,6 +5244,87 @@
         document.querySelectorAll('[data-shopdetail]').forEach(function(btn){
           btn.addEventListener('click', function(){ window.openUmedaShopById(btn.getAttribute('data-shopdetail')); });
         });
+      })();
+    </script>
+    <script>
+      // Umeda all-shops overview + 32-store deep links. Classic script;
+      // in-memory state only. The overview list is generated from the same
+      // verified records as the detail sheet (window.UMEDA_SHOP_DETAILS), so
+      // every shop with detail data is listed exactly once, grouped by
+      // building, and nothing without data can sneak in. One tap on a shop
+      // opens its building's blueprint viewer on the right floor (via
+      // window.openUmedaBuildingShop) and then the shop's detail sheet.
+      (function(){
+        var list = window.UMEDA_SHOP_DETAILS || [];
+        var byId = {};
+        list.forEach(function(r){ byId[r.id] = r; });
+        function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+        function openDeep(id){
+          var r = byId[id]; if (!r) return;
+          if (window.openUmedaBuildingShop){
+            try { window.openUmedaBuildingShop(r.bkey, r.names.concat([r.name])); } catch(e){}
+          }
+          if (window.openUmedaShopById) window.openUmedaShopById(id);
+        }
+        // ---- Overview list (all shops, grouped by building) ----
+        var host = document.getElementById('umdallList');
+        var countEl = document.getElementById('umdallCount');
+        if (host && list.length){
+          var GROUPS = [
+            { key: 'lucua', label: 'LUCUA' },
+            { key: 'lucua1100', label: 'LUCUA 1100' },
+            { key: 'hepfive', label: 'HEP FIVE' },
+            { key: 'daimaru', label: '大丸梅田（含 13F LUCUA SOUTH）' },
+            { key: 'hankyu', label: '阪急梅田本店' },
+            { key: 'mens', label: '阪急男士館（阪急梅田相鄰）' },
+            { key: 'nu', label: 'NU 茶屋町', note: '哥吉拉商店 2026/4/6 起的現址，不在上面 5 棟的剖面範圍裡，點了直接看詳情卡，不會硬開別棟的剖面。' }
+          ];
+          if (countEl) countEl.textContent = '（共 ' + list.length + ' 家）';
+          var html = '';
+          GROUPS.forEach(function(g){
+            var recs = list.filter(function(r){ return r.bkey === g.key; });
+            if (!recs.length) return;
+            html += '<div class="umdall-group"><h4>' + esc(g.label) + '<span class="uag-n">' + recs.length + ' 家</span></h4>';
+            if (g.note) html += '<p class="uag-note">' + esc(g.note) + '</p>';
+            html += '<div class="umdall-grid">';
+            recs.forEach(function(r){
+              var tags = '';
+              if (r.photo) tags += '<span class="umdall-tag">📷 有實照</span>';
+              if (r.rating !== null && r.rating !== undefined) tags += '<span class="umdall-tag rate">★ ' + r.rating + '</span>';
+              html += '<button type="button" class="umdall-btn" data-umdall="' + esc(r.id) + '"><span class="uan"><b>' + esc(r.name) + '</b><span>' + esc(r.bname) + ' ・ ' + esc(r.floor) + '</span></span>' + tags + '<span class="umdall-arrow" aria-hidden="true">›</span></button>';
+            });
+            html += '</div></div>';
+          });
+          host.innerHTML = html;
+          host.addEventListener('click', function(e){
+            var b = e.target.closest('[data-umdall]'); if (!b) return;
+            openDeep(b.getAttribute('data-umdall'));
+          });
+        }
+        // ---- Deep-detail buttons (32-store full card + intro card) ----
+        document.querySelectorAll('[data-deepdetail]').forEach(function(btn){
+          btn.addEventListener('click', function(){ openDeep(btn.getAttribute('data-deepdetail')); });
+        });
+        // ---- 32-store list: only shop #28 matches a detail record for the
+        // SAME branch (its HEP FIVE branch = HEP FIVE 6F 3COINS). Every other
+        // Umeda card in the 32 is a different branch (Uniqlo/GU are LINKS
+        // UMEDA, MUJI is Grand Front), so they keep the original behaviour
+        // and never open another branch's detail. ----
+        var rows = document.querySelectorAll('#smlist .smrow');
+        if (rows.length > 27){
+          rows[27].addEventListener('click', function(){ openDeep('hepfive-3coins'); });
+        }
+        // Intro card: its detail button is only for the matched shop (#28);
+        // show it exactly while the card is showing #28, hide it otherwise.
+        var smBtn = document.getElementById('smDetailBtn');
+        var smTitle = document.getElementById('smtitle');
+        if (smBtn && smTitle){
+          var syncSmBtn = function(){ smBtn.hidden = smTitle.textContent.indexOf('28.') !== 0; };
+          syncSmBtn();
+          if (window.MutationObserver){
+            new MutationObserver(syncSmBtn).observe(smTitle, { childList: true, characterData: true, subtree: true });
+          }
+        }
       })();
     </script>
     <!-- Floating quick nav: an extra, always-on-screen copy of the anchor nav above.
