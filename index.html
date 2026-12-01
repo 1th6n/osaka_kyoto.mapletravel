@@ -106,17 +106,25 @@
       .daynav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
       .daynav a{display:inline-flex;align-items:center;min-height:2.25rem;padding:4px 12px;border-radius:8px;background:var(--surface2);color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:700;border:1px solid var(--line)}
       .daynav a:hover{border-color:var(--accent);color:var(--accent)}
-      /* Mobile-only collapse toggle for the controls bar: hidden on desktop,
-         where the filters/nav stay fully expanded as before. */
-      .controls-toggle{display:none}
+      /* Collapsible controls bar (all widths): expanded at the top of the
+         page; once the page is scrolled past ~120px it auto-collapses to a
+         slim strip with only the toggle button, and it re-expands near the
+         top. The toggle also opens/closes it manually at any scroll depth.
+         The script right below the bar owns the .expanded class and the
+         body's animated max-height; on mobile the bar starts collapsed and
+         the expanded body keeps a 60dvh internal-scroll cap. */
+      .controls-toggle{display:inline-flex;align-items:center;gap:8px;appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;min-height:2.4rem;box-shadow:var(--shadow)}
+      .controls-toggle .ct-chev{font-size:.8rem;color:var(--accent);transition:transform .25s ease}
+      .controls.expanded .controls-toggle .ct-chev{transform:rotate(180deg)}
+      .controls-body{overflow:hidden;transition:max-height .38s ease,opacity .3s ease}
+      .controls:not(.expanded) .controls-body{max-height:0;opacity:0}
+      .day,.booksec,section[id]{scroll-margin-top:64px}
       @media (max-width:768px){
         .controls{padding:8px 0}
-        .controls-toggle{display:inline-flex;align-items:center;gap:8px;appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;min-height:2.4rem;box-shadow:var(--shadow)}
-        .controls-toggle .ct-chev{font-size:.8rem;color:var(--accent);transition:transform .2s ease}
-        .controls.expanded .controls-toggle .ct-chev{transform:rotate(180deg)}
-        .controls:not(.expanded) .controls-body{display:none}
-        .controls.expanded .controls-body{max-height:calc(60vh - 64px);max-height:calc(60dvh - 64px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 6px}
-        .day,.booksec,section[id]{scroll-margin-top:64px}
+        .controls.expanded .controls-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 6px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .controls-body,.controls-toggle .ct-chev{transition:none}
       }
 
       /* ---------- Day cards ---------- */
@@ -363,6 +371,15 @@
       #shopmap-el{height:460px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
       @media(max-width:640px){#shopmap-el{height:340px}}
       .pin--shop{width:24px;height:24px;font-size:.64rem;border-width:1.5px}
+      .pin--mall{width:32px;height:32px;border-radius:10px;background:var(--night);font-size:.95rem;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+      .pin--mall.pin--on{background:var(--night);transform:scale(1.35)}
+      .bldgwrap{margin-top:14px}
+      .bldghead{font-size:.9rem;font-weight:700;margin:0 0 8px}
+      .bldghead span{color:var(--ink2);font-weight:500}
+      .bldgchips{display:flex;flex-wrap:wrap;gap:6px}
+      .bldgchip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 13px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:2rem}
+      .bldgchip:hover{border-color:var(--night);color:var(--night)}
+      .bldgchip[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:#fff}
       .smrow.hide{display:none}
       .smrow-static{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:var(--gold-soft);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.9rem}
       .smkind{margin-left:auto;flex:0 0 auto;font-size:.7rem;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -381,6 +398,68 @@
       .ladder th,.ladder td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
       .ladder thead th{border-top:none;background:var(--surface2);font-weight:900}
       .ladder td:first-child{white-space:nowrap}
+      /* Umeda connection diagram: inline SVG redrawn from the hand-drawn map,
+         themed entirely through the page palette variables. */
+      .umeda-diagram{margin:2px 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 14px 10px}
+      .umeda-diagram svg{display:block;width:100%;height:auto}
+      .umeda-diagram figcaption{font-size:.78rem;color:var(--ink2);text-align:center;margin-top:9px}
+      .umd-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.6}
+      .umd-station{fill:var(--gold-soft);stroke:var(--gold);stroke-width:1.8}
+      .umd-unnamed{fill:var(--surface2);stroke:var(--ink2);stroke-width:1.4;stroke-dasharray:5 4}
+      .umd-strip{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
+      .umd-pbox{fill:var(--night-soft);stroke:var(--night);stroke-width:1.4}
+      .umd-line{stroke:var(--ink2);stroke-width:2;fill:none}
+      .umd-stairs{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .umd-t{fill:var(--ink);font-size:17px;font-weight:700;text-anchor:middle}
+      .umd-t-sm{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle}
+      .umd-sub{fill:var(--ink2);font-size:11.5px;text-anchor:middle}
+      .umd-lbl{fill:var(--ink2);font-size:12px;font-weight:700;stroke:var(--surface);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+      .umd-up{fill:var(--teal);font-size:13px;font-weight:900}
+      .umd-door{fill:var(--ink2);font-size:11.5px;font-weight:700}
+      .umd-p{fill:var(--night);font-size:21px;font-weight:900;text-anchor:middle}
+      .umd-star{fill:#c9331f}
+      @media (prefers-color-scheme: dark){ .umd-star{fill:#ff7057} }
+      html[data-theme="dark"] .umd-star{fill:#ff7057}
+      html[data-theme="light"] .umd-star{fill:#c9331f}
+      /* Umeda category cards: what to look for in each building, by taste. */
+      .umdcats{display:grid;gap:12px;margin:4px 0 8px}
+      @media(min-width:900px){.umdcats{grid-template-columns:1fr 1fr}}
+      .umdcat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px 11px}
+      .umdcat h4{margin:0 0 2px;font-size:1.03rem;font-weight:900}
+      .umdcat-fit{margin:0 0 8px;font-size:.83rem;color:var(--accent);font-weight:700}
+      .umdcat ul{margin:0;padding-left:1.15em;font-size:.88rem;color:var(--ink2)}
+      .umdcat li{margin:3.5px 0}
+      .umdcat li b{color:var(--ink)}
+      /* Umeda floor cross-section: 2D stacked slabs per building, verified
+         floors only; unverified floors render greyed with no stores. */
+      .xfchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+      .xftab{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer;min-height:2.4rem}
+      .xftab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .xfwrap{display:grid;gap:16px;align-items:start}
+      @media(min-width:860px){.xfwrap{grid-template-columns:minmax(300px,400px) 1fr}}
+      .xfstack{display:flex;flex-direction:column;gap:3px}
+      .xfslab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:5px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+      .xfslab .xff{flex:0 0 54px;font-weight:900;font-size:.86rem;color:var(--accent)}
+      .xfslab .xfs{font-size:.8rem;color:var(--ink2);line-height:1.45}
+      .xfslab.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--shadow)}
+      .xfslab.unv{background:var(--surface2);border-style:dashed;cursor:default;opacity:.65}
+      .xfslab.unv .xff{color:var(--ink2)}
+      .xfslab.unv .xfu{font-size:.78rem;color:var(--ink2)}
+      .xfslab.xfmens{margin-top:10px;border-color:var(--gold);background:var(--gold-soft)}
+      .xfslab.xfmens .xff{flex-basis:auto;color:var(--gold)}
+      .xfcard{border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:14px;padding:13px 16px;margin-bottom:14px}
+      .xfcard .xfk{margin:0;font-size:.76rem;font-weight:900;color:var(--accent)}
+      .xfcard h4{margin:2px 0 4px;font-size:1.12rem}
+      .xfcard .xfd{margin:0;font-size:.9rem;color:var(--ink2)}
+      .xfcard .xfl{margin:8px 0 0;font-size:.88rem}
+      .xfgroup{margin-bottom:11px}
+      .xfgroup h5{margin:0 0 5px;font-size:.88rem;font-weight:900}
+      .xfgroup h5 .xfg-note{color:var(--ink2);font-weight:500;font-size:.78rem}
+      .xfgroup.on h5{color:var(--accent)}
+      .xfgroup.on .xfstore{border-color:var(--accent)}
+      .xfstores{display:flex;flex-wrap:wrap;gap:6px}
+      .xfstore{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:2rem}
+      .xfstore.on{background:var(--accent);border-color:var(--accent);color:#fff}
       .photocap{font-size:.74rem;color:var(--ink2);margin:0;padding:7px 14px 0}
       .shopcard .photocap{padding:7px 14px 0}
       .allshop .sbody p{margin:0 0 5px}
@@ -639,33 +718,99 @@
         </div>
       </div>
       <script>
-        // Mobile collapse for the top filter / quick-jump bar (<=768px only;
-        // on desktop the toggle is hidden and the bar is always expanded).
-        // Collapsed by default; tapping a filter or jump link collapses it
-        // again so the destination is not covered. In-memory state only.
+        // Collapsible top filter / quick-jump bar (all widths).
+        // - Desktop starts expanded, mobile starts collapsed.
+        // - Scrolling past ~170px auto-collapses it to the slim toggle-only
+        //   strip; scrolling back above ~90px auto-expands it again. The two
+        //   thresholds differ on purpose so the bar never flickers around a
+        //   single cutoff.
+        // - The toggle button opens/closes it manually at any depth; a
+        //   manual open while scrolled down is held (no instant re-collapse)
+        //   until an item is chosen or the top is reached again.
+        // - Choosing a jump link collapses it so the destination is not
+        //   covered; on mobile a filter tap collapses it too (as before).
+        // In-memory UI state only; nothing is stored.
         (function(){
           var bar = document.getElementById('controlsBar');
           var btn = document.getElementById('controlsToggle');
-          if (!bar || !btn) return;
+          var body = document.getElementById('controlsBody');
+          if (!bar || !btn || !body) return;
           var narrow = window.matchMedia('(max-width: 768px)');
-          function setOpen(open){
+          var open = false, holdOpen = false, clearTimer = null;
+
+          function capPx(){
+            // Mobile keeps the expanded body within 60dvh (it scrolls
+            // internally); desktop never needs a cap.
+            return narrow.matches ? Math.max(120, Math.round(window.innerHeight * 0.6) - 64) : 100000;
+          }
+          function setOpen(next, animate){
+            if (clearTimer){ clearTimeout(clearTimer); clearTimer = null; }
+            open = next;
             bar.classList.toggle('expanded', open);
             btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (!animate){
+              body.style.maxHeight = open ? 'none' : '0px';
+              return;
+            }
+            if (open){
+              body.style.maxHeight = Math.min(body.scrollHeight, capPx()) + 'px';
+              // Once the animation settles, release the fixed height so the
+              // body can re-wrap freely if the viewport changes size.
+              clearTimer = setTimeout(function(){ if (open) body.style.maxHeight = 'none'; }, 430);
+            } else {
+              // Pin the current height first so closing animates smoothly
+              // even from the released 'none' state.
+              body.style.maxHeight = Math.min(body.scrollHeight, capPx()) + 'px';
+              void body.offsetHeight;
+              body.style.maxHeight = '0px';
+            }
           }
           btn.addEventListener('click', function(){
-            setOpen(!bar.classList.contains('expanded'));
+            var next = !open;
+            holdOpen = next && window.scrollY > 90;
+            setOpen(next, true);
           });
-          bar.querySelectorAll('.fbtn, .daynav a').forEach(function(el){
+          bar.querySelectorAll('.daynav a').forEach(function(el){
             el.addEventListener('click', function(){
-              if (narrow.matches) setOpen(false);
+              holdOpen = false;
+              setOpen(false, true);
             });
           });
-          // If the viewport grows past the mobile breakpoint while expanded,
-          // reset so the desktop bar renders in its normal always-open state.
-          function onChange(){ if (!narrow.matches) setOpen(false); }
-          if (narrow.addEventListener) narrow.addEventListener('change', onChange);
-          else if (narrow.addListener) narrow.addListener(onChange);
-          setOpen(false);
+          bar.querySelectorAll('.fbtn').forEach(function(el){
+            el.addEventListener('click', function(){
+              if (narrow.matches){ holdOpen = false; setOpen(false, true); }
+            });
+          });
+          var ticking = false;
+          function onScroll(){
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (y <= 90){
+              holdOpen = false;
+              if (!open) setOpen(true, true);
+            } else if (y >= 170){
+              if (open && !holdOpen) setOpen(false, true);
+            }
+          }
+          window.addEventListener('scroll', function(){
+            if (!ticking){
+              ticking = true;
+              requestAnimationFrame(function(){ ticking = false; onScroll(); });
+            }
+          }, {passive:true});
+          window.addEventListener('resize', function(){
+            if (open && body.style.maxHeight !== 'none' && body.style.maxHeight !== ''){
+              body.style.maxHeight = Math.min(body.scrollHeight, capPx()) + 'px';
+            }
+          });
+          // Crossing the mobile breakpoint resets to that width's default:
+          // expanded on desktop, collapsed on mobile.
+          function onBp(){ holdOpen = false; setOpen(!narrow.matches, false); }
+          if (narrow.addEventListener) narrow.addEventListener('change', onBp);
+          else if (narrow.addListener) narrow.addListener(onBp);
+          // Initial state: per-width default, but already collapsed when the
+          // page loads scrolled down (anchor link or scroll restoration).
+          var y0 = window.scrollY || window.pageYOffset || 0;
+          setOpen(!narrow.matches && y0 < 170, false);
         })();
       </script>
 
@@ -1342,13 +1487,13 @@
         </div>
         <div class="maplayout">
           <div>
-            <div id="shopmap-el" role="img" aria-label="大阪平價購物 32 家店互動地圖"></div>
+            <div id="shopmap-el" role="img" aria-label="大阪平價購物 32 家店＋梅田 9 棟建築互動地圖"></div>
             <p class="mapstatus" id="shopmapstatus">購物地圖載入中，請稍候…（若一直沒出現，會自動改顯示靜態地圖）</p>
             <div class="mapfallback" id="shopmapfallback">
               <img src="images/img-081.png" width="1000" height="560" alt="大阪靜態地圖（購物地圖無法載入時的替代圖）" />
               <p class="mapcredit">互動地圖無法載入時，右邊的店家清單與介紹卡照樣能用，導航連結不受影響。<br /><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
             </div>
-            <p class="rnote">操作：滑鼠移到店名 → 地圖飛過去放大＋圖釘放大變色＋介紹卡直接換成那一家；點圖釘 → 清單跟著標亮。金色 🏠 是住宿（川House難波南-花園町），看每家店離住的地方多遠。</p>
+            <p class="rnote">操作：滑鼠移到店名 → 地圖飛過去放大＋圖釘放大變色＋介紹卡直接換成那一家；點圖釘 → 清單跟著標亮。金色 🏠 是住宿（川House難波南-花園町），看每家店離住的地方多遠。深藍色 🏬 是梅田 9 棟百貨／商場建築（座標已核實），用下方的建築按鈕或直接點圖釘看每棟的重點樓層。</p>
           </div>
           <div>
             <div class="fmcard" id="smcard" aria-live="polite">
@@ -1399,6 +1544,21 @@
             <li><button class="fmrow smrow" type="button" data-area="tennoji"><span class="num">32</span><span class="fn2"><b>WEGO TOKYO 阿倍野 Q&#x27;s Mall 店</b><span>天王寺</span></span><span class="smkind k-chain">連鎖品牌</span></button></li>
             <li id="smrinku" hidden><div class="fmrow smrow-static"><span class="num" style="background:var(--gold)">臨</span><span class="fn2"><b>臨空城 Rinku Premium Outlets</b><span>不是 32 家編號店，是 Day 8 的回程商場——點上方介紹卡看說明，或直接看下方商圈卡。</span></span></div></li>
             </ol>
+          </div>
+        </div>
+
+        <div class="bldgwrap">
+          <p class="bldghead">🏬 梅田建築（9 棟）<span>——座標以 ZENRIN 地址定位核實；點建築名，地圖飛過去、右邊介紹卡換成那一棟的重點樓層／品牌與分類標籤。找店分類看 <a href="#umeda">梅田攻略區的分類卡</a>。</span></p>
+          <div class="bldgchips" role="group" aria-label="梅田建築圖釘（只看梅田）">
+            <button class="bldgchip" type="button" data-bldg="0" aria-pressed="false">梅田EST</button>
+            <button class="bldgchip" type="button" data-bldg="1" aria-pressed="false">HEP FIVE</button>
+            <button class="bldgchip" type="button" data-bldg="2" aria-pressed="false">阪急百貨</button>
+            <button class="bldgchip" type="button" data-bldg="3" aria-pressed="false">阪神百貨</button>
+            <button class="bldgchip" type="button" data-bldg="4" aria-pressed="false">阪急三番街</button>
+            <button class="bldgchip" type="button" data-bldg="5" aria-pressed="false">LUCUA／1100</button>
+            <button class="bldgchip" type="button" data-bldg="6" aria-pressed="false">大丸梅田</button>
+            <button class="bldgchip" type="button" data-bldg="7" aria-pressed="false">LINKS UMEDA</button>
+            <button class="bldgchip" type="button" data-bldg="8" aria-pressed="false">Grand Front 北館</button>
           </div>
         </div>
 
@@ -1870,9 +2030,73 @@
 
 <section class="shopmapsec" id="umeda" aria-label="梅田購物攻略">
 <h2>梅田購物攻略：逛爆梅田，變成梅田萬事通</h2>
-<p class="seclead">12/3（四）下午的逛法，也是整份梅田地圖參考：<b>一天逛不完一整個梅田是正常的</b>，先鎖定目標再出發，逛不完的留待下次。連通關係來自 Threads 第 4 則留言 magnuschung 的手繪梅田地圖（6,022 讚，手繪草圖本身未放進頁面，這裡只整理圖上的連通）；樓層與品牌來自 Threads @mani_tokyo_go 2026-9-26 的日潮攻略與 2026 年 11 月的官網查核。營業時間與價格都是約略，出發前再確認。</p>
+<p class="seclead">12/3（四）下午的逛法，也是整份梅田地圖參考：<b>一天逛不完一整個梅田是正常的</b>，先鎖定目標再出發，逛不完的留待下次。連通關係來自 Threads 第 4 則留言 magnuschung 的手繪梅田地圖（6,022 讚；下方示意圖即照原圖的相對位置與連通關係重繪）；樓層與品牌來自 Threads @mani_tokyo_go 2026-9-26 的日潮攻略與 2026 年 11 月的官網查核。營業時間與價格都是約略，出發前再確認。</p>
 
 <h3 class="shopsub">梅田連通圖：商場之間怎麼走（照手繪圖整理，沒有發明新的連通）</h3>
+<figure class="umeda-diagram">
+<svg viewBox="0 0 720 576" role="img" aria-label="梅田商場連通示意圖：阪神與大丸在最上方橫向連通，阪神往下連阪急、阪急以 2F 連到 LUCUA；大丸以 6F 往下經一個原圖未標名的方框連到大阪站中央口；中間一排是 LUCUA、大阪站中央口 JR 線、LUCUA 1100；大阪站往下連南館，南館往左以 2F 連友都八喜，往下上二樓到 Grand Front Osaka 北館；最左側是三番街，左下有停車場與格蘭比亞大阪維斯奇歐酒店地標">
+<title>梅田連通示意圖（照 magnuschung 手繪圖重繪）</title>
+<!-- connectors -->
+<line class="umd-line" x1="195" y1="62" x2="460" y2="62"/>
+<line class="umd-line" x1="132" y1="88" x2="132" y2="238"/>
+<line class="umd-line" x1="522" y1="88" x2="522" y2="140"/>
+<line class="umd-line" x1="495" y1="186" x2="495" y2="238"/>
+<line class="umd-line" x1="545" y1="186" x2="545" y2="238"/>
+<line class="umd-line" x1="195" y1="266" x2="235" y2="266"/>
+<line class="umd-line" x1="365" y1="266" x2="405" y2="266"/>
+<line class="umd-line" x1="565" y1="266" x2="598" y2="266"/>
+<line class="umd-line" x1="485" y1="294" x2="485" y2="350"/>
+<line class="umd-line" x1="340" y1="376" x2="405" y2="376"/>
+<line class="umd-line" x1="485" y1="402" x2="485" y2="470"/>
+<polyline class="umd-stairs" points="452,454 460,454 460,446 468,446 468,438 476,438 476,430"/>
+<!-- boxes -->
+<rect class="umd-strip" x="8" y="110" width="30" height="390" rx="6"/>
+<rect class="umd-box" x="70" y="36" width="125" height="52" rx="8"/>
+<rect class="umd-box" x="460" y="36" width="125" height="52" rx="8"/>
+<rect class="umd-unnamed" x="460" y="140" width="125" height="46" rx="8"/>
+<rect class="umd-box" x="70" y="238" width="125" height="56" rx="8"/>
+<rect class="umd-box" x="235" y="238" width="130" height="56" rx="8"/>
+<rect class="umd-station" x="405" y="238" width="160" height="56" rx="8"/>
+<rect class="umd-box" x="598" y="238" width="112" height="56" rx="8"/>
+<rect class="umd-box" x="215" y="350" width="125" height="52" rx="8"/>
+<rect class="umd-box" x="405" y="350" width="160" height="52" rx="8"/>
+<rect class="umd-box" x="405" y="470" width="240" height="64" rx="8"/>
+<rect class="umd-pbox" x="80" y="396" width="44" height="44" rx="7"/>
+<!-- labels -->
+<text class="umd-t" x="132" y="68">阪神</text>
+<text class="umd-t" x="522" y="68">大丸</text>
+<text class="umd-lbl" x="327" y="66" text-anchor="middle">連通</text>
+<text class="umd-lbl" x="142" y="168">連通</text>
+<text class="umd-lbl" x="531" y="118">6F 連通</text>
+<text class="umd-sub" x="522" y="168">原圖未標名</text>
+<text class="umd-lbl" x="489" y="216" text-anchor="end">連通</text>
+<text class="umd-lbl" x="551" y="216">連通</text>
+<text class="umd-t" x="132" y="272">阪急</text>
+<text class="umd-lbl" x="215" y="256" text-anchor="middle">連通 2F</text>
+<text class="umd-t" x="300" y="262">LUCUA</text>
+<text class="umd-sub" x="300" y="280">lululemon</text>
+<text class="umd-t" x="485" y="262">大阪站 中央口</text>
+<text class="umd-sub" x="485" y="280">JR線</text>
+<text class="umd-t-sm" x="654" y="272">LUCUA 1100</text>
+<text class="umd-t" x="277" y="382">友都八喜</text>
+<text class="umd-lbl" x="372" y="366" text-anchor="middle">連通 2F</text>
+<text class="umd-t" x="485" y="382">南館</text>
+<text class="umd-lbl" x="494" y="326">連通</text>
+<text class="umd-lbl" x="477" y="424" text-anchor="end">連通</text>
+<text class="umd-up" x="493" y="449">上二樓</text>
+<text class="umd-t-sm" x="525" y="498">Grand Front Osaka</text>
+<text class="umd-t-sm" x="525" y="520">北館</text>
+<text class="umd-door" x="413" y="493">門1</text>
+<text class="umd-door" x="413" y="527">門2</text>
+<text class="umd-p" x="102" y="427">P</text>
+<text class="umd-sub" x="102" y="459">停車場</text>
+<text class="umd-t-sm" x="23" y="285"><tspan x="23" dy="0">三</tspan><tspan x="23" dy="23">番</tspan><tspan x="23" dy="23">街</tspan></text>
+<text class="umd-star" x="78" y="549" text-anchor="middle" style="font-size:30px">★</text>
+<text x="100" y="541" style="fill:var(--ink);font-size:14.5px;font-weight:700">格蘭比亞大阪維斯奇歐酒店</text>
+<text x="100" y="560" style="fill:var(--ink2);font-size:11.5px">僅為地標，不是你住的飯店</text>
+</svg>
+<figcaption>依 Threads @magnuschung 手繪梅田地圖重繪的示意圖，位置為相對示意、非實際比例</figcaption>
+</figure>
 <div class="ladderwrap"><table class="ladder">
 <thead><tr><th>從</th><th>到</th><th>怎麼連通</th></tr></thead>
 <tbody>
@@ -1889,6 +2113,272 @@
 </tbody>
 </table></div>
 <p class="seclead" style="margin-top:8px">圖上其他標記：Grand Front 北館有<b>門 1、門 2</b>兩個入口；左側是<b>三番街</b>；左下有 <b>P（停車場）</b>與一顆星標的<b>「格蘭比亞大阪維斯奇歐酒店」</b>——那是地標，不是購物點，不用排進去逛。</p>
+
+<h3 class="shopsub">梅田找店分類卡：先鎖定分類，再進去找店（店名＋建築＋樓層）</h3>
+<p class="seclead">梅田的店不是找不到，是太多：先照分類決定今天要找哪一類，再對照建築與樓層進去找，就不會大海撈針。這 9 棟建築也都釘在<a href="#shopmap">平價購物分頁的互動地圖</a>上（深藍色 🏬 圖釘，座標已核實），點圖釘就能看每棟的重點樓層與分類標籤。</p>
+<div class="umdcats">
+<div class="umdcat">
+<h4>💰 平價好買</h4>
+<p class="umdcat-fit">適合：預算優先，想先把基本款與日用品一次補齊的人。</p>
+<ul>
+<li><b>UNIQLO</b>（LINKS UMEDA 1F、LUCUA 1100 B1）— LINKS 是西日本最大旗艦，基本款與限定款最齊。</li>
+<li><b>GU</b>（LINKS UMEDA 3F、LUCUA 1100 B1）— 比 Uniqlo 再便宜約 20–30%，跟同棟 Uniqlo 直接比價。</li>
+<li><b>3COINS+plus</b>（HEP FIVE 6F、LINKS UMEDA 5F）— ¥330 起的飾品、旅行小物與居家雜貨。</li>
+<li><b>Daiso 大創</b>（LINKS UMEDA 5F）— ¥110 日用品補給，跟 3COINS 同層一起掃。</li>
+<li><b>MUJI 無印良品</b>（LUCUA 8F；Grand Front 北館 2F–4F）— Grand Front 是梅田最大級，衣料與生活雜貨最齊。</li>
+<li><b>Standard Products／THREEPPY</b>（梅田EST 2F）— 大創系極簡雜貨，約 ¥330 為主。</li>
+</ul>
+</div>
+<div class="umdcat">
+<h4>🧑‍🎤 年輕潮流</h4>
+<p class="umdcat-fit">適合：想逛日系潮流品牌、球鞋與街頭風的人。</p>
+<ul>
+<li><b>BEAMS</b>（LUCUA 3F、HEP FIVE 1F）— HEP FIVE 1F 被稱為大阪最好逛的 BEAMS；LUCUA 3F 有紫標與 Barbour。</li>
+<li><b>FREAK'S STORE</b>（LUCUA 3F 女裝／7F 男裝）— 同一棟一次逛完男女裝。</li>
+<li><b>Rageblue</b>（HEP FIVE 5F）— 跟同層的街頭品牌一起看。</li>
+<li><b>Global Work</b>（LINKS UMEDA 4F）</li>
+<li><b>JOURNAL STANDARD</b>（LUCUA 3F）— 跟 BEAMS 同層，順路一起逛。</li>
+<li><b>atmos</b>（LUCUA 5F）— 球鞋主力。</li>
+<li><b>WEGO／stussy／HUF／XLARGE</b>（HEP FIVE 5F）— 街頭潮流集中在這一層。</li>
+<li><b>Kolor</b>（HEP FIVE 2F）</li>
+</ul>
+</div>
+<div class="umdcat">
+<h4>⛰️ 戶外機能</h4>
+<p class="umdcat-fit">適合：想看戶外品牌、機能服飾與登山用品的人。</p>
+<ul>
+<li><b>THE NORTH FACE</b>（阪急 8F、Grand Front 5F、LUCUA 1100 8F）— Grand Front 5F 是梅田最大店，黑標／白標／紫標／童裝齊全；阪急 8F 有部分紫標。</li>
+<li><b>Snow Peak</b>（LUCUA 1100 6F）— 跟同層戶外品牌一起逛。</li>
+<li><b>and wander</b>（Grand Front 1F）</li>
+<li><b>KEEN／MERRELL／Gramicci</b>（LUCUA 1100 6F）</li>
+</ul>
+</div>
+<div class="umdcat">
+<h4>💄 美妝保養</h4>
+<p class="umdcat-fit">適合：想補專櫃與人氣美妝保養的人。</p>
+<ul>
+<li><b>@cosme OSAKA</b>（LUCUA 1100 3F）— 美妝選品主場。</li>
+<li><b>SK-II／Shiseido</b>（大丸 2F）— 大丸 2F 是化妝品樓層。</li>
+<li><b>IPSA／Jo Malone／SABON</b>（LUCUA 1100 2F）</li>
+</ul>
+</div>
+<div class="umdcat">
+<h4>🎮 動漫・IP</h4>
+<p class="umdcat-fit">適合：寶可夢、任天堂、Chiikawa 與扭蛋愛好者。</p>
+<ul>
+<li><b>寶可夢中心大阪＋任天堂大阪</b>（大丸 13F）— 梅田動漫的第一站。</li>
+<li><b>Chiikawa Land</b>（阪急三番街 北館 B1）— 同棟還有 Kiddy Land。</li>
+<li><b>JUMP SHOP／MARVEL STORE</b>（HEP FIVE 6F）</li>
+<li><b>Bandai Namco Cross Store</b>（HEP FIVE 8–9F）— 扭蛋、海賊王卡牌、塔麻可吉。</li>
+<li><b>POP MART</b>（LUCUA 1100 4F）</li>
+<li><b>金子眼鏡</b>（LUCUA 1100 7F）／<b>999.9 眼鏡</b>（LUCUA 1100 8F）— 眼鏡品牌順路看。</li>
+</ul>
+</div>
+<div class="umdcat">
+<h4>🍜 美食・伴手禮</h4>
+<p class="umdcat-fit">適合：逛街途中要吃飯、離開前集中買伴手禮的人。</p>
+<ul>
+<li><b>阪急百貨 B1／B2 食品賣場</b> — 梅田伴手禮主場。</li>
+<li><b>LUCUA B2 美食街／10F 餐廳</b> — 大阪站旁吃飯最方便。</li>
+<li><b>EST FOODHALL</b>（梅田EST B1）— 東側潮流區的美食街。</li>
+<li><b>大丸 B1／B2 食品</b> — LUPICIA、Grand Calbee、ÉCHIRÉ 等伴手禮品牌。</li>
+</ul>
+</div>
+</div>
+
+<h3 class="shopsub">百貨樓層剖面：五棟樓，每一層有什麼（點樓板或店家互相對照）</h3>
+<p class="seclead">先選一棟樓：左邊是這棟樓的 2D 剖面（樓層由下往上疊，B 段在最下面、頂樓在最上面），右邊是依樓層分組的店家清單。點店家，左邊對應的樓板會亮起來，並顯示小資訊卡；點樓板，右邊該層的店家會跟著標亮。灰階虛線的樓層是本頁尚未核實的樓層，只保留樓的形狀、不填店家。</p>
+<div class="xfchips" id="xftabs" role="group" aria-label="選擇百貨建築">
+<button class="xftab" type="button" data-xf="lucua" aria-pressed="true">LUCUA</button>
+<button class="xftab" type="button" data-xf="lucua1100" aria-pressed="false">LUCUA 1100</button>
+<button class="xftab" type="button" data-xf="hepfive" aria-pressed="false">HEP FIVE</button>
+<button class="xftab" type="button" data-xf="daimaru" aria-pressed="false">大丸梅田</button>
+<button class="xftab" type="button" data-xf="hankyu" aria-pressed="false">阪急梅田</button>
+</div>
+<div class="xfwrap">
+<div class="xfstack" id="xfstack" aria-label="樓層剖面圖"></div>
+<div>
+<div class="xfcard" id="xfcard" aria-live="polite">
+<p class="xfk" id="xfkick"></p>
+<h4 id="xftitle"></h4>
+<p class="xfd" id="xfdesc"></p>
+<p class="xfl"><a id="xfmap" href="#" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a></p>
+</div>
+<div class="xflist" id="xflist"></div>
+</div>
+</div>
+<p class="rnote">只列出已核實的店家；未標示的樓層不代表沒有店，出發前可再查官網樓層指南。</p>
+<script>
+// Umeda floor cross-sections: verified floors/stores only (data from the
+// fact-checked tables on this page). Unverified floors render as greyed
+// slabs with no stores, just to keep each building's full shape.
+(function(){
+  var XF = {
+    lucua: { name: "LUCUA", addr: "梅田 3-1-3", hours: "10:30–20:30（餐飲至 23:00）", q: "LUCUA 梅田 大阪", floors: [
+      {f:"10F", span:1, items:[{n:"美食樓層", d:"餐廳樓層；LUCUA 餐飲營業至 23:00"}]},
+      {f:"9F", span:1, items:[{n:"LOFT", d:"生活雜貨與文具"}]},
+      {f:"8F", span:1, items:[{n:"MUJI 無印良品", d:"衣料與生活雜貨"}, {n:"Francfranc", d:"家居雜貨"}, {n:"LUSH", d:"美妝保養品牌"}, {n:"MOOMIN SHOP", d:"嚕嚕米周邊商品"}]},
+      {f:"7F", span:1, items:[{n:"FREAK'S STORE 男裝", d:"男裝在 7F、女裝在 3F"}, {n:"URBAN RESEARCH", d:"日系選品店"}]},
+      {f:"6F", span:1, items:[{n:"DIESEL", d:"時裝品牌"}]},
+      {f:"5F", span:1, items:[{n:"atmos", d:"球鞋店"}]},
+      {f:"4F", span:1, unv:true},
+      {f:"3F", span:1, items:[{n:"BEAMS", d:"含 purple label、PILGRIM、Barbour"}, {n:"JOURNAL STANDARD", d:"日系潮流選品"}, {n:"FREAK'S STORE 女裝", d:"女裝在 3F、男裝在 7F"}]},
+      {f:"2F", span:1, items:[{n:"lululemon", d:"瑜伽・運動服飾"}]},
+      {f:"1F", span:1, unv:true},
+      {f:"B1", span:1, unv:true},
+      {f:"B2", span:1, items:[{n:"銀座篝", d:"雞白湯拉麵"}, {n:"旧ヤム鐵道", d:"咖哩店"}, {n:"Truffle Mini", d:"B2 美食街店家"}]}
+    ]},
+    lucua1100: { name: "LUCUA 1100", addr: "梅田 3-1-3（與 LUCUA 相鄰、2F 有連通橋）", hours: "約 10:30–20:30", q: "LUCUA 1100 梅田 大阪", floors: [
+      {f:"8F", span:1, items:[{n:"Red Wing", d:"工裝靴品牌"}, {n:"THE NORTH FACE", d:"戶外品牌（8F 男裝樓層）"}, {n:"Nigel Cabourn", d:"英倫工裝時裝"}, {n:"999.9 眼鏡", d:"眼鏡品牌"}]},
+      {f:"7F", span:1, items:[{n:"金子眼鏡", d:"眼鏡品牌"}]},
+      {f:"6F", span:1, items:[{n:"KEEN", d:"戶外鞋品牌"}, {n:"MERRELL", d:"戶外鞋品牌"}, {n:"Gramicci", d:"戶外攀岩服飾"}, {n:"Snow Peak", d:"露營戶外品牌"}, {n:"ABC-MART", d:"鞋類量販"}, {n:"A&F COUNTRY", d:"戶外選品店"}]},
+      {f:"5F", span:1, items:[{n:"Disney Store", d:"迪士尼官方商店"}]},
+      {f:"4F", span:1, items:[{n:"POP MART", d:"潮玩盲盒"}]},
+      {f:"3F", span:1, items:[{n:"@cosme OSAKA", d:"美妝選品主場"}, {n:"Aesop", d:"美妝保養品牌"}, {n:"Barbour", d:"戶外時裝品牌"}]},
+      {f:"2F", span:1, items:[{n:"TRUFFLE Mini", d:"麵包店"}, {n:"IPSA", d:"美妝保養品牌"}, {n:"Jo Malone", d:"香氛品牌"}, {n:"SABON", d:"美妝保養品牌"}]},
+      {f:"1F", span:1, unv:true},
+      {f:"B1", span:1, items:[{n:"UNIQLO", d:"平價基本款，與 GU 同層"}, {n:"GU", d:"流行款與褲款，比 Uniqlo 再便宜"}]}
+    ]},
+    hepfive: { name: "HEP FIVE", addr: "角田町 5-15（B2F–9F）", hours: "商店 11:00–21:00", q: "HEP FIVE 梅田 大阪", floors: [
+      {f:"8F–9F", span:2, items:[{n:"Bandai Namco Cross Store", d:"扭蛋、ONE PIECE 卡牌店、塔麻可吉店、namco 電玩，營業至 22:30"}]},
+      {f:"7F", span:1, items:[{n:"摩天輪", d:"票價約 ¥1,000"}, {n:"餐廳・咖啡", d:"7F 的餐廳與咖啡"}]},
+      {f:"6F", span:1, items:[{n:"JUMP SHOP", d:"少年 JUMP 周邊商品"}, {n:"MARVEL STORE", d:"漫威周邊商品"}, {n:"3COINS", d:"¥330 起的生活雜貨"}, {n:"古著店", d:"6F 的古著店"}]},
+      {f:"5F", span:1, items:[{n:"stussy", d:"街頭潮流品牌"}, {n:"adidas Originals", d:"運動潮流"}, {n:"HUF", d:"街頭品牌"}, {n:"XLARGE", d:"街頭品牌"}, {n:"RIPNDIP", d:"街頭品牌"}, {n:"WEGO", d:"年輕流行服飾"}, {n:"Rageblue", d:"年輕潮流男裝"}]},
+      {f:"4F", span:1, items:[{n:"Disney Store", d:"迪士尼官方商店"}, {n:"Sanrio vivitix", d:"三麗鷗周邊商品"}, {n:"蠟筆小新官方店", d:"蠟筆小新周邊商品"}, {n:"PLAZA", d:"雜貨選品店"}]},
+      {f:"3F", span:1, items:[{n:"GYDA", d:"女裝品牌"}, {n:"JEANASIS", d:"女裝品牌"}]},
+      {f:"2F", span:1, items:[{n:"Kolor", d:"時裝品牌"}]},
+      {f:"1F", span:1, items:[{n:"BEAMS STREET", d:"含 purple label、GRAMICCI、SSZ、始祖鳥、Danton"}, {n:"Dr. Martens", d:"靴鞋品牌"}, {n:"章魚燒市場", d:"章魚燒店"}]},
+      {f:"B1F", span:1, items:[{n:"退稅櫃台", d:"退稅在 B1F 辦理"}]},
+      {f:"B2F", span:1, unv:true}
+    ]},
+    daimaru: { name: "大丸梅田店", addr: "梅田 3-1-1", hours: "約 10:00–20:30", q: "大丸梅田店", floors: [
+      {f:"13F", span:1, items:[{n:"寶可夢中心大阪", d:"寶可夢官方商店"}, {n:"任天堂大阪", d:"任天堂官方商店"}, {n:"哥吉拉商店", d:"哥吉拉周邊商品"}]},
+      {f:"12F", span:1, unv:true},
+      {f:"11F", span:1, unv:true},
+      {f:"10F", span:1, unv:true},
+      {f:"6F–9F", span:4, items:[{n:"時裝樓層", d:"6–9F 為時裝樓層（本頁只核實到樓層用途，未列個別店家）"}]},
+      {f:"5F", span:1, unv:true},
+      {f:"4F", span:1, unv:true},
+      {f:"3F", span:1, unv:true},
+      {f:"2F", span:1, items:[{n:"SK-II", d:"高級美妝"}, {n:"Shiseido", d:"美妝保養"}]},
+      {f:"1F", span:1, unv:true},
+      {f:"B1–B2", span:2, items:[{n:"LUPICIA", d:"茶葉專賣"}, {n:"Grand Calbee", d:"Calbee 高級伴手禮"}, {n:"ÉCHIRÉ", d:"奶油甜點伴手禮"}]}
+    ]},
+    hankyu: { name: "阪急梅田本店", addr: "角田町 8-7", hours: "約 10:00–20:00", q: "阪急百貨店 梅田本店", floors: [
+      {f:"8F", span:1, items:[{n:"THE NORTH FACE", d:"部分 purple label"}, {n:"F/CE", d:"日系戶外，包包多"}, {n:"WIND AND SEA", d:"潮流品牌"}, {n:"RAFLUM", d:"設計感綠植，僅供欣賞"}]},
+      {f:"7F", span:1, unv:true},
+      {f:"6F", span:1, unv:true},
+      {f:"5F", span:1, unv:true},
+      {f:"4F", span:1, unv:true},
+      {f:"3F", span:1, unv:true},
+      {f:"2F", span:1, unv:true},
+      {f:"1F", span:1, unv:true},
+      {f:"B1–B2", span:2, items:[{n:"美食街・伴手禮", d:"B1／B2 食品賣場，梅田伴手禮主場"}]}
+    ],
+    mens: { f: "阪急男士館 5F", items: [
+      {n:"RRL", d:"美式復古品牌"},
+      {n:"NEIGHBORHOOD", d:"潮流品牌"},
+      {n:"BILLY'S", d:"球鞋集合店"}
+    ]}}
+  };
+  var tabsEl = document.getElementById("xftabs");
+  var stackEl = document.getElementById("xfstack");
+  var listEl = document.getElementById("xflist");
+  var kickEl = document.getElementById("xfkick");
+  var titleEl = document.getElementById("xftitle");
+  var descEl = document.getElementById("xfdesc");
+  var mapEl = document.getElementById("xfmap");
+  if (!tabsEl || !stackEl || !listEl || !kickEl) return;
+  var cur = "lucua", curFi = null, curSi = null;
+  function gurl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+  function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function floorOf(fi){ var b = XF[cur]; return fi === "m" ? b.mens : b.floors[fi]; }
+  function showBuilding(){
+    var b = XF[cur];
+    kickEl.textContent = "百貨樓層剖面 ・ " + b.name;
+    titleEl.textContent = b.name;
+    descEl.textContent = b.addr + "｜營業：" + b.hours + "。點左邊任一樓板、或右邊任一家店，這裡會顯示細節。";
+    mapEl.href = gurl(b.q);
+  }
+  function showFloor(fi){
+    var b = XF[cur], fl = floorOf(fi);
+    kickEl.textContent = b.name + " ・ " + fl.f;
+    titleEl.textContent = fl.f + "（本層已核實店家）";
+    descEl.textContent = fl.items.map(function(it){ return it.n; }).join("、");
+    mapEl.href = gurl(b.q);
+  }
+  function showStore(fi, si){
+    var b = XF[cur], fl = floorOf(fi), it = fl.items[si];
+    kickEl.textContent = b.name + " ・ " + fl.f;
+    titleEl.textContent = it.n;
+    descEl.textContent = it.d;
+    mapEl.href = gurl(it.n + " " + b.q);
+  }
+  function applySel(){
+    stackEl.querySelectorAll(".xfslab[data-fi]").forEach(function(el){
+      el.classList.toggle("on", el.getAttribute("data-fi") === String(curFi));
+    });
+    listEl.querySelectorAll(".xfgroup").forEach(function(g){
+      g.classList.toggle("on", g.getAttribute("data-fi") === String(curFi));
+    });
+    listEl.querySelectorAll(".xfstore").forEach(function(ch){
+      ch.classList.toggle("on", ch.getAttribute("data-fi") === String(curFi) && parseInt(ch.getAttribute("data-si"), 10) === curSi);
+    });
+  }
+  function select(fi, si){
+    curFi = fi; curSi = (si === undefined || si === null) ? null : si;
+    applySel();
+    if (curSi === null) showFloor(fi); else showStore(fi, curSi);
+  }
+  function groupHtml(fi, fl, note){
+    var h = '<div class="xfgroup" data-fi="' + fi + '"><h5>' + fl.f + note + '</h5><div class="xfstores">';
+    fl.items.forEach(function(it, si){
+      h += '<button type="button" class="xfstore" data-fi="' + fi + '" data-si="' + si + '">' + esc(it.n) + '</button>';
+    });
+    return h + "</div></div>";
+  }
+  function render(key){
+    cur = key; curFi = null; curSi = null;
+    var b = XF[key], sh = "", lh = "";
+    b.floors.forEach(function(fl, fi){
+      if (fl.unv){
+        sh += '<div class="xfslab unv" style="min-height:' + (fl.span * 36) + 'px"><span class="xff">' + fl.f + '</span><span class="xfu">未核實</span></div>';
+      } else {
+        sh += '<button type="button" class="xfslab" data-fi="' + fi + '" style="min-height:' + (fl.span * 36) + 'px"><span class="xff">' + fl.f + '</span><span class="xfs">' + fl.items.map(function(it){ return esc(it.n); }).join("・") + "</span></button>";
+        lh += groupHtml(fi, fl, "");
+      }
+    });
+    if (b.mens){
+      sh += '<button type="button" class="xfslab xfmens" data-fi="m"><span class="xff">' + b.mens.f + '（相鄰・另一棟）</span><span class="xfs">' + b.mens.items.map(function(it){ return esc(it.n); }).join("・") + "</span></button>";
+      lh += groupHtml("m", b.mens, ' <span class="xfg-note">相鄰的另一棟，不併入本店樓層</span>');
+    }
+    stackEl.innerHTML = sh;
+    listEl.innerHTML = lh;
+    showBuilding();
+  }
+  tabsEl.addEventListener("click", function(e){
+    var t = e.target.closest(".xftab"); if (!t) return;
+    tabsEl.querySelectorAll(".xftab").forEach(function(x){ x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+    render(t.getAttribute("data-xf"));
+  });
+  stackEl.addEventListener("click", function(e){
+    var s = e.target.closest(".xfslab[data-fi]"); if (!s) return;
+    var fi = s.getAttribute("data-fi");
+    select(fi === "m" ? "m" : parseInt(fi, 10), null);
+  });
+  listEl.addEventListener("click", function(e){
+    var c = e.target.closest(".xfstore"); if (!c) return;
+    var fi = c.getAttribute("data-fi");
+    select(fi === "m" ? "m" : parseInt(fi, 10), parseInt(c.getAttribute("data-si"), 10));
+  });
+  render("lucua");
+})();
+</script>
+
+<div class="shopalert">
+<h3>🧭 到梅田先這樣逛（跟下方 12/3 路線同一條線）</h3>
+<p>先鎖定 <b>1–2 個分類</b>，照分類找店，不要漫無目的亂逛：<b>平價</b>先攻 LINKS UMEDA 與 LUCUA 1100（大阪站兩側、2F 連通橋相連）；<b>潮流</b>去 HEP FIVE 與 LUCUA；<b>動漫</b>直上大丸 13F。逛累了去 <b>Grand Front</b> 坐下來吃飯休息，或去 <b>うめきた温泉蓮</b> 泡湯＋岩盤浴。最後提醒：<b>一天逛不完是正常的，看到喜歡的先買</b>——梅田很容易迷路，猶豫完通常很難找回原路。這套分類就是下方「12/3 下午建議走法」的找店方式：路線決定先後順序，分類卡決定每棟進去找什麼。</p>
+</div>
 
 <div class="shopalert tax">
 <h3>🧭 迷路兩條金句（先記住這兩句再進梅田）</h3>
@@ -1942,7 +2432,7 @@
 <tr><td><b>Grand Front Osaka（北館／南館）</b></td><td>約 10:00–21:00；南北兩館共約 260 間店、50 間以上餐廳</td><td>BEAMS HOUSE、MUJI、頂樓花園；阪急三番街有 Chiikawa Land（北館 B1）、Kiddy Land</td><td><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">Google Maps</a></td></tr>
 </tbody>
 </table></div>
-<p class="rnote">主互動地圖（#mapsec）沒有加這九間商場的圖釘：商場座標未經查核，本頁不編造座標導航——上表每家都有 Google Maps 搜尋連結，點了直接導航。</p>
+<p class="rnote">這九棟建築已加進平價購物分頁的互動地圖（#shopmap）：座標以 ZENRIN 地址定位核實（2026-12），在地圖上是深藍色 🏬 圖釘，點圖釘或地圖下方的「梅田建築」按鈕，就能看每棟的重點樓層與分類標籤；上表每家也都有 Google Maps 搜尋連結，點了直接導航。</p>
 
 <h3 class="shopsub">點名要逛的店一覽</h3>
 <div class="ladderwrap"><table class="ladder">
@@ -2901,6 +3391,39 @@
           gmapEl.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rinku Premium Outlets');
           flashCard();
         }
+        // Umeda buildings: not part of the numbered 32-store list. Their pins
+        // sit after the shops and the hotel pin on the same map, and their
+        // info shows in the same card. Coordinates were verified by ZENRIN
+        // address lookup (2026-12) — do not nudge them.
+        var BUILDINGS = [
+          {"n": "梅田EST", "addr": "角田町 3-25，北區（JR 大阪站東側高架橋下）", "hours": "約 11:00–21:00", "floors": "B1 EST FOODHALL 美食街、2F Standard Products／THREEPPY／E-earphone", "note": "約 100 間店、主打年輕女裝；跟 HEP FIVE 同在角田町東側潮流區，一起逛。", "tags": "年輕潮流・平價・美食", "q": "梅田EST 大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0EST%20%E5%A4%A7%E9%98%AA", "lat": 34.7046442, "lng": 135.5006264},
+          {"n": "HEP FIVE", "addr": "角田町 5-15，北區", "hours": "約 11:00–21:00", "floors": "1F BEAMS、2F Kolor、4F 迪士尼／三麗鷗、5F 街頭潮流（stussy、HUF、XLARGE、WEGO）、6F 3COINS／JUMP SHOP、7F 摩天輪、8–9F Bandai Namco Cross Store", "note": "B2F–9F 約 170 間店；退稅櫃台在 B1F。阪急梅田站走約 3 分、JR 大阪站走約 4 分。", "tags": "年輕潮流・動漫IP・平價", "q": "HEP FIVE 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=HEP%20FIVE%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7041025, "lng": 135.5004514},
+          {"n": "阪急百貨 梅田本店", "addr": "角田町 8-7，北區", "hours": "約 10:00–20:00", "floors": "B1／B2 食品賣場（伴手禮）、8F 日潮戶外（THE NORTH FACE、F/CE、WIND AND SEA）、男士館 5F（RRL、NEIGHBORHOOD、BILLY'S）", "note": "梅田伴手禮主場；8F 戶外有部分紫標，東西不多但值得順路看。", "tags": "美食伴手禮・戶外機能・潮流", "q": "阪急百貨店 梅田本店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97", "lat": 34.7028564, "lng": 135.4986044},
+          {"n": "阪神百貨 梅田本店", "addr": "梅田 1-13-13，北區", "hours": "約 10:00–20:00", "floors": "B1 食品（Snack Park 章魚燒）", "note": "跟大丸在大阪站南側、彼此橫向連通（見梅田攻略區連通圖）；B1 是覓食與伴手禮的順路點。", "tags": "美食・伴手禮", "q": "阪神百貨 梅田本店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%20%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97", "lat": 34.7007925, "lng": 135.4989517},
+          {"n": "阪急三番街", "addr": "芝田 1-1-3，北區", "hours": "未查證（出發前再確認）", "floors": "北館 B1 Chiikawa Land、Kiddy Land", "note": "在阪急梅田站一帶；連通圖上是梅田最左側縱向的那一條。", "tags": "動漫IP", "q": "阪急三番街 大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E4%B8%89%E7%95%AA%E8%A1%97%20%E5%A4%A7%E9%98%AA", "lat": 34.7047553, "lng": 135.4983681},
+          {"n": "LUCUA／LUCUA 1100", "addr": "梅田 3-1-3，北區（同一街區相鄰兩棟、2F 有連通橋，共用一個圖釘）", "hours": "約 10:30–20:30", "floors": "LUCUA：lululemon 2F、BEAMS 3F、FREAK'S STORE 女裝 3F／男裝 7F、MUJI 8F、LOFT 9F、10F 餐廳、B2 美食街；1100：UNIQLO／GU B1、@cosme OSAKA 3F、POP MART 4F、Snow Peak 與戶外 6F、金子眼鏡 7F、男裝 8F", "note": "大阪站中央口兩側就是這兩棟；平價、潮流、戶外、美妝、動漫全集中在這裡——先鎖定分類再進去找店，才不會大海撈針。", "tags": "平價・潮流・戶外・美妝・動漫", "q": "LUCUA 梅田 大阪", "url": "https://www.google.com/maps/search/?api=1&query=LUCUA%20%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA", "lat": 34.7029561, "lng": 135.4951944},
+          {"n": "大丸梅田店", "addr": "梅田 3-1-1，北區", "hours": "約 10:00–20:30", "floors": "13F 寶可夢中心大阪＋任天堂大阪、2F 化妝品、6–9F 服飾、B1／B2 食品", "note": "6F 往下連往大阪站方向（見連通圖）；樓上是 LUCUA SOUTH（10–16F：角色商品與餐廳，2026-04 新開）。", "tags": "動漫IP・美妝・美食", "q": "大丸梅田店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97", "lat": 34.7020422, "lng": 135.49465},
+          {"n": "LINKS UMEDA（友都八喜）", "addr": "大深町 1-1，北區（JR 大阪站直結）", "hours": "約 10:00–21:00", "floors": "UNIQLO 1F（西日本最大旗艦）、GU 3F、Global Work 4F、Daiso／3COINS 5F、8F 餐廳", "note": "梅田平價主場：UNIQLO 與 GU 同棟比價最有效率；B1 直通梅田地鐵站 4、5 號出口。跟南館以 2F 連通（見連通圖）。", "tags": "平價・年輕潮流", "q": "LINKS UMEDA 梅田", "url": "https://www.google.com/maps/search/?api=1&query=LINKS%20UMEDA%20%E5%8F%8B%E9%83%BD%E5%85%AB%E5%96%9C%20%E6%A2%85%E7%94%B0", "lat": 34.7043967, "lng": 135.4961442},
+          {"n": "Grand Front 大阪 北館", "addr": "大深町 4-1，北區（南館在同一街區南側）", "hours": "約 10:00–21:00", "floors": "and wander／Chrome Hearts 1F、MUJI 2F–4F、PORTER 3F、THE NORTH FACE 5F（梅田最大店）、BEAMS HOUSE、頂樓花園", "note": "從南館上二樓連通過來（見連通圖，北館有門 1、門 2 兩個入口）；南北兩館共約 260 間店、50 間以上餐廳，逛累了在這裡休息最舒服。", "tags": "戶外機能・潮流・生活雜貨", "q": "グランフロント大阪", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA", "lat": 34.7034467, "lng": 135.4944969}
+        ];
+        var bldgChips = Array.prototype.slice.call(document.querySelectorAll('.bldgchip'));
+        function setBldgChip(bi){
+          bldgChips.forEach(function(chip, j){ chip.setAttribute('aria-pressed', j === bi ? 'true' : 'false'); });
+        }
+        function showBuildingCard(bi){
+          var b = BUILDINGS[bi]; if (!b) return;
+          imgEl.style.display = 'none';
+          capEl.style.display = 'none';
+          kickEl.textContent = '梅田 ・ 百貨／商場建築（座標經 ZENRIN 地址定位核實）';
+          titleEl.textContent = '🏬 ' + b.n;
+          badgeEl.className = 'fmbadge hotel';
+          badgeEl.textContent = b.tags;
+          if (selEl) selEl.textContent = '🏬 現在看這棟';
+          orderEl.textContent = '重點：' + b.floors;
+          noteEl.textContent = b.addr + '｜營業：' + b.hours + '。' + b.note;
+          gmapEl.href = b.url;
+          flashCard();
+        }
         function scrollCardOnMobile(){
           if (window.innerWidth >= 860 || !cardEl) return;
           var r = mapEl.getBoundingClientRect();
@@ -2914,9 +3437,20 @@
         var smap = null;
         function activate(i, scroll){
           current = i;
-          showCard(i); highlight(i, scroll);
+          showCard(i); highlight(i, scroll); setBldgChip(-1);
           if (smap && smap.selectPlace) { try { smap.selectPlace(i); } catch(e){} }
         }
+        function activateBuilding(bi){
+          current = -1;
+          showBuildingCard(bi); highlight(-1, false); setBldgChip(bi);
+          if (smap && smap.selectPlace) { try { smap.selectPlace(SHOPS.length + 1 + bi); } catch(e){} }
+          scrollCardOnMobile();
+        }
+        bldgChips.forEach(function(chip){
+          chip.addEventListener('click', function(){
+            activateBuilding(parseInt(chip.getAttribute('data-bldg'), 10));
+          });
+        });
         var smStatusEl = document.getElementById('shopmapstatus');
         var shopDead = false;
         function hideSmStatus(){ if (smStatusEl) smStatusEl.style.display = 'none'; }
@@ -2931,16 +3465,18 @@
           if (shopDead) return;
           try {
             smap = MapHelpers.mountMap(mapEl, {
-              places: SHOPS.map(function(sp){ return { label: sp.n, venue: sp.q, lat: sp.lat, lng: sp.lng }; }).concat([{ label: '住宿・川House難波南-花園町', venue: HOTEL_Q, lat: 34.6416161, lng: 135.4976558 }]),
+              places: SHOPS.map(function(sp){ return { label: sp.n, venue: sp.q, lat: sp.lat, lng: sp.lng }; }).concat([{ label: '住宿・川House難波南-花園町', venue: HOTEL_Q, lat: 34.6416161, lng: 135.4976558 }]).concat(BUILDINGS.map(function(b){ return { label: b.n, venue: b.q, lat: b.lat, lng: b.lng }; })),
               baseStyle: 'light',
               marker: function(place, index, selected){
-                if (index >= SHOPS.length) return '<div class="pin pin--hotel' + (selected ? ' pin--on' : '') + '">🏠</div>';
+                if (index === SHOPS.length) return '<div class="pin pin--hotel' + (selected ? ' pin--on' : '') + '">🏠</div>';
+                if (index > SHOPS.length) return '<div class="pin pin--mall' + (selected ? ' pin--on' : '') + '">🏬</div>';
                 return '<div class="pin pin--shop' + (selected ? ' pin--on' : '') + '">' + (index + 1) + '</div>';
               },
               onSelectPlace: function(i){
                 if (i === null || i === undefined){ highlight(-1, false); return; }
-                if (i >= SHOPS.length){ current = -1; showHotelCard(); highlight(-1, false); scrollCardOnMobile(); return; }
-                current = i; showCard(i); highlight(i, true); scrollCardOnMobile();
+                if (i === SHOPS.length){ current = -1; showHotelCard(); highlight(-1, false); setBldgChip(-1); scrollCardOnMobile(); return; }
+                if (i > SHOPS.length){ var bi = i - SHOPS.length - 1; current = -1; showBuildingCard(bi); highlight(-1, false); setBldgChip(bi); scrollCardOnMobile(); return; }
+                current = i; showCard(i); highlight(i, true); setBldgChip(-1); scrollCardOnMobile();
               }
             }, showFallback);
             if (smap === null){ showFallback(); return; }
@@ -2973,7 +3509,7 @@
               if (show && first === -1) first = i;
             });
             if (rinkuRow) rinkuRow.hidden = (area !== 'rinku');
-            if (area === 'rinku'){ highlight(-1, false); showRinkuCard(); return; }
+            if (area === 'rinku'){ highlight(-1, false); setBldgChip(-1); showRinkuCard(); return; }
             if (first > -1) activate(first, true);
           });
         });
