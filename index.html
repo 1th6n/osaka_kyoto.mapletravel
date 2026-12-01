@@ -26,6 +26,21 @@
           --shadow:0 10px 28px rgba(0,0,0,.45);
         }
       }
+      /* Manual day/night override: html[data-theme] wins over the media query
+         above (higher specificity), so the toggle button can force either
+         palette regardless of the system setting. */
+      html[data-theme="light"]{
+        --bg:#faf7f2; --surface:#ffffff; --surface2:#f3ede3; --ink:#2b2118; --ink2:#6d5f4f;
+        --line:#e5dac8; --accent:#b03a1e; --accent-soft:#fbe9e2; --gold:#a86f14; --gold-soft:#f7ecd4;
+        --teal:#1f6f5c; --teal-soft:#e2f1ec; --night:#31435f; --night-soft:#e6ebf2;
+        --shadow:0 10px 28px rgba(80,50,20,.12);
+      }
+      html[data-theme="dark"]{
+        --bg:#191411; --surface:#241d18; --surface2:#2d241d; --ink:#f2e9dd; --ink2:#bfae99;
+        --line:#40342a; --accent:#ff8a66; --accent-soft:#3d231b; --gold:#e3b45c; --gold-soft:#38301c;
+        --teal:#6fd3b6; --teal-soft:#1d322c; --night:#a9c2e4; --night-soft:#26303f;
+        --shadow:0 10px 28px rgba(0,0,0,.45);
+      }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
       body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
@@ -420,6 +435,8 @@
       .fnpill .fnl1{font-weight:900;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .fnpill .fnl2{font-weight:500;font-size:.74rem;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .fnpill .fnchev{flex:none;font-size:1.05rem;font-weight:900;opacity:.85}
+      .fntheme{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:.86rem;font-weight:900;cursor:pointer;box-shadow:var(--shadow);min-height:2.25rem;white-space:nowrap}
+      .fntheme:hover{border-color:var(--accent);color:var(--accent)}
       .fnpanel{width:268px;max-width:calc(100vw - 24px);max-height:min(74vh,660px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 12px;-webkit-overflow-scrolling:touch}
       .fnhead{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px}
       .fnhead .fntt{min-width:0;flex:1}
@@ -2812,6 +2829,7 @@
         <span class="fntxt"><span class="fnl1" id="fnPillL1"></span><span class="fnl2" id="fnPillL2"></span></span>
         <span class="fnchev" aria-hidden="true">‹</span>
       </button>
+      <button class="fntheme" id="fnTheme" type="button" aria-label="切換為夜間模式">🌙 夜間模式</button>
       <div class="fnpanel" id="fnPanel" hidden>
         <div class="fnhead">
           <span class="fntt"><span class="fntitle">快速導覽</span><span class="fndate" id="fnDate"></span></span>
@@ -2933,6 +2951,37 @@
             if (narrow.matches){ open = false; render(); }
           });
         });
+      })();
+    </script>
+    <script>
+      // Day/night theme toggle in the floating nav. The manual choice is stored
+      // in localStorage (key: osaka-theme) and applied as html[data-theme], which
+      // overrides the prefers-color-scheme default in the CSS. With no stored
+      // choice the page simply follows the system setting.
+      (function(){
+        var btn = document.getElementById('fnTheme');
+        if (!btn) return;
+        var root = document.documentElement;
+        var KEY = 'osaka-theme';
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+        if (saved === 'light' || saved === 'dark'){ root.dataset.theme = saved; }
+        function current(){
+          if (root.dataset.theme === 'light' || root.dataset.theme === 'dark') return root.dataset.theme;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function render(){
+          var dark = current() === 'dark';
+          btn.textContent = dark ? '☀️ 日間模式' : '🌙 夜間模式';
+          btn.setAttribute('aria-label', dark ? '切換為日間模式' : '切換為夜間模式');
+        }
+        btn.addEventListener('click', function(){
+          var next = current() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+          render();
+        });
+        render();
       })();
     </script>
     <!-- Interactive-map library loads last on purpose: it is ~1.3 MB, and MapBoot
