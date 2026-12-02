@@ -114,6 +114,8 @@ h2.sec{margin:26px 0 8px;font-size:1.25rem}
 .card .info{margin:0 0 7px;font-size:.88rem;line-height:1.55}
 .card .src{margin:0 0 6px;font-size:.8rem;color:var(--ink2);overflow-wrap:anywhere}
 .card .src a{font-weight:700}
+.card .maplink{margin:0 0 6px;font-size:.85rem}
+.card .maplink a{display:inline-flex;align-items:center;min-height:2.25rem;font-weight:700;text-decoration:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .tag{display:inline-block;font-size:.74rem;font-weight:900;border-radius:999px;padding:3px 10px}
 .tag.trip{background:var(--accent-soft);color:var(--accent)}

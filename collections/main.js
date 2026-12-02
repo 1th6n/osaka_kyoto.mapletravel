@@ -67,6 +67,37 @@
     }
     apply();
   }
+  // ---- Google Maps search link on each place card (food / sights / shopping / stay) ----
+  // A search link, not a pinned place: list-style cards (several shops in one post)
+  // open Google's result list so the right one can be picked there.
+  // Only cards tied to a Japanese city get one (product posts tagged "日本", Taiwan
+  // shops and day-trip notes don't); shopping cards also need a district (大阪・梅田).
+  if (/\/(food|sights|shopping|stay)(\.html)?$/.test(location.pathname)) {
+    var strip = function(s){ return s.replace(/（[^）]*）|\([^)]*\)/g, ' ').replace(/[・｜|]/g, ' ').replace(/\s+/g, ' ').trim(); };
+    var needDistrict = /\/shopping(\.html)?$/.test(location.pathname);
+    cards.forEach(function(c){
+      var body = c.querySelector('.card-body');
+      var h = c.querySelector('h3');
+      if (!body || !h || body.querySelector('.maplink')) return;
+      var name = strip(h.textContent.replace(/^\s*#\d+\s*/, ''));
+      var meta = c.querySelector('.meta');
+      var metaTxt = meta ? meta.textContent.trim() : '';
+      if (!/^(大阪|京都|神戶|神戸|奈良|和歌山|名古屋|東京)/.test(metaTxt) || /^大阪出發/.test(metaTxt)) return;
+      if (needDistrict && metaTxt.indexOf('・') < 0) return;
+      var where = strip(metaTxt);
+      if (!name) return;
+      var p = document.createElement('p');
+      p.className = 'maplink';
+      var a = document.createElement('a');
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + (where ? ' ' + where : ''));
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '📍 在 Google Maps 搜尋';
+      p.appendChild(a);
+      var src = body.querySelector('.src');
+      body.insertBefore(p, src ? src.nextSibling : null);
+    });
+  }
   // ---- Lightbox: click a thumbnail to view the full image ----
   var lb = document.getElementById('lightbox');
   if (lb) {
