@@ -34,12 +34,50 @@
     var countEl = document.getElementById('count');
     var noEl = document.getElementById('noresults');
     var total = cards.length;
+    // Same dish, different spellings: a word from one group also finds the others.
+    var SYN = [
+      ['拉麵', '拉面', 'ラーメン', 'らーめん', 'らぁ麺', '中華そば', 'ramen'],
+      ['壽司', '寿司', 'すし', '鮨', 'sushi'],
+      ['燒肉', '焼肉', '烤肉', 'やきにく', 'yakiniku'],
+      ['烏龍麵', '烏龍', 'うどん', 'udon'],
+      ['章魚燒', 'たこ焼き', 'たこやき', 'たこ焼', 'takoyaki'],
+      ['大阪燒', 'お好み焼き', 'お好み焼', '好み焼', 'okonomiyaki'],
+      ['串炸', '串カツ', '串かつ', '炸串', 'kushikatsu'],
+      ['蕎麥麵', '蕎麥', '蕎麦', 'そば', 'soba'],
+      ['天婦羅', '天ぷら', 'tempura'],
+      ['鰻魚', '鰻', 'うなぎ', 'unagi'],
+      ['豬排', '炸豬排', 'とんかつ', 'トンカツ', 'tonkatsu'],
+      ['牛排', 'ステーキ', 'steak'],
+      ['咖哩', 'カレー', 'curry'],
+      ['抹茶', 'matcha'],
+      ['咖啡', 'カフェ', 'コーヒー', 'cafe', 'coffee'],
+      ['甜點', 'スイーツ', 'sweets', 'dessert'],
+      ['麵包', 'パン', 'bakery'],
+      ['壽喜燒', 'すき焼き', 'すき焼', 'sukiyaki'],
+      ['藥妝', 'ドラッグストア', 'drugstore'],
+      ['古著', '古着', 'vintage'],
+      ['溫泉', '温泉', 'onsen'],
+      ['神戶', '神戸', 'kobe'],
+      ['梅田', 'umeda'], ['難波', 'なんば', 'namba'], ['心齋橋', '心斎橋', 'shinsaibashi'], ['道頓堀', 'dotonbori']
+    ].map(function(g){ return g.map(function(w){ return w.toLowerCase(); }); });
+    function variants(tok){
+      var out = [tok];
+      SYN.forEach(function(g){
+        g.forEach(function(w){
+          if (tok.indexOf(w) === -1) return;
+          g.forEach(function(alt){ if (alt !== w) out.push(tok.split(w).join(alt)); });
+        });
+      });
+      return out;
+    }
     function apply(){
       var query = q.value.trim().toLowerCase();
+      var groups = query ? query.split(/\s+/).map(variants) : [];
       var shown = 0;
       cards.forEach(function(c){
         var okArea = (area === '全部') || (c.dataset.area || '').split(' ').indexOf(area) !== -1;
-        var okText = !query || (c.dataset.text || '').indexOf(query) !== -1;
+        var text = (c.dataset.text || '') + ' ' + c.textContent.toLowerCase();
+        var okText = groups.every(function(vs){ return vs.some(function(v){ return text.indexOf(v) !== -1; }); });
         var okTrip = !tripOnly || c.dataset.trip === '1';
         var show = okArea && okText && okTrip;
         c.hidden = !show;
