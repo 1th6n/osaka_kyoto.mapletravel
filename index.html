@@ -1101,6 +1101,7 @@
             holdOpen = false;
             setOpen(false, false);
           }, true);
+          window.collapseControls = function(){ if (open){ holdOpen = false; setOpen(false, false); } };
           var ticking = false;
           function onScroll(){
             var y = window.scrollY || window.pageYOffset || 0;
@@ -6027,13 +6028,29 @@
         function instantTop(){
           var sb = root.style.scrollBehavior;
           root.style.scrollBehavior = 'auto';
-          window.scrollTo(0, 0);
+          void getComputedStyle(root).scrollBehavior;
+          try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch(e){ window.scrollTo(0, 0); }
           root.style.scrollBehavior = sb;
         }
         function openCard(card){
           if (!card || card.classList.contains('open')) return;
           card.classList.add('open');
           var b = card.querySelector('.toggle'); if (b) b.textContent = '收起時間軸 ▴';
+        }
+        function jumpTo(el){
+          var done = false;
+          function go(){
+            if (done) return;
+            done = true;
+            if (window.collapseControls && el.getBoundingClientRect().top + window.scrollY > 260) window.collapseControls();
+            var sb = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            void getComputedStyle(root).scrollBehavior;
+            try { el.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch(e){ el.scrollIntoView(true); }
+            root.style.scrollBehavior = sb;
+          }
+          requestAnimationFrame(function(){ requestAnimationFrame(go); });
+          setTimeout(go, 150);
         }
         function resetFilter(){
           var all = document.querySelector('.fbtn[data-filter="all"]');
@@ -6086,8 +6103,7 @@
           setVnh();
           try { window.dispatchEvent(new Event('viewchange')); } catch(e){}
           if (opts.el){
-            var el = opts.el;
-            requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.scrollIntoView({ block: 'start' }); }); });
+            jumpTo(opts.el);
           } else if (changed && opts.top){
             instantTop();
           }
