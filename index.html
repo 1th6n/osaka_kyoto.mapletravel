@@ -730,10 +730,90 @@
         .rtab,.rplay,.rfocus,.rfull,.toggle,.maplink,.fbtn,.pack-reset,.bldgchip,.controls-toggle,.daynav a,.flinks a,.fmrow,.xftab,.xfslab,.fntheme,.packcard label{min-height:2.75rem}
         .chips a.chip,.rleg a,.xfstore,.umdshopbtn{display:inline-flex;align-items:center;min-height:2.75rem}
       }
+    
+      /* ---------- Pages (views) ---------- */
+      html[data-v="plan"] [data-views]:not([data-views~="plan"]),
+      html[data-v="day"] [data-views]:not([data-views~="day"]),
+      html[data-v="map"] [data-views]:not([data-views~="map"]),
+      html[data-v="food"] [data-views]:not([data-views~="food"]),
+      html[data-v="shop"] [data-views]:not([data-views~="shop"]),
+      html[data-v="prep"] [data-views]:not([data-views~="prep"]){display:none!important}
+      html[data-v="day"] #days > .day:not(.vcur){display:none!important}
+      html[data-v="day"] .days{grid-template-columns:1fr}
+      .dayhead,.dayfood{display:none}
+      html[data-v="day"] .dayhead{display:flex}
+      html[data-v="day"] .dayfood:not([hidden]){display:block}
+      .shopvisualsec{margin-top:30px}
+      .viewnav{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+      .viewnav a{display:inline-flex;align-items:center;gap:6px;min-height:2.5rem;padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:.95rem}
+      .viewnav a:hover{background:var(--surface2)}
+      .viewnav a[aria-current="page"]{background:var(--accent);color:#fff}
+      .viewnav .vn-all,.viewnav .vn-ext{border:1.5px solid var(--line)}
+      .controls{top:var(--vnh,0px)}
+      .day,.booksec,section[id]{scroll-margin-top:calc(64px + var(--vnh,0px))}
+      .dish[id]{scroll-margin-top:calc(16px + var(--vnh,0px))}
+      .dayhead{grid-column:1/-1;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+      .dh-mid{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+      .dh-mid b{font-size:1.02rem}
+      .dh-mid a{font-size:.86rem;font-weight:700;color:var(--teal)}
+      .dh-btn{appearance:none;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;min-height:2.75rem;white-space:nowrap}
+      .dh-btn:disabled{opacity:.35;cursor:default}
+      .dayfood{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+      .dayfood h3{margin:0 0 8px;font-size:1.05rem}
+      .dflist{list-style:none;margin:0;padding:0}
+      .dflist li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+      .dflist .dfname{font-weight:800;color:var(--ink);text-decoration:none}
+      .dflist .dfmeta{grid-column:1;color:var(--ink2);font-size:.86rem}
+      .dflist .dfmap{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;min-height:2.75rem;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.86rem;white-space:nowrap}
+      .dfmore{margin:8px 0 0;font-weight:700}
+      .flinks a[hidden]{display:none!important}
+      .xcoll{margin:6px 0 0;font-size:.86rem}
+      .xcoll a{font-weight:700}
+      .vfoot{font-weight:700}
+      @media (min-width:980px){
+        .days{grid-template-columns:1fr}
+        .days > .day{display:grid;grid-template-columns:minmax(320px,38%) 1fr;align-items:start}
+        .days > .day > .photo{aspect-ratio:4/3}
+      }
+      @media (max-width:768px){
+        .viewnav{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:60;flex-wrap:nowrap;justify-content:space-around;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+        .viewnav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:3.3rem;padding:4px 2px;border-radius:12px;font-size:.75rem}
+        .viewnav .vi{font-size:1.25rem;line-height:1}
+        .viewnav .vn-all,.viewnav .vn-ext{display:none}
+        body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+        .floatnav{bottom:calc(78px + env(safe-area-inset-bottom))}
+        /* the 今天 tab replaces the floating day pill on phones; the theme switch shrinks to its icon */
+        .floatnav .fnpill{display:none}
+        .floatnav .fntheme{width:2.75rem;min-width:2.75rem;padding:0;font-size:0;display:inline-flex;align-items:center;justify-content:center}
+        .floatnav .fntheme::before{content:'🌙';font-size:1.15rem}
+        html[data-theme="dark"] .floatnav .fntheme::before{content:'☀️'}
+        @media (prefers-color-scheme: dark){ html:not([data-theme="light"]) .floatnav .fntheme::before{content:'☀️'} }
+      }
     </style>
+      <script>
+      // Pick the page (view) before first paint so the page does not flash the
+      // whole long version first. The router at the end of <body> takes over.
+      (function(){
+        try {
+          var h = location.hash || '', v = '', m;
+          if ((m = /^#\/(today|day|plan|map|food|shop|prep|all)(\/|$)/.exec(h))) v = (m[1] === 'today') ? 'day' : m[1];
+          else if (/^#d[1-8]$/.test(h)) v = 'plan';
+          else if (/^#dish-/.test(h)) v = 'food';
+          else if (h.length > 1){
+            v = ({ booking: 'plan', flex: 'plan', mapsec: 'map', routesec: 'map', packing: 'prep', prepnotes: 'prep',
+                   foodmap: 'food', foodlist: 'food', shopmap: 'shop', shopvisual: 'shop', umeda: 'shop' })[h.slice(1)] || '';
+          } else {
+            var n = new Date(), d0 = new Date(2026, 11, 2);
+            var i = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - d0) / 86400000);
+            v = (i >= 0 && i < 8) ? 'day' : 'plan';
+          }
+          if (v) document.documentElement.setAttribute('data-v', v);
+        } catch(e){}
+      })();
+    </script>
   </head>
   <body>
-    <header class="hero">
+    <header class="hero" data-views="plan all">
       <img class="bg" src="images/img-001.jpg" alt="大阪道頓堀夜景，固力果跑跑人看板與運河兩側的霓虹燈" />
       <div class="scrim"></div>
       <div class="hero-in">
@@ -747,16 +827,26 @@
         </div>
       </div>
     </header>
+    <nav class="viewnav" id="viewnav" aria-label="網站分頁">
+      <a href="#/today" data-tab="today"><span class="vi" aria-hidden="true">📍</span><span class="vl">今天</span></a>
+      <a href="#/plan" data-tab="plan"><span class="vi" aria-hidden="true">🗓️</span><span class="vl">行程</span></a>
+      <a href="#/map" data-tab="map"><span class="vi" aria-hidden="true">🗺️</span><span class="vl">地圖</span></a>
+      <a href="#/food" data-tab="food"><span class="vi" aria-hidden="true">🍜</span><span class="vl">美食</span></a>
+      <a href="#/shop" data-tab="shop"><span class="vi" aria-hidden="true">🛍️</span><span class="vl">購物</span></a>
+      <a href="#/prep" data-tab="prep"><span class="vi" aria-hidden="true">🎒</span><span class="vl">準備</span></a>
+      <a href="#/all" data-tab="all" class="vn-all"><span class="vi" aria-hidden="true">📄</span><span class="vl">一頁看全部</span></a>
+      <a href="collections/" class="vn-ext"><span class="vi" aria-hidden="true">📚</span><span class="vl">收藏整理</span></a>
+    </nav>
 
     <div class="wrap">
-      <section class="overview" aria-label="行程總覽">
+      <section class="overview" aria-label="行程總覽" data-views="plan all">
         <div class="ov"><div class="k">住宿基地</div><div class="v">川House難波南-花園町</div><div class="d">花園南 1-10-4（西成區）；花園町站約 330m、萩之茶屋站約 450m；16:00 後入住、10:00 前退房，無前台自助入住；12/7 那晚另住利蓓爾酒店 LIBER HOTEL OSAKA（環球影城站前），川 House 7 晚預訂不變</div></div>
         <div class="ov"><div class="k">獨旅段</div><div class="v">12/2 – 12/5 上午</div><div class="d">木津市場、梅田、箕面楓葉、難波先跑完</div></div>
         <div class="ov"><div class="k">朋友段</div><div class="v">12/5 – 12/9</div><div class="d">嵐山 1 天＋京都東山 1 天＋大阪日 1 天＋環球影城 1 天，都從大阪當天來回；12/9 是溢出日</div></div>
         <div class="ov"><div class="k">回程</div><div class="v">GK57・12/9 23:10 KIX → TPE</div><div class="d">捷星日本，隔天 12/10 凌晨 01:30 抵達桃園</div></div>
       </section>
 
-      <section class="booksec" id="booking" aria-label="訂位提醒與注意事項">
+      <section class="booksec" id="booking" aria-label="訂位提醒與注意事項" data-views="plan prep all">
         <button class="book-toggle" id="bookToggle" type="button" aria-expanded="false" aria-controls="bookBody">
           <span class="bt-title">📌 訂位提醒與注意事項</span>
           <span class="bt-meta">已訂 1 項（燒肉力丸）・待選／待確認 5 張卡＋29 家待確認清單</span>
@@ -908,14 +998,14 @@
         })();
       </script>
 
-      <nav class="visualnav" aria-label="圖像快速導覽">
+      <nav class="visualnav" aria-label="圖像快速導覽" data-views="plan all">
         <a class="vtile" href="#d6"><img src="images/img-013.jpg" alt="京都清水寺木造舞台與滿山紅葉" /><span class="vscrim"></span><span class="vt">楓葉主場<small>清水寺・嵐山・箕面・大阪城</small></span></a>
         <a class="vtile" href="#foodlist"><img src="images/img-026.jpg" alt="わなか章魚燒實拍：木舟盤裡的章魚燒撒滿柴魚片，後方是紅色外帶盒" /><span class="realbadge">網友實拍</span><span class="vscrim"></span><span class="vt">必吃實拍圖鑑<small>章魚燒・大阪燒・串炸・神戶牛</small></span></a>
         <a class="vtile" href="#shopvisual"><img src="images/img-115.jpg" alt="心齋橋筋商店街入口與滿街人潮實景" /><span class="realbadge">實景照片</span><span class="vscrim"></span><span class="vt">購物實景<small>心齋橋・梅田・環球影城・臨空城</small></span></a>
         <a class="vtile" href="#d2"><img src="images/img-076.jpg" alt="大阪木津卸売市場入口實景：木造牌樓上寫著「木津卸売市場」" /><span class="realbadge">實景照片</span><span class="vscrim"></span><span class="vt">市場現吃<small>木津市場・Day 2 早上</small></span></a>
       </nav>
 
-      <div class="controls" id="controlsBar">
+      <div class="controls" id="controlsBar" data-views="plan all">
         <button class="controls-toggle" id="controlsToggle" type="button" aria-expanded="false" aria-controls="controlsBody">☰ 篩選／快速跳轉 <span class="ct-chev" aria-hidden="true">▾</span></button>
         <div class="controls-body" id="controlsBody">
         <div class="filters" role="group" aria-label="篩選行程">
@@ -1044,7 +1134,12 @@
         })();
       </script>
 
-      <main class="days" id="days">
+      <main class="days" id="days" data-views="plan day all">
+        <div class="dayhead" id="dayhead">
+          <button class="dh-btn" id="dhPrev" type="button">‹ 前一天</button>
+          <div class="dh-mid"><b id="dhTitle">Day 1 / 8</b><a href="#/plan">看全部 8 天</a></div>
+          <button class="dh-btn" id="dhNext" type="button">後一天 ›</button>
+        </div>
         <!-- Day 1 -->
         <article class="day" id="d1" data-cat="solo">
           <div class="photo">
@@ -1262,9 +1357,10 @@
             <p class="tip"><b>小提醒：</b>回程是捷星 GK57・23:10 起飛，比原記時間早 20 分鐘——詳見下方提醒區。</p>
           </div>
         </article>
+        <section class="dayfood" id="dayfood" aria-label="這天順路的美食"></section>
       </main>
 
-      <section class="alerts" id="flex" aria-label="機動行程">
+      <section class="alerts" id="flex" aria-label="機動行程" data-views="plan all">
         <h2>🎄 機動行程：天王寺聖誕市集（先不指定哪天）</h2>
         <div class="foodregion">
           <h3>天王寺聖誕市集 2026・てんしば</h3>
@@ -1283,7 +1379,7 @@
         </div>
       </section>
 
-      <section class="mapsec" id="mapsec" aria-label="互動地圖">
+      <section class="mapsec" id="mapsec" aria-label="互動地圖" data-views="map all">
         <h2>互動地圖：景點、住宿與必吃都在這張圖</h2>
         <p class="seclead">15 個圖釘對應右邊（手機版在下方）的清單：<b>金色 🏠 是住宿（川House難波南-花園町）</b>，隨時看得出自己住哪、方位在哪。點清單上的地點，地圖會選中同一個圖釘並放大變色；點圖釘也會反過來標亮清單那一列並捲到看得見的位置。每列都附 Google Maps 連結可以直接導航，住宿那列導向的是飯店地址，不是車站。相機拍攝重點也標在對應地點裡——大阪城、箕面、清水寺、嵐山是這趟的四個楓葉主場。</p>
         <div class="maplayout">
@@ -1316,7 +1412,7 @@
         <p class="rnote">＋ 木津市場（Day 2 早上）沒有放圖釘：不編造座標導航——大國町站 1 號出口步行約 4 分鐘（230 公尺），<a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%B4%A5%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4+%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">在 Google Maps 搜尋「木津卸売市場」</a>即可；照片與說明見 Day 2 卡片與美食清單。永觀堂（Day 4 夜楓）同樣以各卡片的搜尋連結導航為準。</p>
       </section>
 
-      <section class="routesec" id="routesec" aria-label="點到點路線地圖">
+      <section class="routesec" id="routesec" aria-label="點到點路線地圖" data-views="map day all">
         <h2>點到點路線：每一天的最短動線，一站一站走給你看</h2>
         <p class="seclead">選一天，下面會出現當天的<b>互動路線圖</b>和<b>逐段行程表</b>：每個地標之間用哪種交通、走哪條線、約多久、約多遠，都列在站與站中間的綠色段落卡裡，每段都附一段式的 Google Maps 導航連結（起點→終點已帶好）。按「▶ 播放動線」，地圖會照順序一站一站亮起圖釘、段落卡也會跟著標亮，就像跟著路線走一遍。時間與距離是照各線班距與步行速度排的<b>規劃估算（最短建議路線）</b>，不是即時班次——出發當天請再用 Google Maps／乘換案內對一次。地圖上的連線是順序示意線，實際街道與鐵道路線以導航為準。右上角的「🧭 從目前位置導航到…」會從你現在的位置直接導航到選取的那一站（點行程表上任一站就換目標），人在外面最常用的是這顆。</p>
         <div class="rtabs" id="rtabs" role="group" aria-label="選擇路線日期"></div>
@@ -1342,7 +1438,7 @@
         </div>
       </section>
 
-      <section class="packing" id="packing" aria-label="行李清單">
+      <section class="packing" id="packing" aria-label="行李清單" data-views="prep all">
         <h2>行李清單：照著打勾，慢慢收</h2>
         <p class="seclead">照 12 月初的大阪・京都（實際低溫約 6–17°C）、帶相機拍楓葉、會買東西回來排的。勾選會記在這支手機（這個瀏覽器）裡，關掉再開還在；回程收行李前按「全部清空」再從頭對一次。目前進度：<span class="pack-progress" id="packprogress">0 / 0</span> <button class="pack-reset" id="packreset" type="button">全部清空</button></p>
         <div class="pack-note">📷 <b>相機型號待確認：</b>筆記裡寫的是 Canon「<b>xd6</b>」，對不到 Canon 現行機身（常見的是 EOS R6 系列或 EOS 6D 系列）。下面先照「全幅／APS-C 單機身＋1–2 顆鏡頭」的通用帶法列；出門前看一眼機身上的型號字樣，再照型號確認電池和記憶卡。</div>
@@ -1398,7 +1494,7 @@
         </div>
       </section>
 
-      <section class="alerts" aria-label="出發前提醒">
+      <section class="alerts" id="prepnotes" aria-label="出發前提醒" data-views="prep all">
         <h2>出發前，先確認這幾件事</h2>
         <div class="alert-grid">
           <div class="alert warn">
@@ -1444,7 +1540,7 @@
         </div>
       </section>
 
-            <section class="foodmapsec" id="foodmap" aria-label="美食動態地圖">
+            <section class="foodmapsec" id="foodmap" aria-label="美食動態地圖" data-views="food all">
         <h2>美食動態地圖：45 家店，滑到哪、地圖就飛到哪</h2>
         <p class="seclead">下面這張圖把美食清單裡的 <b>45 家店全部標上圖釘</b>（木津市場不編造座標、沒有圖釘，導航請用美食清單裡的 Google Maps 搜尋連結），另外還有一個<b>金色 🏠 圖釘是住宿（川House難波南-花園町，花園南 1-10-4）</b>，看每家店離住的地方多遠一眼就知道。<b>把滑鼠移到右邊（手機版在下方）任一家店名上，地圖會立刻飛過去放大那一區，選中的圖釘會放大變色，旁邊的介紹卡也會直接換成那一家</b>：照片、點什麼、大概多少錢、哪一天順路、要不要訂位，一次看清楚，不用再點第二次；點地圖上的圖釘也一樣，清單那一列會明顯標亮並自動捲到看得見的位置。手機沒有滑鼠，就直接點店名或圖釘。圖釘位置是<strong>鄰里街區級的概略位置</strong>，同一區的店會稍微錯開方便點選——真正導航請按卡片裡的「在 Google Maps 開啟」，那是照店名與地址搜尋的結果。想先跳到某個城市，用上面的城市鈕。</p>
         <div class="fmchips" role="group" aria-label="依城市跳轉">
@@ -1473,7 +1569,7 @@
                 <p class="fmbadge rsv-tbc" id="fmbadge">訂位待確認</p>
                 <p class="fo" id="fmorder">點：山芋燒大阪燒　¥1,580–1,780</p>
                 <p class="fnote" id="fmnote">1945 年創業、米其林必比登，麵糊鬆軟像舒芙蕾；週末排很久。</p>
-                <div class="flinks"><a id="fmgmap" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E6%B4%A5%E3%81%AE%20%E9%81%93%E9%A0%93%E5%A0%80" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a><a href="#foodlist">看完整美食清單 ↓</a></div>
+                <div class="flinks"><a id="fmcoll" href="#" hidden>📚 收藏貼文</a><a id="fmgmap" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E6%B4%A5%E3%81%AE%20%E9%81%93%E9%A0%93%E5%A0%80" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a><a id="fmdish" href="#foodlist">看完整美食清單 ↓</a></div>
               </div>
             </div>
             <ol class="fmlist" id="fmlist">
@@ -1527,7 +1623,7 @@
         </div>
       </section>
 
-      <section class="foodlist" id="foodlist" aria-label="分區美食清單">
+      <section class="foodlist" id="foodlist" aria-label="分區美食清單" data-views="food all">
         <h2>分區美食清單：大阪・京都・神戶必吃</h2>
         <p class="seclead">海巡了 Tabelog 榜單、Instagram 實拍貼文與多家 2025–2026 美食指南後整理。<b>標「網友實拍」的照片都是食記與旅人實際拍下的那家店、那道菜或那條街</b>（照片出處列在最下方來源區），先看圖再決定要不要排隊。<b>45 家店全部補上照片</b>，這次再新增木津市場一筆（Day 2 早上，在清單最後）——每家都有小圖可以點開放大；想照位置找店，用上面那張美食動態地圖，滑到哪家、地圖就飛到哪家。<b>點任一張照片（大圖或小圖都可以），會從下方滑出一張放大卡片</b>，看清楚那道菜長什麼樣子，還能用卡片下方的按鈕切換上一張／下一張；點卡片外面的暗處、按 ✕ 或把卡片往下滑就能關掉。價格都是日圓、每人約略範圍，<b>不是保證價</b>——出發前請再對一次店家官網或 Tabelog。標「約／未核實」的價格是來源指南給的區間、沒有逐店查到菜單原價；有出入的地方有特別註明。徽章說明：<span class="fbadge rsv-need">需訂位</span> 是已有資料確認要先訂的店（訂法寫在各店說明裡，沿用查到的資訊）；<span class="fbadge rsv-free">免訂位</span> 是資料裡明寫不訂位、現場排隊的店；<span class="fbadge rsv-tbc">訂位待確認</span> 是這次海巡沒有查到訂位資訊的店，先不要當成一定要訂，出發前再對一次店家官網或 Tabelog。其餘徽章：<span class="fbadge queue">排隊名店</span><span class="fbadge cash">現金</span>。</p>
         <p class="seclead"><b>12 月季節限定先記起來：</b></p>
@@ -1537,132 +1633,108 @@
           <h3>大阪｜難波・道頓堀 <span style="font-size:.82rem;color:var(--ink2)">Day 3 晚上主場</span></h3>
           <p class="rsub">來源：TripFlowy 道頓堀實吃文（2026-10-27 發布，2026-11-14 查核）、Have a Good Holiday 大阪街頭小吃指南、WhereBest 大阪 2026。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-024.jpg" alt="章魚燒攤鐵板實拍：一整排章魚燒在鐵板上翻烤" /><span class="realbadge">網友實拍</span></div><figcaption>道頓堀的日常畫面：章魚燒在鐵板上一顆顆翻面——這區就是一路吃過去。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-025.jpg" alt="美津の大阪燒實拍：鐵板上的大阪燒正淋上醬汁、撒上海苔粉" /><div><span class="dn">美津の Mizuno</span>（道頓堀 1-4-15）<span class="fbadge queue">排隊名店</span><br /><span class="order">點：山芋燒（山藥大阪燒）或美津の燒</span>　<span class="price">¥1,580–1,780</span><p>1945 年創業、多年米其林必比登，麵糊鬆軟像舒芙蕾。週末排很久，建議 11:00 開門或 20:00 後去。營業 11:00–22:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-026.jpg" alt="わなか章魚燒實拍：木舟盤裡的章魚燒淋上醬汁與美乃滋、撒滿柴魚片" /><div><span class="dn">章魚燒 わなか 千日前本店</span>（難波千日前 11-19）<br /><span class="order">點：8 顆章魚燒，外脆內 creamy</span>　<span class="price">約 ¥650／8 顆</span><p>連續多年入選米其林指南。10:30–21:00（週六與假日 9:30 開）。照片就是食客實拍的那一舟：柴魚片還在熱氣上跳舞，後面紅盒子是 わなか 的外帶盒。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-027.jpg" alt="くくる章魚燒實拍：黑盤上的章魚燒淋醬汁與美乃滋，撒滿柴魚片" /><div><span class="dn">道頓堀 くくる Kukuru</span>（道頓堀 1-10-5）<br /><span class="order">點：大章魚章魚燒 8 顆</span>　<span class="price">¥800–1,040／8 顆</span><p>巨型章魚招牌、難波站 14 號出口；排約 15 分鐘但流動快，章魚明顯比別家大。<b>價格有出入：</b>TripFlowy 2026 年 5 月實吃是 ¥1,040，Have a Good Holiday 寫 ¥800–960，所以列成區間。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-028.jpg" alt="金龍拉麵實拍：一碗豚骨拉麵配叉燒、豆芽、韭菜與泡菜，旁邊附白飯" /><div><span class="dn">金龍拉麵 道頓堀店</span><span class="fbadge cash">備現金</span><br /><span class="order">點：豚骨拉麵（食券機）</span>　<span class="price">¥900 或 ¥1,200（看叉燒量）</span><p>24 小時營業、龍招牌。永遠有人排但翻桌快，蒜、韭菜、泡菜自取；食券機刷卡不穩，帶現金。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-029.jpg" alt="ぼてぢゅう摩登燒實拍：炒麵大阪燒淋上醬汁" /><div><span class="dn">ぼてぢゅう 總本店</span>（固力果看板旁 2F）<span class="fbadge queue">18:00 前到</span><br /><span class="order">點：摩登燒＋蔥燒，和牛串／牛排兩人分食</span>　<span class="price">約 ¥2,000–3,500／人（分食，未逐項核實）</span><p>鐵板料理全餐型，11:00–01:00。實吃紀錄：18:00 已有 2 組在等、之後超過 10 組——務必 18:00 前到。QR 點餐。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-030.jpg" alt="かに道樂蟹料理實拍：松葉蟹腳與蟹膏蟹肉盛盤，配檸檬與蓮藕片" /><div><span class="dn">順路加碼：道頓堀今井</span>（烏龍麵，道頓堀 1-7-22）・<span class="dn">かに道樂</span>（巨蟹招牌，蟹套餐屬 splurge）<p>兩家都被多份指南反覆提到，本次未核實價格。</p><p class="src">來源：LIVE JAPAN、TripFlowy。</p></div></div>
+          <div id="dish-1" class="dish has-photo"><img class="dishphoto" src="images/img-025.jpg" alt="美津の大阪燒實拍：鐵板上的大阪燒正淋上醬汁、撒上海苔粉" /><div><span class="dn">美津の Mizuno</span>（道頓堀 1-4-15）<span class="fbadge queue">排隊名店</span><br /><span class="order">點：山芋燒（山藥大阪燒）或美津の燒</span>　<span class="price">¥1,580–1,780</span><p>1945 年創業、多年米其林必比登，麵糊鬆軟像舒芙蕾。週末排很久，建議 11:00 開門或 20:00 後去。營業 11:00–22:00。</p></div></div>
+          <div id="dish-2" class="dish has-photo"><img class="dishphoto" src="images/img-026.jpg" alt="わなか章魚燒實拍：木舟盤裡的章魚燒淋上醬汁與美乃滋、撒滿柴魚片" /><div><span class="dn">章魚燒 わなか 千日前本店</span>（難波千日前 11-19）<br /><span class="order">點：8 顆章魚燒，外脆內 creamy</span>　<span class="price">約 ¥650／8 顆</span><p>連續多年入選米其林指南。10:30–21:00（週六與假日 9:30 開）。照片就是食客實拍的那一舟：柴魚片還在熱氣上跳舞，後面紅盒子是 わなか 的外帶盒。</p></div></div>
+          <div id="dish-3" class="dish has-photo"><img class="dishphoto" src="images/img-027.jpg" alt="くくる章魚燒實拍：黑盤上的章魚燒淋醬汁與美乃滋，撒滿柴魚片" /><div><span class="dn">道頓堀 くくる Kukuru</span>（道頓堀 1-10-5）<br /><span class="order">點：大章魚章魚燒 8 顆</span>　<span class="price">¥800–1,040／8 顆</span><p>巨型章魚招牌、難波站 14 號出口；排約 15 分鐘但流動快，章魚明顯比別家大。<b>價格有出入：</b>TripFlowy 2026 年 5 月實吃是 ¥1,040，Have a Good Holiday 寫 ¥800–960，所以列成區間。</p><p class="xcoll"><a href="collections/food.html#food-144">📚 收藏貼文：くくる 大丸心齋橋店（同品牌）</a></p></div></div>
+          <div id="dish-4" class="dish has-photo"><img class="dishphoto" src="images/img-028.jpg" alt="金龍拉麵實拍：一碗豚骨拉麵配叉燒、豆芽、韭菜與泡菜，旁邊附白飯" /><div><span class="dn">金龍拉麵 道頓堀店</span><span class="fbadge cash">備現金</span><br /><span class="order">點：豚骨拉麵（食券機）</span>　<span class="price">¥900 或 ¥1,200（看叉燒量）</span><p>24 小時營業、龍招牌。永遠有人排但翻桌快，蒜、韭菜、泡菜自取；食券機刷卡不穩，帶現金。</p><p class="xcoll"><a href="collections/food.html#food-151">📚 收藏貼文：金龍拉麵 御堂筋店（同品牌）</a></p></div></div>
+          <div id="dish-5" class="dish has-photo"><img class="dishphoto" src="images/img-029.jpg" alt="ぼてぢゅう摩登燒實拍：炒麵大阪燒淋上醬汁" /><div><span class="dn">ぼてぢゅう 總本店</span>（固力果看板旁 2F）<span class="fbadge queue">18:00 前到</span><br /><span class="order">點：摩登燒＋蔥燒，和牛串／牛排兩人分食</span>　<span class="price">約 ¥2,000–3,500／人（分食，未逐項核實）</span><p>鐵板料理全餐型，11:00–01:00。實吃紀錄：18:00 已有 2 組在等、之後超過 10 組——務必 18:00 前到。QR 點餐。</p></div></div>
+          <div id="dish-6" class="dish has-photo"><img class="dishphoto" src="images/img-030.jpg" alt="かに道樂蟹料理實拍：松葉蟹腳與蟹膏蟹肉盛盤，配檸檬與蓮藕片" /><div><span class="dn">順路加碼：道頓堀今井</span>（烏龍麵，道頓堀 1-7-22）・<span class="dn">かに道樂</span>（巨蟹招牌，蟹套餐屬 splurge）<p>兩家都被多份指南反覆提到，本次未核實價格。</p><p class="src">來源：LIVE JAPAN、TripFlowy。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜心齋橋 <span style="font-size:.82rem;color:var(--ink2)">Day 3 下午購物順路</span></h3>
           <p class="rsub">來源：JapanWonderTravel 心齋橋推薦（2026-01-23 更新）、LIVE JAPAN 南區指南（2025-08-18 更新）、Tabelog 心齋橋榜單。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-115.jpg" alt="心齋橋筋商店街入口實景，拱廊招牌下滿是逛街人潮" /><span class="realbadge">實景照片</span></div><figcaption>心齋橋筋入口：這條有頂拱廊一路逛到道頓堀，吃的買的都在同一條線上（購物卡在下方）。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-032.jpg" alt="Omoni 大阪燒實拍：鐵板上的大阪燒淋醬、美乃滋與柴魚片" /><div><span class="dn">お好み焼き Omoni（おもに）</span>（心齋橋筋 2-3-13）<br /><span class="order">點：鬆軟大阪燒</span>　<span class="price">約 ¥1,200–1,800（未核實）</span><p>LIVE JAPAN 稱「受喜愛的鬆軟濕潤大阪燒」，就在商店街上，購物中途最順。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-033.jpg" alt="甲賀流章魚燒實拍：一盤章魚燒淋醬汁與美乃滋" /><div><span class="dn">甲賀流 本店</span>（西心齋橋 2-18-4）<br /><span class="order">點：章魚燒</span>　<span class="price">約 ¥600–800（未核實）</span><p>LIVE JAPAN 介紹為米其林認可的章魚燒店，美國村一帶。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-034.jpg" alt="gram 厚鬆餅實拍：三層舒芙蕾鬆餅疊高，附鮮奶油與糖漿" /><div><span class="dn">gram 心齋橋本店</span>（心齋橋筋 1-5-24）<br /><span class="order">點：雲朵感厚鬆餅（Premium Pancakes）</span>　<span class="price">約 ¥1,000–1,500（未核實）</span><p>Instagram 爆紅名店，尖峰要排隊。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-075.jpg" alt="298 燒肉實拍：和牛片與肉品在烤盤上現烤" /><div><span class="dn">298 心齋橋</span><br /><span class="order">點：燒肉吃到飽，午間套餐</span>　<span class="price">¥1,100 起（指南標價）</span><p>JapanWonderTravel 稱全市最便宜吃到飽燒肉。<b>注意：</b>¥1,100 對 2026 年來說偏低，到店再確認。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-036.jpg" alt="串炸達摩心齋橋店實拍：整盤金黃串炸" /><div><span class="dn">串炸達摩 心齋橋店</span>（心齋橋筋 1-5-17）<br /><span class="order">點：串炸＋どて焼き</span>　<span class="price">¥1,500–2,500／人</span><p>1929 年起源的老牌串炸，醬汁禁止二度沾。Tabelog 心齋橋榜首多為高級店（蟹しゃぶ まるはな、壽司 禪 等，需訂位、價格未列）；想 splurge 可看心齋橋站 1 分鐘的蟹吉（蟹＋河豚套餐，預估 ¥5,000+／人）。</p></div></div>
+          <div id="dish-7" class="dish has-photo"><img class="dishphoto" src="images/img-032.jpg" alt="Omoni 大阪燒實拍：鐵板上的大阪燒淋醬、美乃滋與柴魚片" /><div><span class="dn">お好み焼き Omoni（おもに）</span>（心齋橋筋 2-3-13）<br /><span class="order">點：鬆軟大阪燒</span>　<span class="price">約 ¥1,200–1,800（未核實）</span><p>LIVE JAPAN 稱「受喜愛的鬆軟濕潤大阪燒」，就在商店街上，購物中途最順。</p></div></div>
+          <div id="dish-8" class="dish has-photo"><img class="dishphoto" src="images/img-033.jpg" alt="甲賀流章魚燒實拍：一盤章魚燒淋醬汁與美乃滋" /><div><span class="dn">甲賀流 本店</span>（西心齋橋 2-18-4）<br /><span class="order">點：章魚燒</span>　<span class="price">約 ¥600–800（未核實）</span><p>LIVE JAPAN 介紹為米其林認可的章魚燒店，美國村一帶。</p></div></div>
+          <div id="dish-9" class="dish has-photo"><img class="dishphoto" src="images/img-034.jpg" alt="gram 厚鬆餅實拍：三層舒芙蕾鬆餅疊高，附鮮奶油與糖漿" /><div><span class="dn">gram 心齋橋本店</span>（心齋橋筋 1-5-24）<br /><span class="order">點：雲朵感厚鬆餅（Premium Pancakes）</span>　<span class="price">約 ¥1,000–1,500（未核實）</span><p>Instagram 爆紅名店，尖峰要排隊。</p></div></div>
+          <div id="dish-10" class="dish has-photo"><img class="dishphoto" src="images/img-075.jpg" alt="298 燒肉實拍：和牛片與肉品在烤盤上現烤" /><div><span class="dn">298 心齋橋</span><br /><span class="order">點：燒肉吃到飽，午間套餐</span>　<span class="price">¥1,100 起（指南標價）</span><p>JapanWonderTravel 稱全市最便宜吃到飽燒肉。<b>注意：</b>¥1,100 對 2026 年來說偏低，到店再確認。</p><p class="xcoll"><a href="collections/food.html#food-28">📚 收藏貼文：298 難波店（同品牌）</a></p></div></div>
+          <div id="dish-11" class="dish has-photo"><img class="dishphoto" src="images/img-036.jpg" alt="串炸達摩心齋橋店實拍：整盤金黃串炸" /><div><span class="dn">串炸達摩 心齋橋店</span>（心齋橋筋 1-5-17）<br /><span class="order">點：串炸＋どて焼き</span>　<span class="price">¥1,500–2,500／人</span><p>1929 年起源的老牌串炸，醬汁禁止二度沾。Tabelog 心齋橋榜首多為高級店（蟹しゃぶ まるはな、壽司 禪 等，需訂位、價格未列）；想 splurge 可看心齋橋站 1 分鐘的蟹吉（蟹＋河豚套餐，預估 ¥5,000+／人）。</p><p class="xcoll"><a href="collections/food.html#food-82">📚 收藏貼文：だるま 新世界総本店（同品牌）</a></p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜梅田 <span style="font-size:.82rem;color:var(--ink2)">Day 2 下午＋晚上</span></h3>
           <p class="rsub">來源：enjoy-osaka-kyoto-kobe.com（2026-11-12）、japanbyjapanese.com 梅田美食（2026-10-20 查核）、City Break Geek 大阪指南（2026-11-02）。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-077.jpg" alt="梅田 Grand Front Osaka 實景，玻璃帷幕大樓與廣場人潮" /><span class="realbadge">實景照片</span></div><figcaption>梅田 Grand Front Osaka：Day 2 下午的購物主場，吃きじ、買東西、看夜景都在這一區完成。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-038.jpg" alt="きじ大阪燒實拍特寫：醬汁表面鋪滿現切青蔥" /><div><span class="dn">お好み焼き きじ 本店</span>（新梅田食道街 2F）<span class="fbadge cash">只收現金</span><span class="fbadge queue">排隊名店</span><br /><span class="order">點：摩登燒（炒麵＋蛋＋豬五花）</span>　<span class="price">¥1,000</span><p>米其林必比登，只有 20 席、第三代經營。不訂位、週日休，11:30–21:30，要有排隊心理準備。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-039.jpg" alt="人類みな麺類實拍：拉麵碗裡叉燒、蔥花與麵條，筷子正挑起麵" /><div><span class="dn">人類みな麺類 Premium</span>（LUCUA 大阪 B2F）<br /><span class="order">點：特製沾麵／濃厚雞白湯拉麵</span>　<span class="price">約 ¥1,000–1,999</span><p>梅田拉麵人氣店，12:00–13:00 排最久，避開尖峰。不訂位，11:00–23:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-040.jpg" alt="函太郎迴轉壽司實拍：吧台座位前的壽司盤與炸蝦壽司卷（大阪分店食記照片）" /><div><span class="dn">函館 函太郎</span>（GRAND FRONT 大阪 南館 7F）<br /><span class="order">點：迴轉壽司，北海道季節魚</span>　<span class="price">約 ¥2,000–3,500／人（未核實）</span><p>現點現握，有英中韓菜單，不用訂位，一個人也輕鬆。11:00–23:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-041.jpg" alt="藤尾壽喜燒實拍：黑鐵鍋裡牛肉片與蔬菜、豆腐在醬汁中慢煮" /><div><span class="dn">壽喜燒 藤尾</span>（阪急三番街 南館 B2F）<br /><span class="order">點：一人份關西壽喜燒（也有豆乳、番茄變化版／黑毛和牛）</span>　<span class="price">約 ¥2,000–4,000／人（未核實）</span><p>一人一鍋，獨旅或兩人都好點。不訂位，10:45–22:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-042.jpg" alt="やまちゃん章魚燒實拍：一盤章魚燒，外脆內軟" /><div><span class="dn">あべの たこやき やまちゃん</span>（HEP FIVE 1F）<br /><span class="order">點：章魚燒（高湯麵糊、外脆內軟）＋とんぺい燒、唐揚</span>　<span class="price">約 ¥600–900（未核實）</span><p>本店在阿倍野，梅田分店在購物大樓裡。不訂位，11:00–22:00。加碼：2025 年 3 月開的 Time Out Market Osaka（17 家精選餐廳＋2 間酒吧）和阪神 Snack Park B1 站著吃小吃區，都是購物空檔的好選擇。</p></div></div>
+          <div id="dish-12" class="dish has-photo"><img class="dishphoto" src="images/img-038.jpg" alt="きじ大阪燒實拍特寫：醬汁表面鋪滿現切青蔥" /><div><span class="dn">お好み焼き きじ 本店</span>（新梅田食道街 2F）<span class="fbadge cash">只收現金</span><span class="fbadge queue">排隊名店</span><br /><span class="order">點：摩登燒（炒麵＋蛋＋豬五花）</span>　<span class="price">¥1,000</span><p>米其林必比登，只有 20 席、第三代經營。不訂位、週日休，11:30–21:30，要有排隊心理準備。</p></div></div>
+          <div id="dish-13" class="dish has-photo"><img class="dishphoto" src="images/img-039.jpg" alt="人類みな麺類實拍：拉麵碗裡叉燒、蔥花與麵條，筷子正挑起麵" /><div><span class="dn">人類みな麺類 Premium</span>（LUCUA 大阪 B2F）<br /><span class="order">點：特製沾麵／濃厚雞白湯拉麵</span>　<span class="price">約 ¥1,000–1,999</span><p>梅田拉麵人氣店，12:00–13:00 排最久，避開尖峰。不訂位，11:00–23:00。</p></div></div>
+          <div id="dish-14" class="dish has-photo"><img class="dishphoto" src="images/img-040.jpg" alt="函太郎迴轉壽司實拍：吧台座位前的壽司盤與炸蝦壽司卷（大阪分店食記照片）" /><div><span class="dn">函館 函太郎</span>（GRAND FRONT 大阪 南館 7F）<br /><span class="order">點：迴轉壽司，北海道季節魚</span>　<span class="price">約 ¥2,000–3,500／人（未核實）</span><p>現點現握，有英中韓菜單，不用訂位，一個人也輕鬆。11:00–23:00。</p></div></div>
+          <div id="dish-15" class="dish has-photo"><img class="dishphoto" src="images/img-041.jpg" alt="藤尾壽喜燒實拍：黑鐵鍋裡牛肉片與蔬菜、豆腐在醬汁中慢煮" /><div><span class="dn">壽喜燒 藤尾</span>（阪急三番街 南館 B2F）<br /><span class="order">點：一人份關西壽喜燒（也有豆乳、番茄變化版／黑毛和牛）</span>　<span class="price">約 ¥2,000–4,000／人（未核實）</span><p>一人一鍋，獨旅或兩人都好點。不訂位，10:45–22:00。</p></div></div>
+          <div id="dish-16" class="dish has-photo"><img class="dishphoto" src="images/img-042.jpg" alt="やまちゃん章魚燒實拍：一盤章魚燒，外脆內軟" /><div><span class="dn">あべの たこやき やまちゃん</span>（HEP FIVE 1F）<br /><span class="order">點：章魚燒（高湯麵糊、外脆內軟）＋とんぺい燒、唐揚</span>　<span class="price">約 ¥600–900（未核實）</span><p>本店在阿倍野，梅田分店在購物大樓裡。不訂位，11:00–22:00。加碼：2025 年 3 月開的 Time Out Market Osaka（17 家精選餐廳＋2 間酒吧）和阪神 Snack Park B1 站著吃小吃區，都是購物空檔的好選擇。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜天王寺・新世界 <span style="font-size:.82rem;color:var(--ink2)">Day 1・Day 5，飯店走路就到</span></h3>
           <p class="rsub">來源：City Break Geek 新世界串炸指南（2026-11-02）、Have a Good Holiday、天王寺指南（2026）。這一區多數小店只收現金、日文菜單，出門前先領 ¥5,000–10,000；14:30–16:30 人最少。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-043.jpg" alt="串炸達摩實拍：鐵盤上排滿金黃串炸，旁邊是沾醬與高麗菜" /><span class="realbadge">網友實拍</span></div><figcaption>串炸達摩的吧台實拍：一盤現炸上桌、醬汁只准沾一次——Day 1 第一餐就長這樣。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-044.jpg" alt="串炸達摩總本店實拍：鐵盤上排滿串炸，旁邊是高麗菜與沾醬" /><div><span class="dn">串炸達摩 新世界總本店</span>（惠美須東 2-3-9）<span class="fbadge queue">尖峰等 20–60 分</span><br /><span class="order">點：新世界套餐（9 串＋どて焼き）</span>　<span class="price">套餐 ¥1,600；單串約 ¥143 起；一餐 ¥1,500–2,500</span><p>1929 年串炸發源地，牛油麵衣。不訂位、每人需點一杯飲料，11:00–22:30。<b>付款有出入：</b>一來源說只收現金、另一來源說卡現金皆可——帶現金最保險。醬汁禁止二度沾。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-045.jpg" alt="八重勝串炸實拍：一串炸物正浸入醬汁缶——醬汁只准沾一次" /><div><span class="dn">八重勝</span>（惠美須東 3-4-13，Jan Jan 橫丁）<span class="fbadge cash">只收現金</span><span class="fbadge queue">新世界最長隊伍</span><br /><span class="order">點：牛肉串（3 串 ¥450）、虎蝦 ¥500、白味噌どて焼き（3 串 ¥450）</span>　<span class="price">¥1,000–2,500</span><p>1947／1949 年起在地人最愛，只有吧台。週四休，10:30–20:30。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-046.jpg" alt="てんぐどて焼き實拍：味噌燉煮的どて焼き盛在陶碗裡" /><div><span class="dn">てんぐ Tengu</span>（惠美須東 3-4-12，八重勝對面）<span class="fbadge cash">只收現金</span><br /><span class="order">點：牛かつ ¥120、鵪鶉蛋 ¥120、どて焼き ¥120</span>　<span class="price">約 ¥1,000–2,000</span><p>昭和風馬蹄形吧台，串比別家大。週一休，10:30–21:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-047.jpg" alt="近江屋串炸實拍：鐵盤上金黃酥脆的串炸拼盤特寫" /><div><span class="dn">串かつ 近江屋</span>（惠美須東 2-3-18）<br /><span class="order">點：近江屋特選拼盤（10 串）</span>　<span class="price">¥1,800</span><p>頂樓露台正對通天閣，晚上氣氛好；有季節海鮮和 Camembert 起司串。卡現金皆可，11:00–22:00。</p></div></div>
+          <div id="dish-17" class="dish has-photo"><img class="dishphoto" src="images/img-044.jpg" alt="串炸達摩總本店實拍：鐵盤上排滿串炸，旁邊是高麗菜與沾醬" /><div><span class="dn">串炸達摩 新世界總本店</span>（惠美須東 2-3-9）<span class="fbadge queue">尖峰等 20–60 分</span><br /><span class="order">點：新世界套餐（9 串＋どて焼き）</span>　<span class="price">套餐 ¥1,600；單串約 ¥143 起；一餐 ¥1,500–2,500</span><p>1929 年串炸發源地，牛油麵衣。不訂位、每人需點一杯飲料，11:00–22:30。<b>付款有出入：</b>一來源說只收現金、另一來源說卡現金皆可——帶現金最保險。醬汁禁止二度沾。</p><p class="xcoll"><a href="collections/food.html#food-82">📚 收藏貼文：だるま 新世界総本店（同一家）</a></p></div></div>
+          <div id="dish-18" class="dish has-photo"><img class="dishphoto" src="images/img-045.jpg" alt="八重勝串炸實拍：一串炸物正浸入醬汁缶——醬汁只准沾一次" /><div><span class="dn">八重勝</span>（惠美須東 3-4-13，Jan Jan 橫丁）<span class="fbadge cash">只收現金</span><span class="fbadge queue">新世界最長隊伍</span><br /><span class="order">點：牛肉串（3 串 ¥450）、虎蝦 ¥500、白味噌どて焼き（3 串 ¥450）</span>　<span class="price">¥1,000–2,500</span><p>1947／1949 年起在地人最愛，只有吧台。週四休，10:30–20:30。</p></div></div>
+          <div id="dish-19" class="dish has-photo"><img class="dishphoto" src="images/img-046.jpg" alt="てんぐどて焼き實拍：味噌燉煮的どて焼き盛在陶碗裡" /><div><span class="dn">てんぐ Tengu</span>（惠美須東 3-4-12，八重勝對面）<span class="fbadge cash">只收現金</span><br /><span class="order">點：牛かつ ¥120、鵪鶉蛋 ¥120、どて焼き ¥120</span>　<span class="price">約 ¥1,000–2,000</span><p>昭和風馬蹄形吧台，串比別家大。週一休，10:30–21:00。</p></div></div>
+          <div id="dish-20" class="dish has-photo"><img class="dishphoto" src="images/img-047.jpg" alt="近江屋串炸實拍：鐵盤上金黃酥脆的串炸拼盤特寫" /><div><span class="dn">串かつ 近江屋</span>（惠美須東 2-3-18）<br /><span class="order">點：近江屋特選拼盤（10 串）</span>　<span class="price">¥1,800</span><p>頂樓露台正對通天閣，晚上氣氛好；有季節海鮮和 Camembert 起司串。卡現金皆可，11:00–22:00。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜大阪城周邊 <span style="font-size:.82rem;color:var(--ink2)">Day 5 下午・Day 8 溢出備用，輕食為主</span></h3>
           <p class="rsub">老實說：城內餐飲不多、沒有密集美食區，把它當輕午餐點，正餐回谷町四丁目／京橋或梅田、難波吃。這區價格是整份清單裡最未核實的一段，只當規劃區間。來源：JapanWonderTravel 大阪城周邊（2026-03-17 更新）等指南。</p>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-048.jpg" alt="利休大阪燒實拍：鐵板上的大阪燒現煎，表面淋醬" /><div><span class="dn">ザ・コナモン・バル・利休 Rikyu</span>（Miraiza 大阪城 1F）<br /><span class="order">點：大阪燒＋章魚燒（含金箔版）配城景</span>　<span class="price">約 ¥1,500–3,000（未核實）</span><p>就在城內，最適合拍照的一站，免訂位。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-049.jpg" alt="千房大阪燒實拍：鐵板上的圓形大阪燒淋滿醬汁" /><div><span class="dn">JO-TERRACE OSAKA／千房</span><br /><span class="order">點：鐵板大阪燒／日式簡餐</span>　<span class="price">約 ¥1,500–2,500（未核實）</span><p>公園旁河畔餐飲區，選擇多、不繞路。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-050.jpg" alt="ゑんどう壽司實拍：長盤上排滿各式現握捏壽司" /><div><span class="dn">ゑんどう壽司 京橋店</span>（京阪 Mall）<br /><span class="order">點：捏壽司——鮪魚腹、竹莢魚、星鰻</span>　<span class="price">約 ¥2,000–4,000（未核實）</span><p>在地人喜歡的壽司，飯輕握、魚貨新鮮，價格算合理。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-051.jpg" alt="得正咖哩烏龍實拍：一碗濃郁咖哩湯烏龍麵，配蔥花與肉片" /><div><span class="dn">得正烏龍麵（農人橋本店，谷町四丁目一帶）／ 守破離 Shuhari</span><br /><span class="order">點：咖哩烏龍（先辣後甜）／ 手工蕎麥麵（自家石臼磨粉）</span>　<span class="price">約 ¥1,000–1,500／約 ¥1,500–2,500（皆未核實）</span><p>往梅田路上順路吃的兩個選擇，Shuhari 離谷町四丁目站 3 分鐘。</p></div></div>
+          <div id="dish-21" class="dish has-photo"><img class="dishphoto" src="images/img-048.jpg" alt="利休大阪燒實拍：鐵板上的大阪燒現煎，表面淋醬" /><div><span class="dn">ザ・コナモン・バル・利休 Rikyu</span>（Miraiza 大阪城 1F）<br /><span class="order">點：大阪燒＋章魚燒（含金箔版）配城景</span>　<span class="price">約 ¥1,500–3,000（未核實）</span><p>就在城內，最適合拍照的一站，免訂位。</p></div></div>
+          <div id="dish-22" class="dish has-photo"><img class="dishphoto" src="images/img-049.jpg" alt="千房大阪燒實拍：鐵板上的圓形大阪燒淋滿醬汁" /><div><span class="dn">JO-TERRACE OSAKA／千房</span><br /><span class="order">點：鐵板大阪燒／日式簡餐</span>　<span class="price">約 ¥1,500–2,500（未核實）</span><p>公園旁河畔餐飲區，選擇多、不繞路。</p><p class="xcoll"><a href="collections/food.html#food-116">📚 收藏貼文：千房 道頓堀ビル店（同品牌）</a></p></div></div>
+          <div id="dish-23" class="dish has-photo"><img class="dishphoto" src="images/img-050.jpg" alt="ゑんどう壽司實拍：長盤上排滿各式現握捏壽司" /><div><span class="dn">ゑんどう壽司 京橋店</span>（京阪 Mall）<br /><span class="order">點：捏壽司——鮪魚腹、竹莢魚、星鰻</span>　<span class="price">約 ¥2,000–4,000（未核實）</span><p>在地人喜歡的壽司，飯輕握、魚貨新鮮，價格算合理。</p></div></div>
+          <div id="dish-24" class="dish has-photo"><img class="dishphoto" src="images/img-051.jpg" alt="得正咖哩烏龍實拍：一碗濃郁咖哩湯烏龍麵，配蔥花與肉片" /><div><span class="dn">得正烏龍麵（農人橋本店，谷町四丁目一帶）／ 守破離 Shuhari</span><br /><span class="order">點：咖哩烏龍（先辣後甜）／ 手工蕎麥麵（自家石臼磨粉）</span>　<span class="price">約 ¥1,000–1,500／約 ¥1,500–2,500（皆未核實）</span><p>往梅田路上順路吃的兩個選擇，Shuhari 離谷町四丁目站 3 分鐘。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>京都｜祇園・清水寺（東山） <span style="font-size:.82rem;color:var(--ink2)">Day 6</span></h3>
           <p class="rsub">來源：LIVE JAPAN 祇園 40 家餐廳、MATCHA 祇園指南（2026-04-10 更新）、Kyoto Wayfinder、Instagram @kyoto.plus.one 二年坂小吃 reel（2026-11-13）。</p>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-052.jpg" alt="湯豆腐實拍：陶鍋裡的白豆腐塊在清湯中慢煮" /><div><span class="dn">奧丹 清水 Okutan</span>（東山）<br /><span class="order">點：湯豆腐套餐＋胡麻豆腐、豆腐田樂</span>　<span class="price">約 ¥4,000–5,000</span><p>榻榻米房裡的經典京都豆腐，清水寺參拜後最順的午餐。12 月點湯豆腐正是季節。<b>Day 6 計畫待確認：</b>10:30–10:45 排第一輪只有約 07:30 前出飯店、09:00 前到清水寺才趕得上，否則到奧丹已約 11:30，只能到店後排隊；先打電話 075-525-2051 確認能不能訂；週一預報雷陣雨，室內備案是ひいらぎ亭。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-053.jpg" alt="かね正鰻魚飯實拍：烤鰻魚蓋飯，醬汁油亮" /><div><span class="dn">かね正 Kaneshō</span>（祇園四條 花見小路）<br /><span class="order">點：きんし丼（烤鰻魚飯蓋上細蛋絲）</span>　<span class="price">約 ¥2,000–3,000</span><p>小店、好拍，比正式鰻魚店便宜。週日公休，但 12/7（一）就是東山日——かね正週一晚餐正是這天鰻魚四選一的候選之一，見訂位提醒的晚餐卡。店小，先想好備案。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-054.jpg" alt="祇園たんと蔥燒實拍：鐵板上的蔥燒鋪滿青蔥" /><div><span class="dn">祇園 たんと Tanto</span>（祇園白川 巽橋一帶）<br /><span class="order">點：大阪燒、蔥燒、炒麵與鐵板小菜</span>　<span class="price">約 ¥1,500–3,000</span><p>在祇園最有氣氛的一條街上吃輕鬆的鐵板晚餐，不用拘謹；晚餐時段常排隊。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-055.jpg" alt="祇園辻利抹茶聖代實拍：高腳杯裡層層抹茶凍、白玉與抹茶霜淇淋" /><div><span class="dn">祇園辻利 本店／伊藤久右衛門 祇園四條店</span><br /><span class="order">點：抹茶冰淇淋、抹茶聖代（聖代冰棒）</span>　<span class="price">約 ¥500–1,500（未核實）</span><p>老牌宇治抹茶，逛祇園中途的甜點休息點。想 splurge：祇園 まる山（懷石 ¥20,000+／人，米其林二星，<b>務必提前訂位</b>，不少祇園料亭不收初訪散客）。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-056.jpg" alt="二年坂邊走邊吃實拍：抹茶糰子串在炭火上現烤" /><div><span class="dn">二年坂・三年坂邊走邊吃</span>（多數店晚上就關，白天吃）<br /><span class="order">點：藤菜美 抹茶糰子＋烤醬油糰子（5 串 ¥650，9:00–18:00，週日休）・梅園 茶屋 わらび餅、抹茶善哉（11:00–18:30）・京ばあむ 清水店 抹茶豆乳年輪蛋糕棒 ¥420（10:00–17:00）・本家西尾八ッ橋 生八橋（1689 年創業，可試吃，保存期短、旅程後段再買）・七味家本舗 七味粉（360 年老店，可試吃ふりかけ）</span><p class="src">來源：Instagram @kyoto.plus.one（2026-11-13）、Flip Japan Guide、WanderKyoto。</p></div></div>
+          <div id="dish-25" class="dish has-photo"><img class="dishphoto" src="images/img-052.jpg" alt="湯豆腐實拍：陶鍋裡的白豆腐塊在清湯中慢煮" /><div><span class="dn">奧丹 清水 Okutan</span>（東山）<br /><span class="order">點：湯豆腐套餐＋胡麻豆腐、豆腐田樂</span>　<span class="price">約 ¥4,000–5,000</span><p>榻榻米房裡的經典京都豆腐，清水寺參拜後最順的午餐。12 月點湯豆腐正是季節。<b>Day 6 計畫待確認：</b>10:30–10:45 排第一輪只有約 07:30 前出飯店、09:00 前到清水寺才趕得上，否則到奧丹已約 11:30，只能到店後排隊；先打電話 075-525-2051 確認能不能訂；週一預報雷陣雨，室內備案是ひいらぎ亭。</p></div></div>
+          <div id="dish-26" class="dish has-photo"><img class="dishphoto" src="images/img-053.jpg" alt="かね正鰻魚飯實拍：烤鰻魚蓋飯，醬汁油亮" /><div><span class="dn">かね正 Kaneshō</span>（祇園四條 花見小路）<br /><span class="order">點：きんし丼（烤鰻魚飯蓋上細蛋絲）</span>　<span class="price">約 ¥2,000–3,000</span><p>小店、好拍，比正式鰻魚店便宜。週日公休，但 12/7（一）就是東山日——かね正週一晚餐正是這天鰻魚四選一的候選之一，見訂位提醒的晚餐卡。店小，先想好備案。</p></div></div>
+          <div id="dish-27" class="dish has-photo"><img class="dishphoto" src="images/img-054.jpg" alt="祇園たんと蔥燒實拍：鐵板上的蔥燒鋪滿青蔥" /><div><span class="dn">祇園 たんと Tanto</span>（祇園白川 巽橋一帶）<br /><span class="order">點：大阪燒、蔥燒、炒麵與鐵板小菜</span>　<span class="price">約 ¥1,500–3,000</span><p>在祇園最有氣氛的一條街上吃輕鬆的鐵板晚餐，不用拘謹；晚餐時段常排隊。</p></div></div>
+          <div id="dish-28" class="dish has-photo"><img class="dishphoto" src="images/img-055.jpg" alt="祇園辻利抹茶聖代實拍：高腳杯裡層層抹茶凍、白玉與抹茶霜淇淋" /><div><span class="dn">祇園辻利 本店／伊藤久右衛門 祇園四條店</span><br /><span class="order">點：抹茶冰淇淋、抹茶聖代（聖代冰棒）</span>　<span class="price">約 ¥500–1,500（未核實）</span><p>老牌宇治抹茶，逛祇園中途的甜點休息點。想 splurge：祇園 まる山（懷石 ¥20,000+／人，米其林二星，<b>務必提前訂位</b>，不少祇園料亭不收初訪散客）。</p></div></div>
+          <div id="dish-29" class="dish has-photo"><img class="dishphoto" src="images/img-056.jpg" alt="二年坂邊走邊吃實拍：抹茶糰子串在炭火上現烤" /><div><span class="dn">二年坂・三年坂邊走邊吃</span>（多數店晚上就關，白天吃）<br /><span class="order">點：藤菜美 抹茶糰子＋烤醬油糰子（5 串 ¥650，9:00–18:00，週日休）・梅園 茶屋 わらび餅、抹茶善哉（11:00–18:30）・京ばあむ 清水店 抹茶豆乳年輪蛋糕棒 ¥420（10:00–17:00）・本家西尾八ッ橋 生八橋（1689 年創業，可試吃，保存期短、旅程後段再買）・七味家本舗 七味粉（360 年老店，可試吃ふりかけ）</span><p class="src">來源：Instagram @kyoto.plus.one（2026-11-13）、Flip Japan Guide、WanderKyoto。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>京都｜嵐山 <span style="font-size:.82rem;color:var(--ink2)">Day 4・午餐待選</span></h3>
           <p class="rsub">來源：jp-travel.williamlion.tw 嵐山美食指南 2026、cheku.co（Tabelog 基礎）、KKday 嵐山指南。嵐山部分餐廳有年末休業，出發前確認。<b>這天午餐尚未決定</b>：候選是土井活鰻嵐山店／鰻の成瀬／湯豆腐嵯峨野或篩月，下方各店先當參考，不要照單全訂。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-057.jpg" alt="嵐山よしむら蕎麥麵實拍：熱湯蕎麥配山菜，旁邊是冷蕎麥麵" /><span class="realbadge">網友實拍</span></div><figcaption>よしむら的蕎麥麵實拍：2 樓窗邊就是渡月橋——吃麵配河景是嵐山的定番畫面。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-058.jpg" alt="蕎麥麵套餐實拍：冷蕎麥麵配天婦羅（よしむら店內實拍見本區上方大圖）" /><div><span class="dn">嵐山 よしむら</span>（渡月橋旁）<span class="fbadge queue">避開 12–13 點</span><br /><span class="order">點：渡月膳（半份ざる蕎麥＋半份湯葉大根蕎麥＋小天丼）</span>　<span class="price">套餐 ¥2,300；蕎麥 ¥1,200 起；天ざる膳約 ¥2,500</span><p>石臼手工蕎麥，2 樓看河景山景。11:00–16:00（週末至 17:00）。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-059.jpg" alt="湯豆腐嵯峨野實拍：陶鍋湯豆腐套餐整桌，筷子套上印著「嵯峨野」" /><div><span class="dn">湯豆腐 嵯峨野</span><br /><span class="order">點：湯豆腐套餐（手工豆腐＋嵯峨野地下水，庭院景）</span>　<span class="price">套餐約 ¥4,400；嵯峨野御膳 ¥4,000–6,000</span><p>最常被提到的嵐山湯豆腐，12 月正是季節。11:00–17:30（最後點餐 16:30）。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-060.jpg" alt="篩月精進料理實拍：多道全素季節料理盛滿托盤" /><div><span class="dn">天龍寺 篩月 Shigetsu</span><br /><span class="order">點：精進料理一汁五菜（全素、季節蔬菜）</span>　<span class="price">¥3,300 起</span><p>米其林收錄的寺院餐廳，看曹源池庭園。只有 11:00–14:00，週四休，另加 ¥500 庭園門票。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-061.jpg" alt="廣川うな重實拍：深色餐桌上的鰻魚飯盒，鰻魚醬汁油亮" /><div><span class="dn">うなぎや 廣川</span><br /><span class="order">點：うな重（炭烤鰻魚飯）</span>　<span class="price">鰻丼 ¥3,100；うな重 ¥3,900；特上 ¥5,400（未稅）</span><p>米其林推薦，活鰻現殺炭烤。週一休，但嵐山日已改到週六 12/5，不撞公休；另有年末休業，12 月日期務必先查官網。午 11:00–15:00、晚 17:00–21:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-062.jpg" alt="中村屋可樂餅實拍：金黃炸可樂餅配高麗菜絲與番茄" /><div><span class="dn">中村屋 總本店</span>（渡月橋商店街）<span class="fbadge queue">常排隊</span><br /><span class="order">點：現炸牛肉／馬鈴薯可樂餅</span>　<span class="price">¥80–150／個</span><p>嵐山邊走邊吃代表，只能外帶。9:00–18:00。加碼：eX cafe 嵐山 DIY 烤糰子套餐 ¥1,200–1,800、% Arabica 嵐山 拿鐵約 ¥550（渡月橋景，假日排隊）。</p></div></div>
+          <div id="dish-30" class="dish has-photo"><img class="dishphoto" src="images/img-058.jpg" alt="蕎麥麵套餐實拍：冷蕎麥麵配天婦羅（よしむら店內實拍見本區上方大圖）" /><div><span class="dn">嵐山 よしむら</span>（渡月橋旁）<span class="fbadge queue">避開 12–13 點</span><br /><span class="order">點：渡月膳（半份ざる蕎麥＋半份湯葉大根蕎麥＋小天丼）</span>　<span class="price">套餐 ¥2,300；蕎麥 ¥1,200 起；天ざる膳約 ¥2,500</span><p>石臼手工蕎麥，2 樓看河景山景。11:00–16:00（週末至 17:00）。</p><p class="xcoll"><a href="collections/food.html#food-55">📚 收藏貼文：京都美食合集（有提到 よしむら）</a></p></div></div>
+          <div id="dish-31" class="dish has-photo"><img class="dishphoto" src="images/img-059.jpg" alt="湯豆腐嵯峨野實拍：陶鍋湯豆腐套餐整桌，筷子套上印著「嵯峨野」" /><div><span class="dn">湯豆腐 嵯峨野</span><br /><span class="order">點：湯豆腐套餐（手工豆腐＋嵯峨野地下水，庭院景）</span>　<span class="price">套餐約 ¥4,400；嵯峨野御膳 ¥4,000–6,000</span><p>最常被提到的嵐山湯豆腐，12 月正是季節。11:00–17:30（最後點餐 16:30）。</p></div></div>
+          <div id="dish-32" class="dish has-photo"><img class="dishphoto" src="images/img-060.jpg" alt="篩月精進料理實拍：多道全素季節料理盛滿托盤" /><div><span class="dn">天龍寺 篩月 Shigetsu</span><br /><span class="order">點：精進料理一汁五菜（全素、季節蔬菜）</span>　<span class="price">¥3,300 起</span><p>米其林收錄的寺院餐廳，看曹源池庭園。只有 11:00–14:00，週四休，另加 ¥500 庭園門票。</p></div></div>
+          <div id="dish-33" class="dish has-photo"><img class="dishphoto" src="images/img-061.jpg" alt="廣川うな重實拍：深色餐桌上的鰻魚飯盒，鰻魚醬汁油亮" /><div><span class="dn">うなぎや 廣川</span><br /><span class="order">點：うな重（炭烤鰻魚飯）</span>　<span class="price">鰻丼 ¥3,100；うな重 ¥3,900；特上 ¥5,400（未稅）</span><p>米其林推薦，活鰻現殺炭烤。週一休，但嵐山日已改到週六 12/5，不撞公休；另有年末休業，12 月日期務必先查官網。午 11:00–15:00、晚 17:00–21:00。</p></div></div>
+          <div id="dish-34" class="dish has-photo"><img class="dishphoto" src="images/img-062.jpg" alt="中村屋可樂餅實拍：金黃炸可樂餅配高麗菜絲與番茄" /><div><span class="dn">中村屋 總本店</span>（渡月橋商店街）<span class="fbadge queue">常排隊</span><br /><span class="order">點：現炸牛肉／馬鈴薯可樂餅</span>　<span class="price">¥80–150／個</span><p>嵐山邊走邊吃代表，只能外帶。9:00–18:00。加碼：eX cafe 嵐山 DIY 烤糰子套餐 ¥1,200–1,800、% Arabica 嵐山 拿鐵約 ¥550（渡月橋景，假日排隊）。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>京都｜京都車站 <span style="font-size:.82rem;color:var(--ink2)">Day 4・Day 6 晚上回程前</span></h3>
           <p class="rsub">來源：japanbyjapanese.com 京都車站美食（2026-10-20 查核）、LIVE JAPAN 京都車站指南、Instagram @mina_in_kyoto 拉麵小路 reel（2025-11-29）。注意：JR 京都伊勢丹部分餐廳 2026 年 12 月中起因車站工程臨時休業——在 12/9 之後為主，出發前仍建議看一次伊勢丹公告。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-063.jpg" alt="京都車站拉麵小路入口實景，木格柵牆上有發光的拉麵小路招牌" /><span class="realbadge">實景照片</span></div><figcaption>京都拉麵小路入口（車站大樓 10F）：10 家地方拉麵排排站，回大阪前先在這裡吃飽。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-064.jpg" alt="拉麵小路實拍：一碗味噌叉燒拉麵，配半熟蛋與蔥花（入口實景見上方大圖）" /><div><span class="dn">京都拉麵小路</span>（京都車站大樓 10F）<br /><span class="order">點：10 家地方拉麵任選——札幌味噌、博多豚骨、富山黑、德島等；五行焦がし味噌、拉麵東大德島拉麵是常被點名的</span>　<span class="price">小碗 ¥500–2,400；一般一碗約 ¥1,000</span><p>不訂位，全店可刷卡／IC／QR，11:00–22:00（最後點餐 21:30）。兩個人意見不同時最方便。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-065.jpg" alt="第一旭拉麵實拍：深色醬油湯頭拉麵配叉燒、豆芽與青蔥" /><div><span class="dn">本家 第一旭 たかばし本店</span>（車站步行 4 分）<br /><span class="order">點：拉麵 ¥980／特製 ¥1,230</span>　<span class="price">¥980–1,230</span><p>京都拉麵老集團共 6 店、本店 31 席。6:00–01:00，週四休，早到晚到都吃得到。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-066.jpg" alt="新福菜館實拍：京都黑拉麵——深色醬油湯麵配叉燒與蔥花" /><div><span class="dn">新福菜館 本店</span>（車站附近）<span class="fbadge cash">只收現金</span><br /><span class="order">點：深色醬油中華蕎麥 ¥950＋炒飯 ¥600</span>　<span class="price">約 ¥950–1,550</span><p>1938 年路邊攤起家。9:00–20:00，週三與不定期休（每月公告），12 月日期先查。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-067.jpg" alt="かつくら炸豬排實拍：切片炸豬排套餐，配高麗菜與白飯" /><div><span class="dn">かつくら Katsukura</span>（Porta Sky Dining 11F）<br /><span class="order">點：炸豬排套餐（里肌／腰內，自己磨芝麻、麥飯）</span>　<span class="price">約 ¥1,500–2,500（此分店未核實；三條本店 ¥1,500–3,000）</span><p>京都出身的炸豬排，車站 11F 餐廳樓層還有鰻魚、串炸等選擇。11:00–22:00。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-068.jpg" alt="中村藤吉實拍：兩杯抹茶聖代並排放在木托盤上" /><div><span class="dn">中村藤吉 京都車站店</span>（伊勢丹 Eat Paradise）<br /><span class="order">點：抹茶聖代／茶吧甜點</span>　<span class="price">約 ¥1,200–1,800（未核實）</span><p>宇治老茶屋，買伴手禮順路休息。茶吧 11:00–21:00、咖啡 11:00–22:00。車站內還有 Porta B1 美食街、京都塔 Sando B1（18 家，11:00–23:00）、伊勢丹 B1／B2 食品樓層（10:00–20:00）。</p></div></div>
+          <div id="dish-35" class="dish has-photo"><img class="dishphoto" src="images/img-064.jpg" alt="拉麵小路實拍：一碗味噌叉燒拉麵，配半熟蛋與蔥花（入口實景見上方大圖）" /><div><span class="dn">京都拉麵小路</span>（京都車站大樓 10F）<br /><span class="order">點：10 家地方拉麵任選——札幌味噌、博多豚骨、富山黑、德島等；五行焦がし味噌、拉麵東大德島拉麵是常被點名的</span>　<span class="price">小碗 ¥500–2,400；一般一碗約 ¥1,000</span><p>不訂位，全店可刷卡／IC／QR，11:00–22:00（最後點餐 21:30）。兩個人意見不同時最方便。</p></div></div>
+          <div id="dish-36" class="dish has-photo"><img class="dishphoto" src="images/img-065.jpg" alt="第一旭拉麵實拍：深色醬油湯頭拉麵配叉燒、豆芽與青蔥" /><div><span class="dn">本家 第一旭 たかばし本店</span>（車站步行 4 分）<br /><span class="order">點：拉麵 ¥980／特製 ¥1,230</span>　<span class="price">¥980–1,230</span><p>京都拉麵老集團共 6 店、本店 31 席。6:00–01:00，週四休，早到晚到都吃得到。</p></div></div>
+          <div id="dish-37" class="dish has-photo"><img class="dishphoto" src="images/img-066.jpg" alt="新福菜館實拍：京都黑拉麵——深色醬油湯麵配叉燒與蔥花" /><div><span class="dn">新福菜館 本店</span>（車站附近）<span class="fbadge cash">只收現金</span><br /><span class="order">點：深色醬油中華蕎麥 ¥950＋炒飯 ¥600</span>　<span class="price">約 ¥950–1,550</span><p>1938 年路邊攤起家。9:00–20:00，週三與不定期休（每月公告），12 月日期先查。</p></div></div>
+          <div id="dish-38" class="dish has-photo"><img class="dishphoto" src="images/img-067.jpg" alt="かつくら炸豬排實拍：切片炸豬排套餐，配高麗菜與白飯" /><div><span class="dn">かつくら Katsukura</span>（Porta Sky Dining 11F）<br /><span class="order">點：炸豬排套餐（里肌／腰內，自己磨芝麻、麥飯）</span>　<span class="price">約 ¥1,500–2,500（此分店未核實；三條本店 ¥1,500–3,000）</span><p>京都出身的炸豬排，車站 11F 餐廳樓層還有鰻魚、串炸等選擇。11:00–22:00。</p><p class="xcoll"><a href="collections/food.html#food-78">📚 收藏貼文：Katsukura 三条本店（同品牌）</a></p></div></div>
+          <div id="dish-39" class="dish has-photo"><img class="dishphoto" src="images/img-068.jpg" alt="中村藤吉實拍：兩杯抹茶聖代並排放在木托盤上" /><div><span class="dn">中村藤吉 京都車站店</span>（伊勢丹 Eat Paradise）<br /><span class="order">點：抹茶聖代／茶吧甜點</span>　<span class="price">約 ¥1,200–1,800（未核實）</span><p>宇治老茶屋，買伴手禮順路休息。茶吧 11:00–21:00、咖啡 11:00–22:00。車站內還有 Porta B1 美食街、京都塔 Sando B1（18 家，11:00–23:00）、伊勢丹 B1／B2 食品樓層（10:00–20:00）。</p><p class="xcoll"><a href="collections/food.html#food-55">📚 收藏貼文：京都美食合集（有提到中村藤吉）</a></p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>神戶｜三宮・元町 <span style="font-size:.82rem;color:var(--ink2)">美食參考（非 12/8 行程）</span></h3>
           <p class="rsub">來源：WhereBest 神戶美食指南 2026、japan-atlas.com 神戶指南、japanactivity.com 神戶美食指南。</p>
           <figure class="regionphoto"><div class="rpwrap"><img src="images/img-069.jpg" alt="Steakland 神戶牛鐵板燒實拍：油花均勻的神戶牛排在鐵板上滋滋作響" /><span class="realbadge">網友實拍</span></div><figcaption>Steakland 鐵板燒實拍：師傅就在你面前煎——這塊油花就是神戶牛鐵板燒的主角。</figcaption></figure>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-070.jpg" alt="Steakland 實拍：切片牛排在熱鐵板上滋滋作響（師傅現煎畫面見上方大圖）" /><div><span class="dn">Steakland Kobe</span>（三宮站旁）<br /><span class="order">點：神戶牛鐵板燒午間套餐</span>　<span class="price">午餐約 ¥5,000</span><p>開放吧台、<b>不用訂位</b>，是最容易入門的神戶牛。11:00–21:00——想穩穩吃到神戶牛，先選這家。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-071.jpg" alt="モーリヤ鐵板燒實拍：骰子牛肉在鐵板上火焰現煎" /><div><span class="dn">モーリヤ 本店 Mouriya</span>（下山手通 2-1-17，近元町）<br /><span class="order">點：認證 A5 神戶牛鐵板燒（沙朗／菲力套餐）</span>　<span class="price">午餐 ¥13,000+、晚餐 ¥20,000+（WhereBest）</span><p>1885 年起專營神戶牛，認明銅製菊花認證標章。<b>價格有出入：</b>japan-atlas.com 寫午間套餐約 ¥6,000 起，與 WhereBest 差很多——訂位前務必上 mouriya.co.jp 確認再編預算。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-072.jpg" alt="森谷商店可樂餅實拍：兩顆金黃酥脆的可樂餅特寫" /><div><span class="dn">森谷商店</span>（元町商店街東端）<span class="fbadge queue">賣完為止</span><br /><span class="order">點：神戶牛可樂餅（和牛碎肉＋馬鈴薯）</span>　<span class="price">¥90／個</span><p>據說一天賣 2,000 個以上，沒座位、站在路邊趁熱吃。10:30–19:30。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-073.jpg" alt="元祖苑餃子實拍：一盤煎得金黃的餃子" /><div><span class="dn">餃子 元祖苑</span>（南京町）<br /><span class="order">點：煎餃 7 顆，沾自家紅味噌醬</span>　<span class="price">¥600–800／盤</span><p>神戶餃子是沾味噌、不是醬油。平日隊伍較短，11:00–21:00（到店再確認）。</p></div></div>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-074.jpg" alt="老祥記豚まん實拍：手拿著蒸好的豬肉包" /><div><span class="dn">老祥記（ろうしょうき）</span>（南京町）<span class="fbadge queue">10:00 開門前就排</span><br /><span class="order">點：豚まん 豬肉包（最少點 3 個）</span>　<span class="price">3 個約 ¥450–750（來源以美元標示、未核實日圓價）</span><p>中華街名物肉包。加碼：長田本庄軒 南京町店 そばめし（炒麵＋飯）¥800–1,200、三宮一帶明石燒（蛋香章魚丸沾高湯，14 顆約 ¥700）、北野 Freundlieb 德式麵包（1927 年石造教堂改建，週三休）。</p></div></div>
+          <div id="dish-40" class="dish has-photo"><img class="dishphoto" src="images/img-070.jpg" alt="Steakland 實拍：切片牛排在熱鐵板上滋滋作響（師傅現煎畫面見上方大圖）" /><div><span class="dn">Steakland Kobe</span>（三宮站旁）<br /><span class="order">點：神戶牛鐵板燒午間套餐</span>　<span class="price">午餐約 ¥5,000</span><p>開放吧台、<b>不用訂位</b>，是最容易入門的神戶牛。11:00–21:00——想穩穩吃到神戶牛，先選這家。</p></div></div>
+          <div id="dish-41" class="dish has-photo"><img class="dishphoto" src="images/img-071.jpg" alt="モーリヤ鐵板燒實拍：骰子牛肉在鐵板上火焰現煎" /><div><span class="dn">モーリヤ 本店 Mouriya</span>（下山手通 2-1-17，近元町）<br /><span class="order">點：認證 A5 神戶牛鐵板燒（沙朗／菲力套餐）</span>　<span class="price">午餐 ¥13,000+、晚餐 ¥20,000+（WhereBest）</span><p>1885 年起專營神戶牛，認明銅製菊花認證標章。<b>價格有出入：</b>japan-atlas.com 寫午間套餐約 ¥6,000 起，與 WhereBest 差很多——訂位前務必上 mouriya.co.jp 確認再編預算。</p></div></div>
+          <div id="dish-42" class="dish has-photo"><img class="dishphoto" src="images/img-072.jpg" alt="森谷商店可樂餅實拍：兩顆金黃酥脆的可樂餅特寫" /><div><span class="dn">森谷商店</span>（元町商店街東端）<span class="fbadge queue">賣完為止</span><br /><span class="order">點：神戶牛可樂餅（和牛碎肉＋馬鈴薯）</span>　<span class="price">¥90／個</span><p>據說一天賣 2,000 個以上，沒座位、站在路邊趁熱吃。10:30–19:30。</p></div></div>
+          <div id="dish-43" class="dish has-photo"><img class="dishphoto" src="images/img-073.jpg" alt="元祖苑餃子實拍：一盤煎得金黃的餃子" /><div><span class="dn">餃子 元祖苑</span>（南京町）<br /><span class="order">點：煎餃 7 顆，沾自家紅味噌醬</span>　<span class="price">¥600–800／盤</span><p>神戶餃子是沾味噌、不是醬油。平日隊伍較短，11:00–21:00（到店再確認）。</p></div></div>
+          <div id="dish-44" class="dish has-photo"><img class="dishphoto" src="images/img-074.jpg" alt="老祥記豚まん實拍：手拿著蒸好的豬肉包" /><div><span class="dn">老祥記（ろうしょうき）</span>（南京町）<span class="fbadge queue">10:00 開門前就排</span><br /><span class="order">點：豚まん 豬肉包（最少點 3 個）</span>　<span class="price">3 個約 ¥450–750（來源以美元標示、未核實日圓價）</span><p>中華街名物肉包。加碼：長田本庄軒 南京町店 そばめし（炒麵＋飯）¥800–1,200、三宮一帶明石燒（蛋香章魚丸沾高湯，14 顆約 ¥700）、北野 Freundlieb 德式麵包（1927 年石造教堂改建，週三休）。</p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜心齋橋 <span style="font-size:.82rem;color:var(--ink2)">12/8（Day 7）晚餐・環球影城回程</span></h3>
           <p class="rsub">12/8 從環球影城回市區後的晚餐：不在園區吃，回心齋橋選擇多，這家是平價吃到飽。</p>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-075.jpg" alt="燒肉代表圖：和牛片與肉品在烤盤上現烤（同類燒肉店實拍，非燒肉力丸本店照片）" /><div><span class="dn">燒肉力丸 心齋橋店</span>（心齋橋筋 2-1-32 IS 大樓 4F）<br /><span class="order">點：已選和牛 90 分鐘燒肉吃到飽，126 道 ¥5,808／人（飲料放題另外加價）</span>　<span class="price">¥5,808／人（2 人 ¥11,616）</span><p>12/8 晚餐，2 人，21:30 到店，已訂位 ✅（Google 地圖訂位確認，確認信已寄出）。營業 16:00–24:00（最後點餐 23:30）。照片為同類燒肉店的代表圖，不是本店實拍。</p></div></div>
+          <div id="dish-45" class="dish has-photo"><img class="dishphoto" src="images/img-075.jpg" alt="燒肉代表圖：和牛片與肉品在烤盤上現烤（同類燒肉店實拍，非燒肉力丸本店照片）" /><div><span class="dn">燒肉力丸 心齋橋店</span>（心齋橋筋 2-1-32 IS 大樓 4F）<br /><span class="order">點：已選和牛 90 分鐘燒肉吃到飽，126 道 ¥5,808／人（飲料放題另外加價）</span>　<span class="price">¥5,808／人（2 人 ¥11,616）</span><p>12/8 晚餐，2 人，21:30 到店，已訂位 ✅（Google 地圖訂位確認，確認信已寄出）。營業 16:00–24:00（最後點餐 23:30）。照片為同類燒肉店的代表圖，不是本店實拍。</p><p class="xcoll"><a href="collections/food.html#food-76">📚 收藏貼文：燒肉力丸（同一家，含訂位紀錄）</a></p></div></div>
         </div>
 
         <div class="foodregion">
           <h3>大阪｜木津市場 <span style="font-size:.82rem;color:var(--ink2)">Day 2 早上・市場早餐</span></h3>
           <p class="rsub">批發市場、在地人的廚房，離飯店近：只做早上生意，12 月休市日是 12/2、12/6、12/9，12/3（四）有開。</p>
-          <div class="dish has-photo"><img class="dishphoto" src="images/img-076.jpg" alt="木津卸売市場入口實景：木造牌樓上寫著「木津卸売市場」，後方是市場拱廊" /><div><span style="font-weight:900;font-size:.98rem">木津卸売市場（木津市場）</span><span class="fbadge cash">多數店只收現金</span><br /><span class="order">逛：海鮮、水果、乾貨與市場小吃，邊逛邊吃早餐</span><p>大國町站 1 號出口步行約 4 分鐘（230 公尺）；最熱鬧 8:30–10:30，11 點後陸續收攤，要早到、多帶現金。價格不先寫死，到現場看攤位標價為準。這筆不編造座標、不放地圖圖釘，導航用下面的 Google Maps 搜尋連結。</p><p style="margin-top:5px"><a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%B4%A5%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4+%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">📍 在 Google Maps 搜尋「木津卸売市場」</a></p></div></div>
-        </div>
-
-        <div class="shopvisual" id="shopvisual">
-          <h3>購物實景：四個主場，先看圖再排行程</h3>
-          <p class="rsub">照片都是該商場／商店街的實際街景。點照片會滑出放大卡片看清楚；點卡片下方的連結可以直接開 Google Maps 導航。</p>
-          <div class="shopgrid">
-            <div class="shopcard">
-              <div class="sphoto"><img src="images/img-077.jpg" alt="梅田 Grand Front Osaka 實景" /><span class="realbadge">實景照片</span></div>
-              <div class="sbody"><span class="daychip">Day 2 下午</span><h4>梅田百貨群</h4><p>Grand Front、阪急、阪神、大丸、LUCUA 全部步行可達，退稅櫃台集中；買完直接上藍天大廈空中庭園看夜景。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=GRAND+FRONT+OSAKA" target="_blank" rel="noopener">📍 Grand Front 地圖</a></p></div>
-            </div>
-            <div class="shopcard">
-              <div class="sphoto"><img src="images/img-115.jpg" alt="心齋橋筋商店街入口實景" /><span class="realbadge">實景照片</span></div>
-              <div class="sbody"><span class="daychip">Day 3 下午</span><h4>心齋橋筋・美國村</h4><p>約 600 公尺有頂商店街：藥妝、服飾、潮牌一路逛到戎橋，gram 鬆餅、甲賀流章魚燒也在這條線上，逛完接道頓堀晚餐。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E9%BD%8B%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97+%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">📍 心齋橋筋地圖</a></p></div>
-            </div>
-            <div class="shopcard">
-              <div class="sphoto"><img src="images/img-079.jpg" alt="日本環球影城入口的環球地球儀地標，藍天下的園區入口廣場" /><span class="realbadge">實景照片</span></div>
-              <div class="sbody"><span class="daychip">Day 7 全天</span><h4>環球影城 USJ</h4><p>12/8 玩整天：園區裡的限定周邊和伴手禮邊玩邊買，出園旁邊就是 Universal CityWalk 可以再逛一圈；晚上回心齋橋吃燒肉力丸。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Japan" target="_blank" rel="noopener">📍 環球影城地圖</a></p></div>
-            </div>
-            <div class="shopcard">
-              <div class="sphoto"><img src="images/img-123.jpg" alt="臨空城 Rinku Premium Outlets 購物區實景" /><span class="realbadge">實景照片</span></div>
-              <div class="sbody"><span class="daychip">Day 8 下午</span><h4>臨空城 Rinku Outlets</h4><p>回程順路的最後衝刺：品牌折扣＋伴手禮一次買齊，逛完搭一站就到關西機場，不走回頭路。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Rinku+Premium+Outlets" target="_blank" rel="noopener">📍 臨空城地圖</a></p></div>
-            </div>
-          </div>
-          <p class="rsub" style="margin-top:10px">另外兩個順路點（無照片）：<b>天王寺 Q&#x27;s Mall／MIO</b>（Day 5 大阪日，Harukas 旁邊順路逛）・<b>京都車站 Porta／伊勢丹食品樓層</b>（Day 4・Day 6 晚上，伴手禮集中，後段再買生八橋）。</p>
+          <div id="dish-kizu" class="dish has-photo"><img class="dishphoto" src="images/img-076.jpg" alt="木津卸売市場入口實景：木造牌樓上寫著「木津卸売市場」，後方是市場拱廊" /><div><span style="font-weight:900;font-size:.98rem">木津卸売市場（木津市場）</span><span class="fbadge cash">多數店只收現金</span><br /><span class="order">逛：海鮮、水果、乾貨與市場小吃，邊逛邊吃早餐</span><p>大國町站 1 號出口步行約 4 分鐘（230 公尺）；最熱鬧 8:30–10:30，11 點後陸續收攤，要早到、多帶現金。價格不先寫死，到現場看攤位標價為準。這筆不編造座標、不放地圖圖釘，導航用下面的 Google Maps 搜尋連結。</p><p style="margin-top:5px"><a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%B4%A5%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4+%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">📍 在 Google Maps 搜尋「木津卸売市場」</a></p></div></div>
         </div>
 
         <div class="food-grid">
@@ -1692,7 +1764,7 @@
         </div>
       </section>
 
-      <section class="shopmapsec" id="shopmap" aria-label="平價購物分頁">
+      <section class="shopmapsec" id="shopmap" aria-label="平價購物分頁" data-views="shop all">
         <h2>平價購物：32 家店，每家有照片、有地圖</h2>
         <p class="seclead">把原本的「大阪平價買衣服清單」整份搬進來了：<b>32 家店一家一家列，全部附代表照片</b>——能找到該分店實拍的就用實拍（圖說標「本店實拍」），找不到的用同品牌／同商圈實拍代替，圖說會老實標「代表圖」與照片來源，<b>不會把別家店的照片寫成這一家</b>。下面先是一張跟美食地圖同款的<b>互動地圖</b>：32 家店都有編號圖釘，可以照地區篩選，<b>滑鼠移到店名上（手機直接點），地圖會飛過去放大，旁邊的介紹卡同步換成那一家</b>；點圖釘也會反過來標亮清單。圖釘是<b>鄰里街區級的概略位置</b>（同商圈的店會稍微錯開方便點選），真正導航請按卡片裡的 Google Maps 連結。價位都是 <b>2026 年指南的含稅約略區間，不是即時標價</b>，出發前再對一次。</p>
 
@@ -2324,7 +2396,7 @@
         <p class="seclead" style="margin-top:10px">本分頁資料來源：2026-11-18 整理的購物研究（LIVE JAPAN、Japan Nakama 美國村指南——2026-11-18 實際查核、GU／Uniqlo／MUJI／3COINS／2nd STREET／JAM／SPINNS／WEGO 官方資訊、kanko-map 比價指南、大阪觀光局 osaka-info.jp 等，2024–2026 年來源）；各店卡片有逐家標來源。照片來源逐張標在圖說裡。</p>
       </section>
 
-<section class="shopmapsec" id="umeda" aria-label="梅田購物攻略">
+<section class="shopmapsec" id="umeda" aria-label="梅田購物攻略" data-views="shop all">
 <h2>梅田購物攻略：逛爆梅田，變成梅田萬事通</h2>
 <p class="seclead">12/3（四）下午的逛法，也是整份梅田地圖參考：<b>一天逛不完一整個梅田是正常的</b>，先鎖定目標再出發，逛不完的留待下次。連通關係來自 Threads 第 4 則留言 magnuschung 的手繪梅田地圖（6,022 讚；下方示意圖即照原圖的相對位置與連通關係重繪）；樓層與品牌來自 Threads @mani_tokyo_go 2026-9-26 的日潮攻略與 2026 年 11 月的官網查核。營業時間與價格都是約略，出發前再確認。</p>
 
@@ -2774,7 +2846,34 @@
 <p class="seclead" style="margin-top:10px">資料來源：Threads @mani_tokyo_go 2026-9-26 日潮攻略、Threads 第 4 則留言 magnuschung 手繪梅田地圖與留言（6,022 讚）、Threads 第 5、6 則；商場位置與樓層為 2026 年 11 月網頁查核（LUCUA 官網、Adastria 官網店鋪一覽等）。價格與營業時間皆為約略，出發前再確認。</p>
 </section>
 
-<footer>
+<section class="shopvisualsec" aria-label="購物實景" data-views="shop all">
+        <div class="shopvisual" id="shopvisual">
+          <h3>購物實景：四個主場，先看圖再排行程</h3>
+          <p class="rsub">照片都是該商場／商店街的實際街景。點照片會滑出放大卡片看清楚；點卡片下方的連結可以直接開 Google Maps 導航。</p>
+          <div class="shopgrid">
+            <div class="shopcard">
+              <div class="sphoto"><img src="images/img-077.jpg" alt="梅田 Grand Front Osaka 實景" /><span class="realbadge">實景照片</span></div>
+              <div class="sbody"><span class="daychip">Day 2 下午</span><h4>梅田百貨群</h4><p>Grand Front、阪急、阪神、大丸、LUCUA 全部步行可達，退稅櫃台集中；買完直接上藍天大廈空中庭園看夜景。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=GRAND+FRONT+OSAKA" target="_blank" rel="noopener">📍 Grand Front 地圖</a></p></div>
+            </div>
+            <div class="shopcard">
+              <div class="sphoto"><img src="images/img-115.jpg" alt="心齋橋筋商店街入口實景" /><span class="realbadge">實景照片</span></div>
+              <div class="sbody"><span class="daychip">Day 3 下午</span><h4>心齋橋筋・美國村</h4><p>約 600 公尺有頂商店街：藥妝、服飾、潮牌一路逛到戎橋，gram 鬆餅、甲賀流章魚燒也在這條線上，逛完接道頓堀晚餐。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E9%BD%8B%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97+%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener">📍 心齋橋筋地圖</a></p></div>
+            </div>
+            <div class="shopcard">
+              <div class="sphoto"><img src="images/img-079.jpg" alt="日本環球影城入口的環球地球儀地標，藍天下的園區入口廣場" /><span class="realbadge">實景照片</span></div>
+              <div class="sbody"><span class="daychip">Day 7 全天</span><h4>環球影城 USJ</h4><p>12/8 玩整天：園區裡的限定周邊和伴手禮邊玩邊買，出園旁邊就是 Universal CityWalk 可以再逛一圈；晚上回心齋橋吃燒肉力丸。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Japan" target="_blank" rel="noopener">📍 環球影城地圖</a></p></div>
+            </div>
+            <div class="shopcard">
+              <div class="sphoto"><img src="images/img-123.jpg" alt="臨空城 Rinku Premium Outlets 購物區實景" /><span class="realbadge">實景照片</span></div>
+              <div class="sbody"><span class="daychip">Day 8 下午</span><h4>臨空城 Rinku Outlets</h4><p>回程順路的最後衝刺：品牌折扣＋伴手禮一次買齊，逛完搭一站就到關西機場，不走回頭路。</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Rinku+Premium+Outlets" target="_blank" rel="noopener">📍 臨空城地圖</a></p></div>
+            </div>
+          </div>
+          <p class="rsub" style="margin-top:10px">另外兩個順路點（無照片）：<b>天王寺 Q&#x27;s Mall／MIO</b>（Day 5 大阪日，Harukas 旁邊順路逛）・<b>京都車站 Porta／伊勢丹食品樓層</b>（Day 4・Day 6 晚上，伴手禮集中，後段再買生八橋）。</p>
+        </div>
+      </section>
+
+      <footer>
+        <p class="vfoot"><a href="#/all">📄 一頁看全部內容</a>・<a href="#/plan">🗓️ 回 8 天行程</a>・<a href="collections/">📚 收藏整理</a></p>
         <p>住宿：川House難波南-花園町／ChuanHouse Namba Minami-Hanazonocho，大阪市西成區花園南 1-10-4（花園町站約 330m、萩之茶屋站約 450m）・全程 7 晚同住；入住 16:00 後、退房 10:00 前，無前台自助入住，行李寄存免費但要事先聯絡飯店。行程為規劃版，景點開放時間、交通與楓況請於出發前再確認。</p>
       </footer>
     </div>
@@ -2831,7 +2930,23 @@
           }, 1000);
           return function(){ stopped = true; clearInterval(iv); };
         }
-        return { whenReady: whenReady, watchRendered: watchRendered };
+        // A map mounted inside a hidden page gets a 0x0 canvas and the wrong
+        // camera, so mounts wait until their container is actually on screen.
+        function whenShown(el, cb){
+          function vis(){ return el.offsetWidth > 0 && el.offsetHeight > 0; }
+          if (vis()){ cb(); return; }
+          var done = false, ro = null;
+          function check(){
+            if (done || !vis()) return;
+            done = true;
+            if (ro) ro.disconnect();
+            window.removeEventListener('viewchange', check);
+            cb();
+          }
+          if (window.ResizeObserver){ ro = new ResizeObserver(check); ro.observe(el); }
+          window.addEventListener('viewchange', check);
+        }
+        return { whenReady: whenReady, watchRendered: watchRendered, whenShown: whenShown };
       })();
       // MapCam: camera moves for the interactive maps. The library's mount handle
       // only selects pins; getMap() (added in assets/hatchmaps.js) returns the
@@ -2875,7 +2990,13 @@
           var cy = (y0 + y1) / 2;
           return { center: { lat: (2 * Math.atan(Math.exp(cy)) - Math.PI / 2) * 180 / Math.PI, lng: (b[0][0] + b[1][0]) / 2 }, zoom: Math.max(3, Math.floor(z * 4) / 4) };
         }
-        return { get: get, fly: fly, fit: fit, ensure: ensure, view: view };
+        var lastXY = '';
+        function moved(e){
+          var k = (e ? e.clientX : '') + ',' + (e ? e.clientY : '');
+          if (k === lastXY) return false;
+          lastXY = k; return true;
+        }
+        return { get: get, fly: fly, fit: fit, ensure: ensure, view: view, moved: moved };
       })();
     </script>
     <script>
@@ -2905,7 +3026,7 @@
           }
           var h = card.querySelector('h2'), b = card.querySelector('.datebadge');
           var md = b && b.firstChild ? b.firstChild.textContent.trim() : '';
-          el.href = '#d' + (i + 1);
+          el.href = '#/today';
           el.textContent = '📍 今天 ' + md + '：' + (h ? h.textContent : 'Day ' + (i + 1)) + ' →';
           el.onclick = function(){ openCard(card); };
         }
@@ -2980,7 +3101,7 @@
             rows.forEach(function(r, i){ r.classList.toggle('map-selected', i === index); });
             if (scroll && index !== null && index !== undefined && rows[index]) rows[index].scrollIntoView({block:'nearest'});
           }
-          MapBoot.whenReady(function(){
+          MapBoot.whenReady(function(){ MapBoot.whenShown(mapEl, function(){
             var m = null;
             try {
               m = MapHelpers.mountMap(mapEl, {
@@ -3004,7 +3125,7 @@
               try { if (m.destroy) m.destroy(); } catch(e){}
               showFallback();
             });
-          }, showFallback);
+          }); }, showFallback);
           // Inner Google Maps links inside a row should not also trigger pin selection scroll
           rows.forEach(function(row){
             row.querySelectorAll('a').forEach(function(a){
@@ -3170,7 +3291,7 @@
             if (!mapped.length){ showRouteFallback(); return; }
             var line = {type:'Feature', geometry:{type:'LineString', coordinates: mapped.map(function(st){ return [st.lng, st.lat]; })}, properties:{}};
             var seq = ++routeMountSeq;
-            MapBoot.whenReady(function(){
+            MapBoot.whenReady(function(){ MapBoot.whenShown(mapEl2, function(){
               if (seq !== routeMountSeq || routeDead) return;
               try {
                 var v = (routeFocus && window.MapCam) ? MapCam.view(kyotoStops(day), mapEl2) : null;
@@ -3200,7 +3321,7 @@
                   showRouteFallback();
                 });
               } catch(e){ showRouteFallback(); }
-            }, function(){ if (seq === routeMountSeq) showRouteFallback(); });
+            }); }, function(){ if (seq === routeMountSeq) showRouteFallback(); });
           }
           function renderDay(idx){
             stopPlay();
@@ -3320,6 +3441,7 @@
             if (diff >= 0 && diff < DAYS.length) startDay = diff;
           })();
           renderDay(startDay);
+          window.RouteMap = { show: function(i){ if (i !== curDay && DAYS[i]) renderDay(i); } };
         })();
 
         // Packing checklist progress, remembered on this device (localStorage)
@@ -3629,7 +3751,7 @@
         var mapEl = document.getElementById('foodmap-el');
         var listEl = document.getElementById('fmlist');
         if (!mapEl || !listEl || !window.MapHelpers) return;
-        var SPOTS = [{"n": "美津の Mizuno", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "山芋燒大阪燒", "price": "¥1,580–1,780", "img": "images/img-025.jpg", "alt": "美津の大阪燒實拍", "lat": 34.66839, "lng": 135.50321, "q": "美津の 道頓堀", "note": "1945 年創業、米其林必比登，麵糊鬆軟像舒芙蕾；週末排很久。"}, {"n": "章魚燒 わなか 千日前本店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "8 顆章魚燒", "price": "約 ¥650／8 顆", "img": "images/img-026.jpg", "alt": "わなか章魚燒實拍", "lat": 34.66522, "lng": 135.50336, "q": "たこ焼道楽 わなか 千日前本店", "note": "連續多年入選米其林指南，外脆內 creamy。"}, {"n": "道頓堀 くくる Kukuru", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "大章魚章魚燒 8 顆", "price": "¥800–1,040／8 顆", "img": "images/img-027.jpg", "alt": "くくる章魚燒實拍", "lat": 34.66879, "lng": 135.50096, "q": "たこ家道頓堀くくる 本店", "note": "巨型章魚招牌，章魚明顯比別家大；排約 15 分鐘但流動快。"}, {"n": "金龍拉麵 道頓堀店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "豚骨拉麵", "price": "¥900 或 ¥1,200", "img": "images/img-028.jpg", "alt": "金龍拉麵實拍", "lat": 34.66867, "lng": 135.50305, "q": "金龍ラーメン 道頓堀店", "note": "24 小時營業、龍招牌；食券機刷卡不穩，帶現金。"}, {"n": "ぼてぢゅう 總本店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "摩登燒＋蔥燒", "price": "約 ¥2,000–3,500／人", "img": "images/img-029.jpg", "alt": "ぼてぢゅう摩登燒實拍", "lat": 34.66883, "lng": 135.50176, "q": "ぼてぢゅう総本店 道頓堀", "note": "鐵板料理全餐型，18:00 前到比較不用等。"}, {"n": "道頓堀今井・かに道樂", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "今井烏龍麵／蟹套餐", "price": "未核實", "img": "images/img-030.jpg", "alt": "かに道樂蟹料理實拍", "lat": 34.6688, "lng": 135.50149, "q": "かに道楽 道頓堀本店 大阪市中央区道頓堀1-6-18", "note": "巨蟹招牌是道頓堀地標；今井的烏龍麵就在附近，兩家都被指南反覆提到。"}, {"n": "お好み焼き Omoni", "area": "大阪｜心齋橋", "day": "Day 3", "order": "鬆軟大阪燒", "price": "約 ¥1,200–1,800", "img": "images/img-032.jpg", "alt": "Omoni 大阪燒實拍", "lat": 34.66956, "lng": 135.50189, "q": "お好み焼き おもに 心斎橋", "note": "商店街上的鬆軟濕潤大阪燒，購物中途最順。"}, {"n": "甲賀流 本店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "章魚燒", "price": "約 ¥600–800", "img": "images/img-033.jpg", "alt": "甲賀流章魚燒實拍", "lat": 34.67224, "lng": 135.49776, "q": "甲賀流 アメリカ村", "note": "美國村一帶，米其林認可的章魚燒店。"}, {"n": "gram 心齋橋本店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "Premium Pancakes 厚鬆餅", "price": "約 ¥1,000–1,500", "img": "images/img-034.jpg", "alt": "gram 厚鬆餅實拍", "lat": 34.67267, "lng": 135.50149, "q": "gram 心斎橋本店", "note": "雲朵感舒芙蕾鬆餅，Instagram 爆紅，尖峰要排隊。"}, {"n": "298 心齋橋", "area": "大阪｜心齋橋", "day": "Day 3", "order": "燒肉吃到飽午間套餐", "price": "¥1,100 起", "img": "images/img-075.jpg", "alt": "298 燒肉實拍", "lat": 34.67444, "lng": 135.50193, "q": "298 心斎橋 焼肉", "note": "號稱全市最便宜吃到飽燒肉，價格到店再確認。"}, {"n": "串炸達摩 心齋橋店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "串炸＋どて焼き", "price": "¥1,500–2,500／人", "img": "images/img-036.jpg", "alt": "串炸達摩心齋橋店實拍", "lat": 34.67204, "lng": 135.50141, "q": "串カツだるま 心斎橋店", "note": "1929 年起源的老牌串炸，醬汁禁止二度沾。"}, {"n": "お好み焼き きじ 本店", "area": "大阪｜梅田", "day": "Day 2", "order": "摩登燒", "price": "¥1,000", "img": "images/img-038.jpg", "alt": "きじ大阪燒實拍", "lat": 34.70349, "lng": 135.4978, "q": "お好み焼 きじ 本店 新梅田食道街", "note": "米其林必比登、只有 20 席，只收現金、週日休。"}, {"n": "人類みな麺類 Premium", "area": "大阪｜梅田", "day": "Day 2", "order": "特製沾麵／雞白湯拉麵", "price": "約 ¥1,000–1,999", "img": "images/img-039.jpg", "alt": "人類みな麺類實拍", "lat": 34.70289, "lng": 135.49532, "q": "人類みな麺類 Premium LUCUA", "note": "LUCUA B2 的人氣拉麵，避開 12–13 點尖峰。"}, {"n": "函館 函太郎", "area": "大阪｜梅田", "day": "Day 2", "order": "迴轉壽司・北海道季節魚", "price": "約 ¥2,000–3,500／人", "img": "images/img-040.jpg", "alt": "函太郎迴轉壽司實拍", "lat": 34.7042, "lng": 135.49436, "q": "函太郎 GRAND FRONT 大阪", "note": "Grand Front 南館 7F，現點現握，一個人也輕鬆。"}, {"n": "壽喜燒 藤尾", "area": "大阪｜梅田", "day": "Day 2", "order": "一人份關西壽喜燒", "price": "約 ¥2,000–4,000／人", "img": "images/img-041.jpg", "alt": "藤尾壽喜燒實拍", "lat": 34.70459, "lng": 135.49819, "q": "すき焼き 藤尾 阪急三番街", "note": "一人一鍋，獨旅或兩人都好點。"}, {"n": "あべの たこやき やまちゃん", "area": "大阪｜梅田", "day": "Day 2", "order": "章魚燒＋とんぺい燒", "price": "約 ¥600–900", "img": "images/img-042.jpg", "alt": "やまちゃん章魚燒實拍", "lat": 34.70377, "lng": 135.50007, "q": "やまちゃん HEP FIVE", "note": "HEP FIVE 1F，高湯麵糊、外脆內軟。"}, {"n": "串炸達摩 新世界總本店", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "新世界套餐 9 串＋どて焼き", "price": "套餐 ¥1,600", "img": "images/img-044.jpg", "alt": "串炸達摩總本店實拍", "lat": 34.65157, "lng": 135.5062, "q": "串カツだるま 新世界総本店", "note": "1929 年串炸發源地，尖峰等 20–60 分，帶現金最保險。"}, {"n": "八重勝", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "牛肉串・虎蝦・どて焼き", "price": "¥1,000–2,500", "img": "images/img-045.jpg", "alt": "八重勝串炸實拍", "lat": 34.6497, "lng": 135.50602, "q": "八重勝 新世界", "note": "Jan Jan 橫丁在地人最愛，只收現金、週四休，新世界最長隊伍。"}, {"n": "てんぐ Tengu", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "牛かつ・どて焼き", "price": "約 ¥1,000–2,000", "img": "images/img-046.jpg", "alt": "てんぐどて焼き實拍", "lat": 34.64979, "lng": 135.50605, "q": "てんぐ 新世界 串かつ", "note": "八重勝對面，昭和風馬蹄形吧台，串比別家大；週一休。"}, {"n": "串かつ 近江屋", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "特選拼盤 10 串", "price": "¥1,800", "img": "images/img-047.jpg", "alt": "近江屋串炸實拍", "lat": 34.65191, "lng": 135.50629, "q": "串かつ 近江屋 本店", "note": "頂樓露台正對通天閣，晚上氣氛好。"}, {"n": "ザ・コナモン・バル・利休 Rikyu", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "大阪燒＋章魚燒", "price": "約 ¥1,500–3,000", "img": "images/img-048.jpg", "alt": "利休大阪燒實拍", "lat": 34.6855, "lng": 135.52661, "q": "ザ・コナモン・バル・利休 ミライザ大阪城", "note": "Miraiza 大阪城 1F，配城景最適合拍照的一站。"}, {"n": "JO-TERRACE OSAKA／千房", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "鐵板大阪燒", "price": "約 ¥1,500–2,500", "img": "images/img-049.jpg", "alt": "千房大阪燒實拍", "lat": 34.68894, "lng": 135.53239, "q": "JO-TERRACE OSAKA 千房", "note": "公園旁河畔餐飲區，選擇多、不繞路。"}, {"n": "ゑんどう壽司 京橋店", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "捏壽司", "price": "約 ¥2,000–4,000", "img": "images/img-050.jpg", "alt": "ゑんどう壽司實拍", "lat": 34.6975, "lng": 135.53292, "q": "ゑんどう 京橋店", "note": "京阪 Mall，在地人喜歡的壽司，飯輕握、魚貨新鮮。"}, {"n": "得正烏龍麵／守破離 Shuhari", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "咖哩烏龍／手工蕎麥麵", "price": "約 ¥1,000–2,500", "img": "images/img-051.jpg", "alt": "得正咖哩烏龍實拍", "lat": 34.68124, "lng": 135.51388, "q": "得正 農人橋本店", "note": "往梅田路上順路的兩個選擇，守破離（手打蕎麥）離谷町四丁目站 3 分鐘。"}, {"n": "奧丹 清水 Okutan", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "湯豆腐套餐", "price": "約 ¥4,000–5,000", "img": "images/img-052.jpg", "alt": "奧丹湯豆腐實拍", "lat": 34.99798, "lng": 135.78078, "q": "奥丹 清水 京都", "note": "榻榻米房裡的經典京都豆腐，12 月正是季節。Day 6 計畫待確認：10:30–10:45 排第一輪只有約 07:30 前出飯店、09:00 前到清水寺才趕得上，否則到奧丹已約 11:30，只能到店後排隊；先電話 075-525-2051 確認；雨備ひいらぎ亭。"}, {"n": "かね正 Kaneshō", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "きんし丼（鰻魚蛋絲丼）", "price": "約 ¥2,000–3,000", "img": "images/img-053.jpg", "alt": "かね正鰻魚飯實拍", "lat": 35.00461, "lng": 135.77275, "q": "かね正 祇園", "note": "花見小路小店，比正式鰻魚店便宜。週日公休，但 Day 6 是週一——かね正是這天晚餐鰻魚四選一的候選之一，見訂位區晚餐卡。"}, {"n": "祇園 たんと Tanto", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "大阪燒・蔥燒・炒麵", "price": "約 ¥1,500–3,000", "img": "images/img-054.jpg", "alt": "祇園たんと蔥燒實拍", "lat": 35.00553, "lng": 135.77453, "q": "祇園 たんと", "note": "祇園白川巽橋一帶，輕鬆的鐵板晚餐，晚餐時段常排隊。"}, {"n": "祇園辻利 本店", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "抹茶冰淇淋・抹茶聖代", "price": "約 ¥500–1,500", "img": "images/img-055.jpg", "alt": "祇園辻利抹茶聖代實拍", "lat": 35.00366, "lng": 135.77448, "q": "祇園辻利 本店", "note": "老牌宇治抹茶，逛祇園中途的甜點休息點。"}, {"n": "二年坂・三年坂邊走邊吃", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "抹茶糰子・わらび餅・生八橋", "price": "糰子 5 串 ¥650 起", "img": "images/img-056.jpg", "alt": "二年坂糰子實拍", "lat": 34.9986, "lng": 135.78082, "q": "二年坂 京都", "note": "多數店晚上就關，白天邊逛邊吃；生八橋旅程後段再買。"}, {"n": "嵐山 よしむら", "area": "京都｜嵐山", "day": "Day 4", "order": "渡月膳蕎麥套餐", "price": "套餐 ¥2,300", "img": "images/img-058.jpg", "alt": "よしむら蕎麥麵套餐實拍", "lat": 35.01361, "lng": 135.67723, "q": "嵐山 よしむら", "note": "渡月橋旁石臼手工蕎麥，2 樓看河景；避開 12–13 點。"}, {"n": "湯豆腐 嵯峨野", "area": "京都｜嵐山", "day": "Day 4", "order": "湯豆腐套餐", "price": "約 ¥4,400", "img": "images/img-059.jpg", "alt": "湯豆腐嵯峨野實拍", "lat": 35.01444, "lng": 135.67447, "q": "湯豆腐 嵯峨野 嵐山", "note": "手工豆腐＋嵯峨野地下水，御膳提前 2 天訂。Day 4 午餐候選之一（待選）。"}, {"n": "天龍寺 篩月 Shigetsu", "area": "京都｜嵐山", "day": "Day 4", "order": "精進料理一汁五菜", "price": "¥3,300 起", "img": "images/img-060.jpg", "alt": "篩月精進料理實拍", "lat": 35.01521, "lng": 135.67358, "q": "篩月 天龍寺", "note": "米其林收錄的寺院餐廳，只有 11:00–14:00，週四休。Day 4 午餐候選之一（待選）。"}, {"n": "うなぎや 廣川", "area": "京都｜嵐山", "day": "Day 4", "order": "うな重炭烤鰻魚飯", "price": "¥3,900", "img": "images/img-061.jpg", "alt": "廣川うな重實拍", "lat": 35.01696, "lng": 135.67724, "q": "うなぎ屋 廣川 嵐山", "note": "活鰻現殺炭烤，至少提前 1 個月訂；週一休，但嵐山日是週六，不影響。"}, {"n": "中村屋 總本店", "area": "京都｜嵐山", "day": "Day 4", "order": "現炸可樂餅", "price": "¥80–150／個", "img": "images/img-062.jpg", "alt": "中村屋可樂餅實拍", "lat": 35.01634, "lng": 135.67989, "q": "中村屋総本店 嵐山", "note": "渡月橋商店街，邊走邊吃代表，只能外帶、常排隊。"}, {"n": "京都拉麵小路", "area": "京都｜京都車站", "day": "Day 4・6", "order": "10 家地方拉麵任選", "price": "約 ¥1,000／碗", "img": "images/img-064.jpg", "alt": "拉麵小路拉麵實拍", "lat": 34.98572, "lng": 135.758, "q": "京都拉ーメン小路", "note": "車站大樓 10F，兩個人意見不同時最方便。"}, {"n": "本家 第一旭 たかばし本店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "拉麵／特製拉麵", "price": "¥980–1,230", "img": "images/img-065.jpg", "alt": "第一旭拉麵實拍", "lat": 34.9867, "lng": 135.7625, "q": "第一旭 たかばし本店", "note": "車站步行 4 分，6:00–01:00，週四休。"}, {"n": "新福菜館 本店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "中華蕎麥＋炒飯", "price": "約 ¥950–1,550", "img": "images/img-066.jpg", "alt": "新福菜館黑拉麵實拍", "lat": 34.98675, "lng": 135.7625, "q": "新福菜館 本店 京都", "note": "1938 年路邊攤起家，只收現金，週三與不定期休。"}, {"n": "かつくら Katsukura", "area": "京都｜京都車站", "day": "Day 4・6", "order": "炸豬排套餐", "price": "約 ¥1,500–2,500", "img": "images/img-067.jpg", "alt": "かつくら炸豬排實拍", "lat": 34.98569, "lng": 135.75751, "q": "かつくら 京都ポルタ", "note": "Porta 11F，自己磨芝麻、配麥飯。"}, {"n": "中村藤吉 京都車站店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "抹茶聖代", "price": "約 ¥1,200–1,800", "img": "images/img-068.jpg", "alt": "中村藤吉抹茶聖代實拍", "lat": 34.98512, "lng": 135.75801, "q": "中村藤吉 京都駅店", "note": "宇治老茶屋，買伴手禮順路休息。"}, {"n": "Steakland Kobe", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "神戶牛鐵板燒午間套餐", "price": "午餐約 ¥5,000", "img": "images/img-070.jpg", "alt": "Steakland 牛排實拍", "lat": 34.693, "lng": 135.19174, "q": "ステーキランド 神戸館", "note": "三宮站旁，不用訂位，最容易入門的神戶牛。"}, {"n": "モーリヤ 本店 Mouriya", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "A5 神戶牛鐵板燒", "price": "午餐 ¥13,000+", "img": "images/img-071.jpg", "alt": "モーリヤ鐵板燒實拍", "lat": 34.69312, "lng": 135.19117, "q": "モーリヤ 本店 神戸", "note": "1885 年起專營神戶牛，強烈建議訂位，價格訂位前再確認。"}, {"n": "森谷商店", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "神戶牛可樂餅", "price": "¥90／個", "img": "images/img-072.jpg", "alt": "森谷商店可樂餅實拍", "lat": 34.68919, "lng": 135.18939, "q": "森谷商店 元町", "note": "元町商店街東端，賣完為止，站在路邊趁熱吃。"}, {"n": "餃子 元祖苑", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "煎餃 7 顆沾味噌醬", "price": "¥600–800／盤", "img": "images/img-073.jpg", "alt": "元祖苑餃子實拍", "lat": 34.68788, "lng": 135.18767, "q": "元祖苑 南京町 神戸", "note": "神戶餃子沾味噌、不是醬油，平日隊伍較短。"}, {"n": "老祥記", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "豚まん豬肉包", "price": "3 個約 ¥450–750", "img": "images/img-074.jpg", "alt": "老祥記豚まん實拍", "lat": 34.68819, "lng": 135.18798, "q": "老祥記 南京町", "note": "南京町名物肉包，10:00 開門前就排隊。"}, {"n": "燒肉力丸 心齋橋店", "area": "大阪｜心齋橋", "day": "Day 7", "order": "和牛燒肉吃到飽 90 分鐘（126 道）", "price": "¥5,808／人・2 人 ¥11,616", "img": "images/img-075.jpg", "alt": "燒肉代表圖：肉片在烤盤上現烤（同類燒肉店實拍，非力丸本店）", "lat": 34.671836, "lng": 135.502223, "q": "焼肉力丸 心斎橋店 大阪市中央区心斎橋筋2-1-32", "note": "12/8 晚餐（2 人），21:30 到店，已訂位 ✅（Google 地圖訂位確認，確認信已寄出）：心齋橋筋 2-1-32 IS 大樓 4F，16:00–24:00（最後點餐 23:30）。已選和牛 90 分鐘吃到飽 ¥5,808／人（2 人 ¥11,616，126 道），飲料放題另加價。照片是同類燒肉店的代表圖，非本店實拍。"}];
+        var SPOTS = window.FOOD_SPOTS = [{"n": "美津の Mizuno", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "山芋燒大阪燒", "price": "¥1,580–1,780", "img": "images/img-025.jpg", "alt": "美津の大阪燒實拍", "lat": 34.66839, "lng": 135.50321, "q": "美津の 道頓堀", "note": "1945 年創業、米其林必比登，麵糊鬆軟像舒芙蕾；週末排很久。"}, {"n": "章魚燒 わなか 千日前本店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "8 顆章魚燒", "price": "約 ¥650／8 顆", "img": "images/img-026.jpg", "alt": "わなか章魚燒實拍", "lat": 34.66522, "lng": 135.50336, "q": "たこ焼道楽 わなか 千日前本店", "note": "連續多年入選米其林指南，外脆內 creamy。"}, {"n": "道頓堀 くくる Kukuru", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "大章魚章魚燒 8 顆", "price": "¥800–1,040／8 顆", "img": "images/img-027.jpg", "alt": "くくる章魚燒實拍", "lat": 34.66879, "lng": 135.50096, "q": "たこ家道頓堀くくる 本店", "note": "巨型章魚招牌，章魚明顯比別家大；排約 15 分鐘但流動快。"}, {"n": "金龍拉麵 道頓堀店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "豚骨拉麵", "price": "¥900 或 ¥1,200", "img": "images/img-028.jpg", "alt": "金龍拉麵實拍", "lat": 34.66867, "lng": 135.50305, "q": "金龍ラーメン 道頓堀店", "note": "24 小時營業、龍招牌；食券機刷卡不穩，帶現金。"}, {"n": "ぼてぢゅう 總本店", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "摩登燒＋蔥燒", "price": "約 ¥2,000–3,500／人", "img": "images/img-029.jpg", "alt": "ぼてぢゅう摩登燒實拍", "lat": 34.66883, "lng": 135.50176, "q": "ぼてぢゅう総本店 道頓堀", "note": "鐵板料理全餐型，18:00 前到比較不用等。"}, {"n": "道頓堀今井・かに道樂", "area": "大阪｜難波・道頓堀", "day": "Day 3", "order": "今井烏龍麵／蟹套餐", "price": "未核實", "img": "images/img-030.jpg", "alt": "かに道樂蟹料理實拍", "lat": 34.6688, "lng": 135.50149, "q": "かに道楽 道頓堀本店 大阪市中央区道頓堀1-6-18", "note": "巨蟹招牌是道頓堀地標；今井的烏龍麵就在附近，兩家都被指南反覆提到。"}, {"n": "お好み焼き Omoni", "area": "大阪｜心齋橋", "day": "Day 3", "order": "鬆軟大阪燒", "price": "約 ¥1,200–1,800", "img": "images/img-032.jpg", "alt": "Omoni 大阪燒實拍", "lat": 34.66956, "lng": 135.50189, "q": "お好み焼き おもに 心斎橋", "note": "商店街上的鬆軟濕潤大阪燒，購物中途最順。"}, {"n": "甲賀流 本店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "章魚燒", "price": "約 ¥600–800", "img": "images/img-033.jpg", "alt": "甲賀流章魚燒實拍", "lat": 34.67224, "lng": 135.49776, "q": "甲賀流 アメリカ村", "note": "美國村一帶，米其林認可的章魚燒店。"}, {"n": "gram 心齋橋本店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "Premium Pancakes 厚鬆餅", "price": "約 ¥1,000–1,500", "img": "images/img-034.jpg", "alt": "gram 厚鬆餅實拍", "lat": 34.67267, "lng": 135.50149, "q": "gram 心斎橋本店", "note": "雲朵感舒芙蕾鬆餅，Instagram 爆紅，尖峰要排隊。"}, {"n": "298 心齋橋", "area": "大阪｜心齋橋", "day": "Day 3", "order": "燒肉吃到飽午間套餐", "price": "¥1,100 起", "img": "images/img-075.jpg", "alt": "298 燒肉實拍", "lat": 34.67444, "lng": 135.50193, "q": "298 心斎橋 焼肉", "note": "號稱全市最便宜吃到飽燒肉，價格到店再確認。"}, {"n": "串炸達摩 心齋橋店", "area": "大阪｜心齋橋", "day": "Day 3", "order": "串炸＋どて焼き", "price": "¥1,500–2,500／人", "img": "images/img-036.jpg", "alt": "串炸達摩心齋橋店實拍", "lat": 34.67204, "lng": 135.50141, "q": "串カツだるま 心斎橋店", "note": "1929 年起源的老牌串炸，醬汁禁止二度沾。"}, {"n": "お好み焼き きじ 本店", "area": "大阪｜梅田", "day": "Day 2", "order": "摩登燒", "price": "¥1,000", "img": "images/img-038.jpg", "alt": "きじ大阪燒實拍", "lat": 34.70349, "lng": 135.4978, "q": "お好み焼 きじ 本店 新梅田食道街", "note": "米其林必比登、只有 20 席，只收現金、週日休。"}, {"n": "人類みな麺類 Premium", "area": "大阪｜梅田", "day": "Day 2", "order": "特製沾麵／雞白湯拉麵", "price": "約 ¥1,000–1,999", "img": "images/img-039.jpg", "alt": "人類みな麺類實拍", "lat": 34.70289, "lng": 135.49532, "q": "人類みな麺類 Premium LUCUA", "note": "LUCUA B2 的人氣拉麵，避開 12–13 點尖峰。"}, {"n": "函館 函太郎", "area": "大阪｜梅田", "day": "Day 2", "order": "迴轉壽司・北海道季節魚", "price": "約 ¥2,000–3,500／人", "img": "images/img-040.jpg", "alt": "函太郎迴轉壽司實拍", "lat": 34.7042, "lng": 135.49436, "q": "函太郎 GRAND FRONT 大阪", "note": "Grand Front 南館 7F，現點現握，一個人也輕鬆。"}, {"n": "壽喜燒 藤尾", "area": "大阪｜梅田", "day": "Day 2", "order": "一人份關西壽喜燒", "price": "約 ¥2,000–4,000／人", "img": "images/img-041.jpg", "alt": "藤尾壽喜燒實拍", "lat": 34.70459, "lng": 135.49819, "q": "すき焼き 藤尾 阪急三番街", "note": "一人一鍋，獨旅或兩人都好點。"}, {"n": "あべの たこやき やまちゃん", "area": "大阪｜梅田", "day": "Day 2", "order": "章魚燒＋とんぺい燒", "price": "約 ¥600–900", "img": "images/img-042.jpg", "alt": "やまちゃん章魚燒實拍", "lat": 34.70377, "lng": 135.50007, "q": "やまちゃん HEP FIVE", "note": "HEP FIVE 1F，高湯麵糊、外脆內軟。"}, {"n": "串炸達摩 新世界總本店", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "新世界套餐 9 串＋どて焼き", "price": "套餐 ¥1,600", "img": "images/img-044.jpg", "alt": "串炸達摩總本店實拍", "lat": 34.65157, "lng": 135.5062, "q": "串カツだるま 新世界総本店", "note": "1929 年串炸發源地，尖峰等 20–60 分，帶現金最保險。"}, {"n": "八重勝", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "牛肉串・虎蝦・どて焼き", "price": "¥1,000–2,500", "img": "images/img-045.jpg", "alt": "八重勝串炸實拍", "lat": 34.6497, "lng": 135.50602, "q": "八重勝 新世界", "note": "Jan Jan 橫丁在地人最愛，只收現金、週四休，新世界最長隊伍。"}, {"n": "てんぐ Tengu", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "牛かつ・どて焼き", "price": "約 ¥1,000–2,000", "img": "images/img-046.jpg", "alt": "てんぐどて焼き實拍", "lat": 34.64979, "lng": 135.50605, "q": "てんぐ 新世界 串かつ", "note": "八重勝對面，昭和風馬蹄形吧台，串比別家大；週一休。"}, {"n": "串かつ 近江屋", "area": "大阪｜天王寺・新世界", "day": "Day 1・5", "order": "特選拼盤 10 串", "price": "¥1,800", "img": "images/img-047.jpg", "alt": "近江屋串炸實拍", "lat": 34.65191, "lng": 135.50629, "q": "串かつ 近江屋 本店", "note": "頂樓露台正對通天閣，晚上氣氛好。"}, {"n": "ザ・コナモン・バル・利休 Rikyu", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "大阪燒＋章魚燒", "price": "約 ¥1,500–3,000", "img": "images/img-048.jpg", "alt": "利休大阪燒實拍", "lat": 34.6855, "lng": 135.52661, "q": "ザ・コナモン・バル・利休 ミライザ大阪城", "note": "Miraiza 大阪城 1F，配城景最適合拍照的一站。"}, {"n": "JO-TERRACE OSAKA／千房", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "鐵板大阪燒", "price": "約 ¥1,500–2,500", "img": "images/img-049.jpg", "alt": "千房大阪燒實拍", "lat": 34.68894, "lng": 135.53239, "q": "JO-TERRACE OSAKA 千房", "note": "公園旁河畔餐飲區，選擇多、不繞路。"}, {"n": "ゑんどう壽司 京橋店", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "捏壽司", "price": "約 ¥2,000–4,000", "img": "images/img-050.jpg", "alt": "ゑんどう壽司實拍", "lat": 34.6975, "lng": 135.53292, "q": "ゑんどう 京橋店", "note": "京阪 Mall，在地人喜歡的壽司，飯輕握、魚貨新鮮。"}, {"n": "得正烏龍麵／守破離 Shuhari", "area": "大阪｜大阪城周邊", "day": "Day 5・8", "order": "咖哩烏龍／手工蕎麥麵", "price": "約 ¥1,000–2,500", "img": "images/img-051.jpg", "alt": "得正咖哩烏龍實拍", "lat": 34.68124, "lng": 135.51388, "q": "得正 農人橋本店", "note": "往梅田路上順路的兩個選擇，守破離（手打蕎麥）離谷町四丁目站 3 分鐘。"}, {"n": "奧丹 清水 Okutan", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "湯豆腐套餐", "price": "約 ¥4,000–5,000", "img": "images/img-052.jpg", "alt": "奧丹湯豆腐實拍", "lat": 34.99798, "lng": 135.78078, "q": "奥丹 清水 京都", "note": "榻榻米房裡的經典京都豆腐，12 月正是季節。Day 6 計畫待確認：10:30–10:45 排第一輪只有約 07:30 前出飯店、09:00 前到清水寺才趕得上，否則到奧丹已約 11:30，只能到店後排隊；先電話 075-525-2051 確認；雨備ひいらぎ亭。"}, {"n": "かね正 Kaneshō", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "きんし丼（鰻魚蛋絲丼）", "price": "約 ¥2,000–3,000", "img": "images/img-053.jpg", "alt": "かね正鰻魚飯實拍", "lat": 35.00461, "lng": 135.77275, "q": "かね正 祇園", "note": "花見小路小店，比正式鰻魚店便宜。週日公休，但 Day 6 是週一——かね正是這天晚餐鰻魚四選一的候選之一，見訂位區晚餐卡。"}, {"n": "祇園 たんと Tanto", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "大阪燒・蔥燒・炒麵", "price": "約 ¥1,500–3,000", "img": "images/img-054.jpg", "alt": "祇園たんと蔥燒實拍", "lat": 35.00553, "lng": 135.77453, "q": "祇園 たんと", "note": "祇園白川巽橋一帶，輕鬆的鐵板晚餐，晚餐時段常排隊。"}, {"n": "祇園辻利 本店", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "抹茶冰淇淋・抹茶聖代", "price": "約 ¥500–1,500", "img": "images/img-055.jpg", "alt": "祇園辻利抹茶聖代實拍", "lat": 35.00366, "lng": 135.77448, "q": "祇園辻利 本店", "note": "老牌宇治抹茶，逛祇園中途的甜點休息點。"}, {"n": "二年坂・三年坂邊走邊吃", "area": "京都｜祇園・清水寺", "day": "Day 6", "order": "抹茶糰子・わらび餅・生八橋", "price": "糰子 5 串 ¥650 起", "img": "images/img-056.jpg", "alt": "二年坂糰子實拍", "lat": 34.9986, "lng": 135.78082, "q": "二年坂 京都", "note": "多數店晚上就關，白天邊逛邊吃；生八橋旅程後段再買。"}, {"n": "嵐山 よしむら", "area": "京都｜嵐山", "day": "Day 4", "order": "渡月膳蕎麥套餐", "price": "套餐 ¥2,300", "img": "images/img-058.jpg", "alt": "よしむら蕎麥麵套餐實拍", "lat": 35.01361, "lng": 135.67723, "q": "嵐山 よしむら", "note": "渡月橋旁石臼手工蕎麥，2 樓看河景；避開 12–13 點。"}, {"n": "湯豆腐 嵯峨野", "area": "京都｜嵐山", "day": "Day 4", "order": "湯豆腐套餐", "price": "約 ¥4,400", "img": "images/img-059.jpg", "alt": "湯豆腐嵯峨野實拍", "lat": 35.01444, "lng": 135.67447, "q": "湯豆腐 嵯峨野 嵐山", "note": "手工豆腐＋嵯峨野地下水，御膳提前 2 天訂。Day 4 午餐候選之一（待選）。"}, {"n": "天龍寺 篩月 Shigetsu", "area": "京都｜嵐山", "day": "Day 4", "order": "精進料理一汁五菜", "price": "¥3,300 起", "img": "images/img-060.jpg", "alt": "篩月精進料理實拍", "lat": 35.01521, "lng": 135.67358, "q": "篩月 天龍寺", "note": "米其林收錄的寺院餐廳，只有 11:00–14:00，週四休。Day 4 午餐候選之一（待選）。"}, {"n": "うなぎや 廣川", "area": "京都｜嵐山", "day": "Day 4", "order": "うな重炭烤鰻魚飯", "price": "¥3,900", "img": "images/img-061.jpg", "alt": "廣川うな重實拍", "lat": 35.01696, "lng": 135.67724, "q": "うなぎ屋 廣川 嵐山", "note": "活鰻現殺炭烤，至少提前 1 個月訂；週一休，但嵐山日是週六，不影響。"}, {"n": "中村屋 總本店", "area": "京都｜嵐山", "day": "Day 4", "order": "現炸可樂餅", "price": "¥80–150／個", "img": "images/img-062.jpg", "alt": "中村屋可樂餅實拍", "lat": 35.01634, "lng": 135.67989, "q": "中村屋総本店 嵐山", "note": "渡月橋商店街，邊走邊吃代表，只能外帶、常排隊。"}, {"n": "京都拉麵小路", "area": "京都｜京都車站", "day": "Day 4・6", "order": "10 家地方拉麵任選", "price": "約 ¥1,000／碗", "img": "images/img-064.jpg", "alt": "拉麵小路拉麵實拍", "lat": 34.98572, "lng": 135.758, "q": "京都拉ーメン小路", "note": "車站大樓 10F，兩個人意見不同時最方便。"}, {"n": "本家 第一旭 たかばし本店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "拉麵／特製拉麵", "price": "¥980–1,230", "img": "images/img-065.jpg", "alt": "第一旭拉麵實拍", "lat": 34.9867, "lng": 135.7625, "q": "第一旭 たかばし本店", "note": "車站步行 4 分，6:00–01:00，週四休。"}, {"n": "新福菜館 本店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "中華蕎麥＋炒飯", "price": "約 ¥950–1,550", "img": "images/img-066.jpg", "alt": "新福菜館黑拉麵實拍", "lat": 34.98675, "lng": 135.7625, "q": "新福菜館 本店 京都", "note": "1938 年路邊攤起家，只收現金，週三與不定期休。"}, {"n": "かつくら Katsukura", "area": "京都｜京都車站", "day": "Day 4・6", "order": "炸豬排套餐", "price": "約 ¥1,500–2,500", "img": "images/img-067.jpg", "alt": "かつくら炸豬排實拍", "lat": 34.98569, "lng": 135.75751, "q": "かつくら 京都ポルタ", "note": "Porta 11F，自己磨芝麻、配麥飯。"}, {"n": "中村藤吉 京都車站店", "area": "京都｜京都車站", "day": "Day 4・6", "order": "抹茶聖代", "price": "約 ¥1,200–1,800", "img": "images/img-068.jpg", "alt": "中村藤吉抹茶聖代實拍", "lat": 34.98512, "lng": 135.75801, "q": "中村藤吉 京都駅店", "note": "宇治老茶屋，買伴手禮順路休息。"}, {"n": "Steakland Kobe", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "神戶牛鐵板燒午間套餐", "price": "午餐約 ¥5,000", "img": "images/img-070.jpg", "alt": "Steakland 牛排實拍", "lat": 34.693, "lng": 135.19174, "q": "ステーキランド 神戸館", "note": "三宮站旁，不用訂位，最容易入門的神戶牛。"}, {"n": "モーリヤ 本店 Mouriya", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "A5 神戶牛鐵板燒", "price": "午餐 ¥13,000+", "img": "images/img-071.jpg", "alt": "モーリヤ鐵板燒實拍", "lat": 34.69312, "lng": 135.19117, "q": "モーリヤ 本店 神戸", "note": "1885 年起專營神戶牛，強烈建議訂位，價格訂位前再確認。"}, {"n": "森谷商店", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "神戶牛可樂餅", "price": "¥90／個", "img": "images/img-072.jpg", "alt": "森谷商店可樂餅實拍", "lat": 34.68919, "lng": 135.18939, "q": "森谷商店 元町", "note": "元町商店街東端，賣完為止，站在路邊趁熱吃。"}, {"n": "餃子 元祖苑", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "煎餃 7 顆沾味噌醬", "price": "¥600–800／盤", "img": "images/img-073.jpg", "alt": "元祖苑餃子實拍", "lat": 34.68788, "lng": 135.18767, "q": "元祖苑 南京町 神戸", "note": "神戶餃子沾味噌、不是醬油，平日隊伍較短。"}, {"n": "老祥記", "area": "神戶｜三宮・元町", "day": "美食參考", "order": "豚まん豬肉包", "price": "3 個約 ¥450–750", "img": "images/img-074.jpg", "alt": "老祥記豚まん實拍", "lat": 34.68819, "lng": 135.18798, "q": "老祥記 南京町", "note": "南京町名物肉包，10:00 開門前就排隊。"}, {"n": "燒肉力丸 心齋橋店", "area": "大阪｜心齋橋", "day": "Day 7", "order": "和牛燒肉吃到飽 90 分鐘（126 道）", "price": "¥5,808／人・2 人 ¥11,616", "img": "images/img-075.jpg", "alt": "燒肉代表圖：肉片在烤盤上現烤（同類燒肉店實拍，非力丸本店）", "lat": 34.671836, "lng": 135.502223, "q": "焼肉力丸 心斎橋店 大阪市中央区心斎橋筋2-1-32", "note": "12/8 晚餐（2 人），21:30 到店，已訂位 ✅（Google 地圖訂位確認，確認信已寄出）：心齋橋筋 2-1-32 IS 大樓 4F，16:00–24:00（最後點餐 23:30）。已選和牛 90 分鐘吃到飽 ¥5,808／人（2 人 ¥11,616，126 道），飲料放題另加價。照片是同類燒肉店的代表圖，非本店實拍。"}];
         var rows = Array.prototype.slice.call(listEl.querySelectorAll('.fmrow'));
         var imgEl = document.getElementById('fmimg');
         imgEl.addEventListener('error', function(){ imgEl.style.display = 'none'; });
@@ -3638,6 +3760,21 @@
         var orderEl = document.getElementById('fmorder');
         var noteEl = document.getElementById('fmnote');
         var gmapEl = document.getElementById('fmgmap');
+        // Links under the card: this store's card in the list, and the matching
+        // post in 收藏整理 when there is one (same store or same chain).
+        var FOOD_COLL = {"2": ["food-144", "くくる 大丸心齋橋店（同品牌）"], "3": ["food-151", "金龍拉麵 御堂筋店（同品牌）"], "9": ["food-28", "298 難波店（同品牌）"], "10": ["food-82", "だるま 新世界総本店（同品牌）"], "16": ["food-82", "だるま 新世界総本店（同一家）"], "21": ["food-116", "千房 道頓堀ビル店（同品牌）"], "29": ["food-55", "京都美食合集（有提到 よしむら）"], "37": ["food-78", "Katsukura 三条本店（同品牌）"], "38": ["food-55", "京都美食合集（有提到中村藤吉）"], "44": ["food-76", "燒肉力丸（同一家，含訂位紀錄）"]};
+        var collEl = document.getElementById('fmcoll'), dishEl = document.getElementById('fmdish');
+        function setCardLinks(i){
+          var c = FOOD_COLL[i];
+          if (collEl){
+            collEl.hidden = !c;
+            if (c){ collEl.href = 'collections/food.html#' + c[0]; collEl.textContent = '📚 收藏貼文：' + c[1]; }
+          }
+          if (dishEl){
+            dishEl.href = (i >= 0) ? '#dish-' + (i + 1) : '#foodlist';
+            dishEl.textContent = (i >= 0) ? '看這家的清單卡 ↓' : '看完整美食清單 ↓';
+          }
+        }
         var cardEl = document.getElementById('fmcard');
         var badgeEl2 = document.getElementById('fmbadge');
         var selEl = document.getElementById('fmsel');
@@ -3670,6 +3807,7 @@
           orderEl.textContent = '點：' + sp.order + '　' + sp.price;
           noteEl.textContent = sp.note;
           gmapEl.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.q);
+          setCardLinks(i);
           flashCard();
         }
         var HOTEL_Q = '川House難波南-花園町 1-10-4 Hanazonominami, Nishinari-ku, Osaka';
@@ -3751,7 +3889,7 @@
               },
               onSelectPlace: function(i){
                 if (i === null || i === undefined){ highlight(-1, false); return; }
-                if (i >= SPOTS.length){ current = -1; showHotelCard(); highlight(-1, false); setCityChip('osaka'); scrollCardOnMobile(); return; }
+                if (i >= SPOTS.length){ current = -1; showHotelCard(); setCardLinks(-1); highlight(-1, false); setCityChip('osaka'); scrollCardOnMobile(); return; }
                 current = i; showCard(i); highlight(i, true); setCityChip(cityOf(i)); scrollCardOnMobile();
               }
             }, showFallback);
@@ -3764,10 +3902,10 @@
             } else { hideFmStatus(); }
           } catch(e){ showFallback(); }
         }
-        if (window.MapBoot) MapBoot.whenReady(doMountFood, showFallback);
+        if (window.MapBoot) MapBoot.whenReady(function(){ MapBoot.whenShown(mapEl, doMountFood); }, showFallback);
         else doMountFood();
         rows.forEach(function(row, i){
-          row.addEventListener('mouseenter', function(){ activate(i, false, 'hover'); });
+          row.addEventListener('mouseenter', function(e){ if (!window.MapCam || MapCam.moved(e)) activate(i, false, 'hover'); });
           row.addEventListener('mouseleave', function(){ if (flyTimer){ clearTimeout(flyTimer); flyTimer = null; } });
           row.addEventListener('focus', function(){ activate(i, false); });
           row.addEventListener('click', function(){ activate(i, false); });
@@ -3976,10 +4114,10 @@
             } else { hideSmStatus(); }
           } catch(e){ showFallback(); }
         }
-        if (window.MapBoot) MapBoot.whenReady(doMountShop, showFallback);
+        if (window.MapBoot) MapBoot.whenReady(function(){ MapBoot.whenShown(mapEl, doMountShop); }, showFallback);
         else doMountShop();
         rows.forEach(function(row, i){
-          row.addEventListener('mouseenter', function(){ activate(i, false, 'hover'); });
+          row.addEventListener('mouseenter', function(e){ if (!window.MapCam || MapCam.moved(e)) activate(i, false, 'hover'); });
           row.addEventListener('mouseleave', function(){ if (smFlyTimer){ clearTimeout(smFlyTimer); smFlyTimer = null; } });
           row.addEventListener('focus', function(){ activate(i, false); });
           row.addEventListener('click', function(){ activate(i, false); });
@@ -5848,7 +5986,7 @@
           var sec = document.getElementById(id); if (!sec) return;
           var p = sec.querySelector('.seclead'); if (!p) return;
           p.classList.add('clamp');
-          if (p.scrollHeight <= p.clientHeight + 4){ p.classList.remove('clamp'); return; }
+          if ((p.textContent || '').length < 140){ p.classList.remove('clamp'); return; }
           var b = document.createElement('button');
           b.type = 'button'; b.className = 'leadtoggle';
           b.setAttribute('aria-expanded', 'false');
@@ -5860,6 +5998,140 @@
           });
           p.parentNode.insertBefore(b, p.nextSibling);
         });
+      })();
+    </script>
+    <script>
+      // Pages: one long page split into views (#/today, #/day/N, #/plan, #/map,
+      // #/food, #/shop, #/prep, #/all). Old in-page links (#d3, #foodmap, ...) still
+      // work: they open the page that holds the target, then scroll to it.
+      (function(){
+        var root = document.documentElement;
+        var nav = document.getElementById('viewnav');
+        if (!nav || !root.querySelector('[data-views]')) return;
+        var tabs = Array.prototype.slice.call(nav.querySelectorAll('a[data-tab]'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#days > .day'));
+        var head = document.getElementById('dayhead'), food = document.getElementById('dayfood');
+        var baseTitle = document.title;
+        var NAMES = { today: '今天', plan: '8 天行程', map: '地圖與路線', food: '美食', shop: '購物', prep: '行前準備', all: '全部內容' };
+        var cur = { v: '', d: -1 };
+        function tripIdx(){
+          var n = new Date(), d0 = new Date(2026, 11, 2);
+          return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - d0) / 86400000);
+        }
+        function inTrip(){ var i = tripIdx(); return i >= 0 && i < cards.length; }
+        function todayIdx(){ var i = tripIdx(); return i < 0 ? 0 : (i >= cards.length ? cards.length - 1 : i); }
+        function setVnh(){
+          var top = window.innerWidth > 768;
+          root.style.setProperty('--vnh', top ? nav.offsetHeight + 'px' : '0px');
+        }
+        function instantTop(){
+          var sb = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, 0);
+          root.style.scrollBehavior = sb;
+        }
+        function openCard(card){
+          if (!card || card.classList.contains('open')) return;
+          card.classList.add('open');
+          var b = card.querySelector('.toggle'); if (b) b.textContent = '收起時間軸 ▴';
+        }
+        function resetFilter(){
+          var all = document.querySelector('.fbtn[data-filter="all"]');
+          if (all && all.getAttribute('aria-pressed') !== 'true') all.click();
+        }
+        function dayLabel(i){
+          var b = cards[i] && cards[i].querySelector('.datebadge');
+          return b && b.firstChild ? b.firstChild.textContent.trim() : '';
+        }
+        function renderHead(d){
+          var t = document.getElementById('dhTitle');
+          if (t) t.textContent = 'Day ' + (d + 1) + ' / ' + cards.length + '・' + dayLabel(d) + (inTrip() && d === tripIdx() ? '・今天' : '');
+          var p = document.getElementById('dhPrev'), n = document.getElementById('dhNext');
+          if (p) p.disabled = d <= 0;
+          if (n) n.disabled = d >= cards.length - 1;
+        }
+        function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+        function renderFood(d){
+          if (!food) return;
+          var S = window.FOOD_SPOTS || [], rows = [];
+          S.forEach(function(sp, i){
+            var m = /Day ([\d・]+)/.exec(sp.day || '');
+            if (!m || m[1].split('・').indexOf(String(d + 1)) < 0) return;
+            rows.push('<li><a class="dfname" href="#dish-' + (i + 1) + '">' + esc(sp.n) + '</a>' +
+              '<span class="dfmeta">' + esc(sp.area) + '・' + esc(sp.order) + '　' + esc(sp.price) + '</span>' +
+              '<a class="dfmap" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.q) + '" target="_blank" rel="noopener">📍 地圖</a></li>');
+          });
+          food.hidden = !rows.length;
+          food.innerHTML = rows.length ? '<h3>🍜 這天順路的美食（' + rows.length + ' 家）</h3><ul class="dflist">' + rows.join('') +
+            '</ul><p class="dfmore"><a href="#/food">看全部美食和地圖 →</a></p>' : '';
+        }
+        function show(v, d, tab, opts){
+          opts = opts || {};
+          var changed = (v !== cur.v) || (v === 'day' && d !== cur.d);
+          root.setAttribute('data-v', v);
+          cur.v = v; cur.d = (v === 'day') ? d : -1;
+          cards.forEach(function(c, i){ c.classList.toggle('vcur', v === 'day' && i === d); });
+          if (v === 'day'){
+            resetFilter();
+            openCard(cards[d]);
+            renderHead(d);
+            renderFood(d);
+            if (window.RouteMap) RouteMap.show(d);
+          }
+          tabs.forEach(function(a){
+            if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+          });
+          document.title = (v === 'day' ? 'Day ' + (d + 1) + ' ' + dayLabel(d) : NAMES[tab] || '') + '｜' + baseTitle;
+          setVnh();
+          try { window.dispatchEvent(new Event('viewchange')); } catch(e){}
+          if (opts.el){
+            var el = opts.el;
+            requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.scrollIntoView({ block: 'start' }); }); });
+          } else if (changed && opts.top){
+            instantTop();
+          }
+        }
+        function route(first){
+          var h = location.hash || '', m;
+          try { h = decodeURIComponent(h); } catch(e){}
+          if ((m = /^#\/day\/([1-8])$/.exec(h))){
+            var di = +m[1] - 1;
+            return show('day', di, (inTrip() && di === tripIdx()) ? 'today' : 'plan', { top: !first });
+          }
+          if (h === '#/today') return show('day', todayIdx(), 'today', { top: !first });
+          if ((m = /^#\/(plan|map|food|shop|prep|all)$/.exec(h))) return show(m[1], -1, m[1], { top: !first });
+          if (h.length > 1 && h.charAt(1) !== '/'){
+            var el = document.getElementById(h.slice(1));
+            if (el){
+              var blk = el.closest('[data-views]');
+              var v = cur.v || root.getAttribute('data-v') || 'plan';
+              var inBlk = function(view){ return !!blk && (' ' + blk.getAttribute('data-views') + ' ').indexOf(' ' + view + ' ') >= 0; };
+              var keep;
+              if (v === 'all') keep = true;
+              else if (v === 'day') keep = inBlk('day') && (!el.closest('#days') || el.id === 'days' || !!el.closest('.dayhead, .dayfood') || (cur.d >= 0 && cards[cur.d].contains(el)));
+              else keep = inBlk(v);
+              if (!keep) v = blk ? blk.getAttribute('data-views').split(' ')[0] : 'all';
+              var tab = v === 'day' ? (inTrip() && cur.d === tripIdx() ? 'today' : 'plan') : v;
+              if (v === 'day') return show('day', cur.d < 0 ? todayIdx() : cur.d, tab, keep && !first ? {} : { el: el });
+              return show(v, -1, tab, (keep && !first) ? {} : { el: el });
+            }
+          }
+          if (inTrip()) show('day', todayIdx(), 'today', {});
+          else show('plan', -1, 'plan', {});
+        }
+        window.addEventListener('hashchange', function(){ route(false); });
+        window.addEventListener('resize', setVnh);
+        // Tapping the tab you are already on goes back to the top of that page
+        tabs.forEach(function(a){
+          a.addEventListener('click', function(){
+            if (a.getAttribute('aria-current') === 'page') instantTop();
+          });
+        });
+        var prev = document.getElementById('dhPrev'), next = document.getElementById('dhNext');
+        if (prev) prev.addEventListener('click', function(){ if (cur.d > 0) location.hash = '#/day/' + cur.d; });
+        if (next) next.addEventListener('click', function(){ if (cur.d < cards.length - 1) location.hash = '#/day/' + (cur.d + 2); });
+        route(true);
       })();
     </script>
     <!-- Interactive-map library loads last on purpose: it is ~1.3 MB, and MapBoot
